@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "sixth_gate_wakes"
+lines = "shot 4,32,10 -> 8,58,-112 6.0 look 0,40,-90 -> 0,50,-148
+say Up on the Frozen Crown, the ice on the Sixth Gate cracks from top to bottom and falls away.
+waitshot
+say Brann: There. The Sixth Gate is open.
+"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 19
+display_name = "The Twin-Moon Marsh"
+subtitle = "A marsh lit by two moons that never set"
+scene_path = "res://scenes/world/floors/floor_019/floor_019.tscn"
+recommended_level = 28
+music_town = "gloam"
+music_wild = "gloam"
+ambience = "gloam"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 2, "mist": 6, "rain": 2}
+loading_tips = PackedStringArray("Bog Thralls come in groups. Keep your back to something solid.", "Moonlit Sentinels block often. Heavy blows and parries open them up.", "Gideon buys Moon Lilys. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Nineteenth Gate waits on The Moon Crown, north of camp.")

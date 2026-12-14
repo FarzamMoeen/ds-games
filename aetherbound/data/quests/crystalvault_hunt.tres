@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/faceted_blade.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 0
+target = "crystal_thrall"
+count = 6
+text = "Break Shardbound Thralls"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "prism_sentinel"
+count = 2
+text = "Bring down Prism Sentinels"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 1
+target = "prism_shard"
+count = 4
+text = "Gather Prism Shards"
+
+[resource]
+script = ExtResource("1_q")
+id = "crystalvault_hunt"
+title = "Prism Shards for Jory"
+description = "Shardbound Thralls are made of the crystal they mined. Prism Sentinels guard the galleries. Bring me Prism Shards and I'll pay well."
+giver_npc = "jory"
+giver_name = "Jory Glint"
+turn_in_npc = "jory"
+turn_in_text = "Return to Jory"
+prerequisite = "crystalvault_welcome"
+min_level = 22
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 3237
+reward_gold = 772
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 2

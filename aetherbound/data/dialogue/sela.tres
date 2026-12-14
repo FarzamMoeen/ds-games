@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "sela"
+lines = "== start
+[quest_ready:crystalvault_warden] -> warden_turn_in
+[quest_active:crystalvault_warden] -> warden_waiting
+[quest_available:crystalvault_warden] -> warden_offer
+[quest_ready:crystalvault_survey] -> survey_turn_in
+[quest_active:crystalvault_survey] -> survey_waiting
+[quest_available:crystalvault_survey] -> survey_offer
+[quest_ready:crystalvault_welcome] -> welcome_turn_in
+[quest_active:crystalvault_welcome] -> welcome_waiting
+[quest_available:crystalvault_welcome] -> welcome_offer
+[quest_done:crystalvault_warden] -> after_warden
+Sela: The Waystone's lit and the walls are holding. That's a good day on The Crystal Caverns.
+-> menu
+== welcome_offer
+Sela: Another climber, still standing. I'm Sela Facet, crystal reader.
+Sela: This is the Crystal Caverns, $name. The floor grows. Slowly, but it grows. And so do the things inside it.
+Sela: Meet Jory, gemcutter, in camp. Then go and look at The Singing Galleries, east of here. Only look.
+* I'll do both. -> end {start_quest:crystalvault_welcome}
+* Later. -> end
+== welcome_waiting
+Sela: Jory is in camp, The Singing Galleries is east. Come back when you've seen both.
+== welcome_turn_in
+Sela: So you've seen The Singing Galleries. Now you know what we're up against.
+{complete_quest:crystalvault_welcome}
+Sela: Take these. Jory will want your help, and pays fairly.
+== survey_offer
+Sela: Now I want the whole floor mapped.
+Sela: West lies The Geode. Find it. Then climb The Prism Stair north to The Shining Crown and look at The Twelfth Gate's seal.
+* I'll go. -> end {start_quest:crystalvault_survey}
+* Not yet. -> end
+== survey_waiting
+Sela: The Geode to the west, then north to The Shining Crown. Look at the seal and come back.
+== survey_turn_in
+Sela: The seal is sealed inside a crystal that grew over it. I thought so.
+{complete_quest:crystalvault_survey}
+{set_flag:twelfth_gate_unsealed}
+Sela: A Prism Shard lens, focused on the seal at noon. Crystal cracks along the light. Stand back.
+-> warden_offer
+== warden_offer
+Sela: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:crystalvault_warden}
+* Give me a moment. -> end
+== warden_waiting
+Sela: The Twelfth Gate is open. The Crystal Heart is beyond it. Come back.
+-> menu
+== warden_turn_in
+Sela: You came back. The whole floor felt Quillon fall.
+{complete_quest:crystalvault_warden}
+Sela: Take the sigil. Floor Thirteen is open above The Shining Crown.
+== after_warden
+Sela: Floor Thirteen is open above The Shining Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Sela: The Spire's twelfth floor. Crystal everywhere. The Singing Galleries east, the Geode west, the Shining Crown north.
+Sela: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

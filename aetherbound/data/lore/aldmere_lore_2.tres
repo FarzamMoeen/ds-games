@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "aldmere_lore_2"
+title = "The Fallen Banner"
+location = "The King's Road"
+floor_number = 8
+text = "A banner still flies on the King's Road, faded to grey.
+
+Someone has stitched new words under the crown: COME HOME."

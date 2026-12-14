@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "aldmere_lore_4"
+title = "The Coronation Roll"
+location = "The Empty Throne Room"
+floor_number = 8
+text = "A roll of every king of Aldmere, one name long.
+
+The line for the next king is blank, and has been signed over and over by different hands, then scratched out."

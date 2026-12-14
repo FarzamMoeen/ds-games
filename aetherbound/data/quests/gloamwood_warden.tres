@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/sigil_of_the_ninth_gate.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Hall of Night"
+count = 1
+text = "Pass through the gate"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "gloam_warden"
+count = 1
+text = "Defeat Morwen, Warden of the Ninth Gate"
+
+[resource]
+script = ExtResource("1_q")
+id = "gloamwood_warden"
+title = "The Hall of Night"
+description = "The Ninth Gate is open. Beyond it waits Morwen, Warden of the Ninth Gate. Go through and end it."
+giver_npc = "nell"
+giver_name = "Nell Lanternwise"
+turn_in_npc = "nell"
+turn_in_text = "Report to Nell in camp"
+prerequisite = "gloamwood_survey"
+min_level = 20
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 4292
+reward_gold = 1460
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 3

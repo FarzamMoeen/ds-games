@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "emberdeep_lore_2"
+title = "The Galleries' Warning"
+location = "The Slag Galleries"
+floor_number = 7
+text = "Painted on the gallery wall in red: DO NOT DIG DOWN.
+
+Below it, in another hand: WE KNOW."

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "frosthold_lore_3"
+title = "The Ice Seal"
+location = "The Frozen Crown"
+floor_number = 6
+text = "Under the ice on the Sixth Gate, letters are carved backwards, as if meant to be read from the other side: LET THE COLD KEEP WHAT IT TAKES.
+
+Whoever carved it was standing beyond the gate."

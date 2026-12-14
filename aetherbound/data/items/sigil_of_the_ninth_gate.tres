@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "sigil_of_the_ninth_gate"
+display_name = "Sigil of the Ninth Gate"
+description = "The ninth gate opened for you; the tenth is listening."
+kind = 0
+slot = 5
+icon = "charm"
+icon_colour = Color(0.65, 0.55, 0.95, 1)
+weight = 0.3
+value = 1547
+required_level = 21
+max_stack = 1
+strength = 5
+vitality = 5
+endurance = 4
+agility = 2
+max_health = 85

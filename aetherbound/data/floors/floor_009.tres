@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 9
+display_name = "Gloamwood"
+subtitle = "A forest caught in the hour after sunset"
+scene_path = "res://scenes/world/floors/floor_009/floor_009.tscn"
+recommended_level = 19
+music_town = "gloam"
+music_wild = "gloam"
+ambience = "gloam"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 1, "cloudy": 3, "mist": 6, "rain": 1}
+loading_tips = PackedStringArray("Gloom Thralls come in groups. Keep your back to something solid.", "Shade Sentinels block often. Heavy blows and parries open them up.", "Corvin buys Shade Wicks. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Ninth Gate waits on The Twilight Crown, north of camp.")

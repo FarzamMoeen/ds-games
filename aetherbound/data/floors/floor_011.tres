@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 11
+display_name = "The Saltcliff Coast"
+subtitle = "Cliffs, wrecks and pirates who never made it home"
+scene_path = "res://scenes/world/floors/floor_011/floor_011.tscn"
+recommended_level = 21
+music_town = "coast"
+music_wild = "coast"
+ambience = "coast"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 3, "cloudy": 3, "rain": 3, "mist": 2}
+loading_tips = PackedStringArray("Drowned Corsairs come in groups. Keep your back to something solid.", "Reef Sentinels block often. Heavy blows and parries open them up.", "Fenna buys Black Pearls. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Eleventh Gate waits on The Lighthouse Head, north of camp.")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "aldmere_lore_3"
+title = "The King's Seal"
+location = "The Throne Hill"
+floor_number = 8
+text = "Carved on the Eighth Gate: THE WARDEN OF THE CROWN SLEEPS UNTIL HIS ORDERS ARE ANSWERED.
+
+Nobody knows what the orders were. The soldiers on the road are still carrying them."

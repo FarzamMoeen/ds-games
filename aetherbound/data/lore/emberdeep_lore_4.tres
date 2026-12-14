@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "emberdeep_lore_4"
+title = "The Bellows Ledger"
+location = "The Molten Forge"
+floor_number = 7
+text = "A forge ledger, every page the same entry: FED THE FIRE.
+
+It is signed by Gorrak, every day for a hundred years."

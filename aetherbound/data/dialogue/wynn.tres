@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "wynn"
+lines = "== start
+[quest_ready:sunkenchoir_hunt] -> hunt_turn_in
+[quest_active:sunkenchoir_hunt] -> hunt_waiting
+[quest_available:sunkenchoir_hunt] -> hunt_offer
+[quest_active:sunkenchoir_welcome, !flag:met_wynn] -> first_meet
+Wynn: Stores are open. Gold or Hymn Stones, I take both.
+-> menu
+== first_meet
+{set_flag:met_wynn}
+Wynn: Halden sent you. Wynn Saltmarsh, chandler. Whatever you need on The Sunken Cathedral, I've got it or I can get it.
+-> menu
+== hunt_offer
+Wynn: The Drowned Choristers still sing in the Flooded Nave, and the Nave Sentinels keep the peace. Their Hymn Stones keep our tide back.
+Wynn: Break six Drowned Choristers and two Nave Sentinels, and bring me four Hymn Stones.
+* Consider it done. -> end {start_quest:sunkenchoir_hunt}
+* Not today. -> end
+== hunt_waiting
+Wynn: Six Drowned Choristers, two Nave Sentinels, four Hymn Stones. The Flooded Nave is east.
+== hunt_turn_in
+Wynn: Hymn Stones, and good ones. Hand them over.
+{complete_quest:sunkenchoir_hunt}
+Wynn: That blade's the best I've made this season. Halden was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "stormcloak"
+display_name = "Stormcloak"
+description = "Worn by the people of Thunderrest."
+kind = 0
+slot = 4
+icon = "cape"
+icon_colour = Color(0.7, 0.78, 0.95, 1)
+weight = 1.6
+value = 759
+required_level = 28
+max_stack = 1
+defense = 14.5
+endurance = 5
+agility = 3

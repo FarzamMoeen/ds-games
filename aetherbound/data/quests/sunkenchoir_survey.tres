@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/choristers_cowl.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Bell Pool"
+count = 1
+text = "Find The Bell Pool"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Spire Roof"
+count = 1
+text = "Climb to The Spire Roof"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 4
+target = "sixteenth_gate_door"
+count = 1
+text = "Examine the gate's seal"
+
+[resource]
+script = ExtResource("1_q")
+id = "sunkenchoir_survey"
+title = "The Sixteenth Gate"
+description = "Halden wants the floor mapped: The Bell Pool to the west, then The Spire Roof and The Sixteenth Gate to the north."
+giver_npc = "halden"
+giver_name = "Brother Halden"
+turn_in_npc = "halden"
+turn_in_text = "Return to Brother in camp"
+prerequisite = "sunkenchoir_hunt"
+min_level = 27
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 2618
+reward_gold = 670
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 1

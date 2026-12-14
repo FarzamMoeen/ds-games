@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "frosthold_lore_2"
+title = "The Bastion's Last Order"
+location = "The Shattered Bastion"
+floor_number = 6
+text = "Frozen into the wall of the Shattered Bastion: HOLD THE GATE UNTIL THE THAW.
+
+There has never been a thaw."

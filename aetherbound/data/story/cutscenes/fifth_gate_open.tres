@@ -7,9 +7,9 @@ script = ExtResource("1_c")
 id = "fifth_gate_open"
 lines = "shot @player+0,3,4 -> @player+0,24,26 7.0 look @player+0,1.5,0 -> 0,300,-420
 say At the Oasis of Kesh, the well overflows for the first time anyone can remember.
-say Overhead there is no new floor yet. Only scaffolding, and light, and the sound of something being built.
+say Overhead, the underside of the sixth floor glitters with frost.
 waitshot
-title FLOOR 5 CLEARED | The Spire is still being built
+title FLOOR 6 UNLOCKED | The climb goes on
 wait 2.5
-say Marek: That's as high as anyone's ever been, climber. Rest. Whatever's next, it isn't finished yet.
+say Marek: Back to the Waystone, climber. Floor Six looks cold. Take a cloak.
 "

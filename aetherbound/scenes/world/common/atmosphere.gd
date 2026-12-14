@@ -3,9 +3,9 @@
 ## blends them toward dawn, dusk and night palettes as GameState.time_of_day advances. At night
 ## the light becomes a cool moon instead of going dark.
 ##
-## Weather ("clear", "cloudy", "rain", "mist") changes every few minutes, picked by
+## Weather ("clear", "cloudy", "rain", "mist", "snow") changes every few minutes, picked by
 ## FloorData.weather_weights. It dims the light, thickens the fog and, when it rains, drops rain
-## around the camera and plays the rain loop. Changes blend over several seconds. Time and
+## around the camera and plays the rain loop; snow drifts down in soft flakes, without the loop. Changes blend over several seconds. Time and
 ## weather live in GameState, so they are saved.
 class_name Atmosphere
 extends Node
@@ -30,6 +30,7 @@ const WEATHER := {
 	"cloudy": [0.72, 1.6, 0.45],
 	"rain": [0.5, 3.2, 0.7],
 	"mist": [0.75, 6.0, 0.35],
+	"snow": [0.8, 3.0, 0.5],
 }
 
 var floor_node: FloorBase
@@ -37,6 +38,7 @@ var env: Environment
 var sun: DirectionalLight3D
 var sky_mat: ProceduralSkyMaterial
 var rain: CPUParticles3D
+var snow: CPUParticles3D
 ## 0 = full night, 1 = full day (read by tests and the HUD).
 var daylight := 1.0
 
@@ -106,6 +108,32 @@ func _build_rain() -> void:
 	q.material = m
 	rain.mesh = q
 	add_child(rain)
+	snow = CPUParticles3D.new()
+	snow.name = "Snow"
+	snow.amount = 900
+	snow.lifetime = 5.0
+	snow.local_coords = false
+	snow.emitting = false
+	snow.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	snow.emission_box_extents = Vector3(20, 0.5, 20)
+	snow.direction = Vector3(0.2, -1, 0.1)
+	snow.spread = 25.0
+	snow.gravity = Vector3(0.3, -1.2, 0.1)
+	snow.initial_velocity_min = 1.2
+	snow.initial_velocity_max = 2.2
+	snow.scale_amount_min = 0.6
+	snow.scale_amount_max = 1.4
+	var flake := QuadMesh.new()
+	flake.size = Vector2(0.09, 0.09)
+	var fm := StandardMaterial3D.new()
+	fm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	fm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	fm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	fm.albedo_texture = Effects.soft_dot()
+	fm.albedo_color = Color(1, 1, 1, 0.9)
+	flake.material = fm
+	snow.mesh = flake
+	add_child(snow)
 
 
 func _process(delta: float) -> void:
@@ -122,6 +150,7 @@ func _process(delta: float) -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam:
 		rain.global_position = cam.global_position + Vector3.UP * 12.0
+		snow.global_position = cam.global_position + Vector3.UP * 8.0
 	apply()
 
 
@@ -152,6 +181,8 @@ func _weather_notice(w: String) -> String:
 			return "A mist rolls up from the cloud sea."
 		"cloudy":
 			return "Clouds gather overhead."
+		"snow":
+			return "Snow begins to fall."
 	return ""
 
 
@@ -217,6 +248,7 @@ func apply() -> void:
 		sky_mat.ground_horizon_color = sky_mat.sky_horizon_color
 		sky_mat.ground_bottom_color = NIGHT_HORIZON.lerp(_day["ground_b"], daylight).lerp(GREY * dim, grey_k)
 	rain.emitting = GameState.weather == "rain" and _blend > 0.3
+	snow.emitting = GameState.weather == "snow" and _blend > 0.3
 
 
 ## "06:30" for the HUD.

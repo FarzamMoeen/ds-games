@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "sigil_of_the_twentieth_gate"
+display_name = "Sigil of the Twentieth Gate"
+description = "The twentieth gate opened for you; the climb above is still being built."
+kind = 0
+slot = 5
+icon = "charm"
+icon_colour = Color(0.85, 0.85, 1.0, 1)
+weight = 0.3
+value = 2596
+required_level = 31
+max_stack = 1
+strength = 8
+vitality = 8
+endurance = 7
+agility = 4
+max_health = 127

@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/saltglass_sword.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 0
+target = "salt_thrall"
+count = 6
+text = "Break Saltbitten Thralls"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "mirage_sentinel"
+count = 2
+text = "Bring down Mirage Sentinels"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 1
+target = "salt_crystal"
+count = 4
+text = "Gather Salt Crystals"
+
+[resource]
+script = ExtResource("1_q")
+id = "saltflats_hunt"
+title = "Salt Crystals for Abel"
+description = "Saltbitten Thralls dig in the pans and the Mirage Sentinels watch. They hoard Salt Crystals. Bring them to me before the sun bleaches them."
+giver_npc = "abel"
+giver_name = "Abel Brine"
+turn_in_npc = "abel"
+turn_in_text = "Return to Abel"
+prerequisite = "saltflats_welcome"
+min_level = 26
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 4234
+reward_gold = 923
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 2

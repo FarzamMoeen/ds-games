@@ -4,7 +4,7 @@ A 3D fantasy MMORPG-inspired survival adventure, built with **Godot 4.7** and GD
 players are trapped inside a virtual world of one hundred floating floors, and the only way out is up.
 
 **Status:** Milestones 1 (Foundation), 2 (Combat), 3 (RPG systems), 4 (World), 5 (Boss),
-6 (Story), 7 (Save + death), 8 (Polish, audio and expansion), 9 (Multiplayer), 10 (the Second Gate), 11 (Floors 3–5), 12 (Shared enemies) and 13 (Polish) are complete.
+6 (Story), 7 (Save + death), 8 (Polish, audio and expansion), 9 (Multiplayer), 10 (the Second Gate), 11 (Floors 3–5), 12 (Shared enemies), 13 (Polish) and 14 (Floors 6–20) are complete.
 That covers the title screen, character creation, the Floor 1 world, third-person movement and
 camera, melee combat (combos, heavies, block/parry, dodge, stamina, lock-on), two skeleton enemy
 types with AI, XP and levels, attributes, a 40-slot pack with weight, equipment shown on the
@@ -23,11 +23,12 @@ floors by Waystone. Milestone 9 added multiplayer: host or join a game, see othe
 your world, chat, and form parties that share quest kill credit. Milestone 10 opened the Second Gate: Hadda's
 quest to wake its seal, the Cinder Forge, and Korrath, Warden of the Second Gate, who unlocks Floor 3. Milestone 11 added Floors 3, 4 and 5 (Thornwild,
 Mirrorfall Lakes and the Sunken Dunes), each with its own camp, guide, merchant, enemies, four quests,
-lore, a sealed gate and a boss. Content currently ends when you clear Floor 5. Milestone 12 shared
+lore, a sealed gate and a boss. Milestone 12 shared
 the enemies in multiplayer: in the host's scene everyone fights the same skeletons and bosses, and
 everyone who fought earns the kill. Milestone 13 drew the button prompts as icons for keyboard,
 mouse and Xbox, PlayStation and Nintendo controllers, and added the Memorial of fallen hardcore
-climbers to the title screen. There is also a character menu, HUD, pause menu, settings and automated tests.
+climbers to the title screen. Milestone 14 took the climb to Floor 20, from Frosthold to the Hall of
+Echoes, with a landmark boss on Floor 10. Content currently ends when you clear Floor 20. There is also a character menu, HUD, pause menu, settings and automated tests.
 See [docs/MILESTONES.md](docs/MILESTONES.md).
 
 ## Run
@@ -85,10 +86,11 @@ godot --path . res://tests/story_test.tscn   # story events, cutscenes, conversa
 godot --path . res://tests/save_test.tscn    # save slots, autosave, loading, death screen, hardcore
 godot --path . res://tests/expansion_test.tscn  # audio, effects, day/night, weather, prompts, Floor 2, travel
 godot --path . res://tests/forge_test.tscn   # the Second Gate, the Cinder Forge, Korrath
-godot --path . res://tests/floors_test.tscn  # Floors 3–5: quests, gates, bosses, travel
+godot --path . res://tests/floors_test.tscn  # floors played in full (3–6, 10, 20; -- --floors=all for every one)
 godot --path . res://tests/net_test.tscn     # multiplayer: hosting, joining, remote climbers, chat, parties
 godot --path . res://tests/shared_test.tscn  # shared enemies (starts a second game process as the client)
 godot --path . res://tests/polish_test.tscn  # button icons, the hardcore Memorial
+godot --path . res://tests/ascent_test.tscn  # every floor, 1 to 20, checked quickly
 # add --headless before --path to run without a window
 # tests save to user://test_saves/, never to your real saves
 ```
@@ -110,7 +112,8 @@ godot --path . res://tests/polish_test.tscn  # button icons, the hardcore Memori
 - **Everything else** is original and generated in code: terrain, grass, water, clouds, weather,
   particles, waystones, islands, gates, levers, stair arches, the button icons and the UI. All dialogue, quests and
   lore are original writing.
-- **Floors 2–5** are written by `tools/make_floor2.py` and `tools/make_floors_3_5.py` (with the
+- **Floors 2–20** are written by `tools/make_floor2.py` and `tools/make_floors.py` (Floors 3–5 are
+  described in `tools/make_floors_3_5.py`, the rest as themes in `make_floors.py`, all built by the
   shared generator `tools/floorgen.py`). Re-run them to regenerate the floors' data and scenes.
 
 Aetherbound is an original work. Its world, characters and story are not based on any existing franchise.

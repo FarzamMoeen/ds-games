@@ -53,9 +53,9 @@ Marek: The Fifth Gate's open. Down into the vault. Bring back a story, at least.
 == warden_turn_in
 Marek: You're back. The well came up to the brim when he fell. Never seen that.
 {complete_quest:dunes_warden}
-Marek: Take the sigil. Above us there's scaffolding and light and nothing else. Not yet.
+Marek: Take the sigil. Above us there's frost on the underside of the sky. Floor Six.
 == after_warden
-Marek: Nothing above us but scaffolding for now. Rest. Whatever comes next, you'll be the first to see it.
+Marek: Floor Six is open above the Sunspire. The Waystone will take you when you're ready.
 -> menu
 == menu
 * What is this place? -> place

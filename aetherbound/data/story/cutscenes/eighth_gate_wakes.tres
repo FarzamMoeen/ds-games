@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "eighth_gate_wakes"
+lines = "shot 4,32,10 -> 8,58,-112 6.0 look 0,40,-90 -> 0,50,-148
+say On Throne Hill, the king's seal on the Eighth Gate cracks, and the gate swings open with a fanfare from nowhere.
+waitshot
+say Rowan: There. The Eighth Gate is open.
+"

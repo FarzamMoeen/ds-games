@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StoryEvent" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/story_event.gd" id="1_e"]
+[ext_resource type="Resource" path="res://data/story/cutscenes/sixteenth_gate_open.tres" id="2_c"]
+
+[resource]
+script = ExtResource("1_e")
+id = "sixteenth_gate_open"
+scene_key = "floor_016"
+requires_flags = PackedStringArray("boss:choir_warden")
+blocks_flags = PackedStringArray()
+priority = 40
+delay = 0.8
+cutscene = ExtResource("2_c")

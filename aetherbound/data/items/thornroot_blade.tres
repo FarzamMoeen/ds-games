@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "thornroot_blade"
+display_name = "Thornroot Blade"
+description = "A sword from Mossmere, made for The Sporewild."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.7, 0.9, 0.55, 1)
+weight = 2.9
+value = 703
+required_level = 24
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 71.4
+strength = 4
+agility = 3

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 20
+display_name = "The Hall of Echoes"
+subtitle = "Where the fallen come back, a little"
+scene_path = "res://scenes/world/floors/floor_020/floor_020.tscn"
+recommended_level = 29
+music_town = "bastion"
+music_wild = "bastion"
+ambience = "bastion"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 3, "mist": 5, "cloudy": 2}
+loading_tips = PackedStringArray("Hollow Echos come in groups. Keep your back to something solid.", "Echo Sentinels block often. Heavy blows and parries open them up.", "Liesl buys Echo Shards. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Twentieth Gate waits on The Echo Crown, north of camp.")

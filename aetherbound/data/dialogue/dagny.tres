@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "dagny"
+lines = "== start
+[quest_ready:emberdeep_warden] -> warden_turn_in
+[quest_active:emberdeep_warden] -> warden_waiting
+[quest_available:emberdeep_warden] -> warden_offer
+[quest_ready:emberdeep_survey] -> survey_turn_in
+[quest_active:emberdeep_survey] -> survey_waiting
+[quest_available:emberdeep_survey] -> survey_offer
+[quest_ready:emberdeep_welcome] -> welcome_turn_in
+[quest_active:emberdeep_welcome] -> welcome_waiting
+[quest_available:emberdeep_welcome] -> welcome_offer
+[quest_done:emberdeep_warden] -> after_warden
+Dagny: The Waystone's lit and the walls are holding. That's a good day on Emberdeep.
+-> menu
+== welcome_offer
+Dagny: Another climber, still standing. I'm Dagny Ashfall, overseer of the deep.
+Dagny: This is Emberdeep, $name. The miners dug for iron and found fire instead. The fire won.
+Dagny: Meet Pip, lampwright, in camp. Then go and look at The Slag Galleries, east of here. Only look.
+* I'll do both. -> end {start_quest:emberdeep_welcome}
+* Later. -> end
+== welcome_waiting
+Dagny: Pip is in camp, The Slag Galleries is east. Come back when you've seen both.
+== welcome_turn_in
+Dagny: So you've seen The Slag Galleries. Now you know what we're up against.
+{complete_quest:emberdeep_welcome}
+Dagny: Take these. Pip will want your help, and pays fairly.
+== survey_offer
+Dagny: Now I want the whole floor mapped.
+Dagny: West lies The Glowpit. Find it. Then climb The Furnace Road north to The Smoking Crown and look at The Seventh Gate's seal.
+* I'll go. -> end {start_quest:emberdeep_survey}
+* Not yet. -> end
+== survey_waiting
+Dagny: The Glowpit to the west, then north to The Smoking Crown. Look at the seal and come back.
+== survey_turn_in
+Dagny: The seal is choked with cooled slag, hard as iron. I thought so.
+{complete_quest:emberdeep_survey}
+{set_flag:seventh_gate_unsealed}
+Dagny: Ember Ore poured hot into the seal's cracks. Slag melts if you feed it fire. Stand back.
+-> warden_offer
+== warden_offer
+Dagny: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:emberdeep_warden}
+* Give me a moment. -> end
+== warden_waiting
+Dagny: The Seventh Gate is open. The Molten Forge is beyond it. Come back.
+-> menu
+== warden_turn_in
+Dagny: You came back. The whole floor felt Gorrak fall.
+{complete_quest:emberdeep_warden}
+Dagny: Take the sigil. Floor Eight is open above The Smoking Crown.
+== after_warden
+Dagny: Floor Eight is open above the Crown. They say it has a king. Or had one. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Dagny: The Spire's seventh floor. Mines, vents and slag. The Slag Galleries east, the Glowpit west, the Smoking Crown north.
+Dagny: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

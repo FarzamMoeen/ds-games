@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "cass"
+lines = "== start
+[quest_ready:saltflats_warden] -> warden_turn_in
+[quest_active:saltflats_warden] -> warden_waiting
+[quest_available:saltflats_warden] -> warden_offer
+[quest_ready:saltflats_survey] -> survey_turn_in
+[quest_active:saltflats_survey] -> survey_waiting
+[quest_available:saltflats_survey] -> survey_offer
+[quest_ready:saltflats_welcome] -> welcome_turn_in
+[quest_active:saltflats_welcome] -> welcome_waiting
+[quest_available:saltflats_welcome] -> welcome_offer
+[quest_done:saltflats_warden] -> after_warden
+Cass: The Waystone's lit and the walls are holding. That's a good day on The Salt Flats.
+-> menu
+== welcome_offer
+Cass: Another climber, still standing. I'm Cass Whitlow, salt road guide.
+Cass: This is the Salt Flats, $name. Keep your eyes covered at noon. The glare is worse than the dead.
+Cass: Meet Abel, salt merchant, in camp. Then go and look at The Salt Pans, east of here. Only look.
+* I'll do both. -> end {start_quest:saltflats_welcome}
+* Later. -> end
+== welcome_waiting
+Cass: Abel is in camp, The Salt Pans is east. Come back when you've seen both.
+== welcome_turn_in
+Cass: So you've seen The Salt Pans. Now you know what we're up against.
+{complete_quest:saltflats_welcome}
+Cass: Take these. Abel will want your help, and pays fairly.
+== survey_offer
+Cass: Now I want the whole floor mapped.
+Cass: West lies The Mirror Flat. Find it. Then climb The Salt Road north to The White Crown and look at The Seventeenth Gate's seal.
+* I'll go. -> end {start_quest:saltflats_survey}
+* Not yet. -> end
+== survey_waiting
+Cass: The Mirror Flat to the west, then north to The White Crown. Look at the seal and come back.
+== survey_turn_in
+Cass: The seal is crusted shut with salt. I thought so.
+{complete_quest:saltflats_survey}
+{set_flag:seventeenth_gate_unsealed}
+Cass: Salt Crystals dissolved in well water, poured over the seal. Salt eats salt. Stand back.
+-> warden_offer
+== warden_offer
+Cass: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:saltflats_warden}
+* Give me a moment. -> end
+== warden_waiting
+Cass: The Seventeenth Gate is open. The Salt Cathedral is beyond it. Come back.
+-> menu
+== warden_turn_in
+Cass: You came back. The whole floor felt Saltreth fall.
+{complete_quest:saltflats_warden}
+Cass: Take the sigil. Floor Eighteen is open above The White Crown.
+== after_warden
+Cass: Floor Eighteen is open above The White Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Cass: The Spire's seventeenth floor. White salt to the edge of the world. The Salt Pans east, the Mirror Flat west, the White Crown north.
+Cass: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

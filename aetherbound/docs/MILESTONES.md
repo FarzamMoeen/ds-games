@@ -1652,9 +1652,129 @@ The polish test covers:
 
 ---
 
-## The milestone plan is complete
-Milestones 1 to 13 are done. Possible next steps:
-- Floors 6 and up with the floor generator (the story bible covers 100 floors).
-- A dedicated headless server, so enemies are shared in every scene.
-- Unique attack sets for the floor bosses.
-- Accounts, guilds and trading (designed in ARCHITECTURE, not built).
+## ✅ Milestone 14 – Floors 6 to 20 (complete)
+
+### Completed features
+- **Fifteen new floors,** from the story bible:
+  - 6 Frosthold
+  - 7 Emberdeep
+  - 8 the Kingdom of Aldmere
+  - 9 Gloamwood
+  - 10 the Bastion of the First Ten
+  - 11 the Saltcliff Coast
+  - 12 the Crystal Caverns
+  - 13 the Sky Bridges
+  - 14 the Sporewild
+  - 15 the Clockwork City
+  - 16 the Sunken Cathedral
+  - 17 the Salt Flats
+  - 18 the Storm Peaks
+  - 19 the Twin-Moon Marsh
+  - 20 the Hall of Echoes
+- **Each floor has its own:**
+  - look: sky, fog, ground, flowers, sun and weather
+  - props: snow firs, volcanic spires, jungle canopy, crystal pillars, sea stacks, salt flats
+  - camp layout, guide and merchant
+  - two enemy types and a three-phase boss with its own arena
+  - four quests, four lore entries and four cutscenes
+  - a set of gear and a sigil
+- **Floor 10 is the first landmark.** Aurek, Last of the First Ten, is the first "echo" of the
+  story bible: a founder of the Bastion who never left. He has 60% more health than the template,
+  with his own lore, arrival and introduction. Floor 20's Chorus is also stronger.
+- **Difficulty rises steadily.** The recommended level goes from 16 on Floor 5 to 29 on Floor 20,
+  on a curve that reaches about 98 at Floor 100. Every boss is tougher than the one below
+  (landmarks tougher still), and gear, XP, gold and rewards grow with the floor. A new **Elixir of
+  the Ascent** (300 health) is sold from Floor 11.
+- **Snow** joins the weather (soft drifting flakes); it falls on Frosthold and the Storm Peaks.
+- **New audio:** seven music and ambience pairs, shared by floors of a kind: frost, ember,
+  kingdom, gloam, bastion, coast and crystal.
+- **The Waystone list scrolls** (eight rows at a time, following the focused floor).
+- **Floor 5 now continues.** Ankharet opens Floor 6, Marek points the way, and the vault's "content
+  ends here" is chiselled away. The end of the content moves to Floor 20, whose ending says the
+  Spire is still being built.
+
+### Files
+- **New:**
+  - `tools/make_floors.py` (the themes and the scaling; builds every floor from 3)
+  - `tests/ascent_test.{gd,tscn}`
+  - `tests/floor_manifest.json` (generated)
+  - Floors 6–20: 15 floor scenes and 15 arenas, plus their data (about 600 generated files)
+  - 14 audio files
+- **Changed:**
+  - `tools/make_floors_3_5.py` (Floor 5 leads on; its build moved to `make_floors.py`)
+  - `tools/make_audio.py` (`floors_6_20()`, appended)
+  - `scenes/world/common/atmosphere.gd` (snow), `autoload/effects.gd` (`soft_dot()`)
+  - `scenes/ui/waystone_menu.gd` (scrolling list)
+  - `tests/floors_test.gd` (reads the manifest; plays 3–6, 10 and 20, or `--floors=all`)
+  - the build label, README, ARCHITECTURE (themes, roadmap rows 14–17)
+
+### How to run
+Climb from Floor 5: Ankharet now opens Floor 6. To look around, rest at a Waystone once floors are
+open. The list goes up to Floor 20.
+
+### How to test
+```bash
+godot --headless --path . res://tests/ascent_test.tscn                 # 64 checks: every floor, 1 to 20
+godot --headless --path . res://tests/floors_test.tscn                 # 497 checks: 3, 4, 5, 6, 10, 20 in full
+godot --headless --path . res://tests/floors_test.tscn -- --floors=all # every floor from 3 in full (about 7 minutes)
+python3 tools/make_floors.py                                           # regenerates Floors 3-20
+```
+- **ascent_test** loads every floor and checks it quickly:
+  - its data, the unlock chain and the ending
+  - that its boss is tougher than the floor below
+  - quests, lore, events and sigil
+  - the Waystone, camp, guide and merchant
+  - enemy camps, the sealed gate, walkable roads and music
+  - its arena and boss
+  - snow on Frosthold
+- **floors_test** plays a floor's quests, gate and boss fight in full.
+
+### Test results (2026-12-14)
+- **Headless:** all 15 suites pass with no errors or leaks: **1,602 checks**.
+
+  | Suite | Checks |
+  |---|---|
+  | ascent | 64 |
+  | floors | 497 |
+  | polish | 54 |
+  | shared | 63 |
+  | forge | 68 |
+  | net | 107 |
+  | expansion | 99 |
+  | save | 91 |
+  | story | 56 |
+  | boss | 73 |
+  | world | 197 |
+  | rpg | 131 |
+  | combat | 65 |
+  | smoke | 28 |
+  | flow | 9 |
+
+- **The full climb:** the floors test with `--floors=all` plays all 18 floors (3 to 20) end to
+  end: 1,469 checks, all passing.
+- **Windowed:** ascent_test passes. A camp and an arena screenshot of every new floor, and the snow,
+  were reviewed.
+
+### Known issues / limitations
+- **The arenas share one layout** (the dungeon builder's arena) in each floor's colours, and the
+  floors share one overworld layout. They differ in terrain, palette, props, buildings, weather and
+  music.
+- **Every model comes from the same KayKit packs,** so enemies are tinted skeletons, and buildings
+  repeat between floors.
+- **Writing:** Floors 6–8 and 10 have hand-written lore; the others' lore, and most dialogue, is
+  built from each theme's lines, so it reads more alike.
+- **Music:** seven tracks are shared among the fifteen floors.
+- **Balance:** the numbers follow a formula; a full balance pass from level 1 to 100 is planned
+  for Milestone 17.
+
+---
+
+## ⏭ Milestone 15 – Floors 21 to 50 (next)
+- Three more bands of themes, including the Floor 25 betrayal (Varek Holt seals a gate) and the
+  Floor 50 landmark (Mira's revelation).
+
+## Later
+- **Milestone 16:** Floors 51–90.
+- **Milestone 17:** Floors 91–100, the Keystone ending, and a balance pass from level 1 to 100.
+- Also possible: a dedicated server (enemies shared in every scene), unique boss attack sets, and
+  accounts, guilds and trading.

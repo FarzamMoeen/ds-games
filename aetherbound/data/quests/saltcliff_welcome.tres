@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 3
+target = "fenna"
+count = 1
+text = "Meet Fenna Brine"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Wreck Shoals"
+count = 1
+text = "Look over The Wreck Shoals"
+
+[resource]
+script = ExtResource("1_q")
+id = "saltcliff_welcome"
+title = "Arrival: The Saltcliff Coast"
+description = "Marlow Teague met you at the Gullhaven Waystone. Meet Fenna Brine, then look at The Wreck Shoals for yourself."
+giver_npc = "marlow"
+giver_name = "Marlow Teague"
+turn_in_npc = "marlow"
+turn_in_text = "Return to Marlow in camp"
+prerequisite = ""
+min_level = 21
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 1448
+reward_gold = 344
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(3)
+reward_rarity = 0

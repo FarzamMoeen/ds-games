@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "ascent_elixir"
+display_name = "Elixir of the Ascent"
+description = "Restores 300 health. It tastes of every floor below."
+kind = 1
+slot = 0
+icon = "potion"
+icon_colour = Color(0.95, 0.85, 0.4, 1)
+weight = 0.3
+value = 80
+required_level = 1
+max_stack = 10
+can_roll_rarity = false
+heal_amount = 300.0

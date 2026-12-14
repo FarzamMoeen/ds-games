@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "crystalvault_lore_2"
+title = "The Builders' Marker"
+location = "The Singing Galleries"
+floor_number = 12
+text = "A brass marker half-buried at The Singing Galleries: LUMEN FORGE · BIOME 12 · THE CRYSTAL CAVERNS.
+
+Underneath, someone has carved a lantern."

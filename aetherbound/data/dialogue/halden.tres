@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "halden"
+lines = "== start
+[quest_ready:sunkenchoir_warden] -> warden_turn_in
+[quest_active:sunkenchoir_warden] -> warden_waiting
+[quest_available:sunkenchoir_warden] -> warden_offer
+[quest_ready:sunkenchoir_survey] -> survey_turn_in
+[quest_active:sunkenchoir_survey] -> survey_waiting
+[quest_available:sunkenchoir_survey] -> survey_offer
+[quest_ready:sunkenchoir_welcome] -> welcome_turn_in
+[quest_active:sunkenchoir_welcome] -> welcome_waiting
+[quest_available:sunkenchoir_welcome] -> welcome_offer
+[quest_done:sunkenchoir_warden] -> after_warden
+Halden: The Waystone's lit and the walls are holding. That's a good day on The Sunken Cathedral.
+-> menu
+== welcome_offer
+Halden: Another climber, still standing. I'm Brother Halden, verger of the drowned.
+Halden: This is the Sunken Cathedral, $name. The sea came in during a service. The choir never stopped singing.
+Halden: Meet Wynn, chandler, in camp. Then go and look at The Flooded Nave, east of here. Only look.
+* I'll do both. -> end {start_quest:sunkenchoir_welcome}
+* Later. -> end
+== welcome_waiting
+Halden: Wynn is in camp, The Flooded Nave is east. Come back when you've seen both.
+== welcome_turn_in
+Halden: So you've seen The Flooded Nave. Now you know what we're up against.
+{complete_quest:sunkenchoir_welcome}
+Halden: Take these. Wynn will want your help, and pays fairly.
+== survey_offer
+Halden: Now I want the whole floor mapped.
+Halden: West lies The Bell Pool. Find it. Then climb The Pilgrim Steps north to The Spire Roof and look at The Sixteenth Gate's seal.
+* I'll go. -> end {start_quest:sunkenchoir_survey}
+* Not yet. -> end
+== survey_waiting
+Halden: The Bell Pool to the west, then north to The Spire Roof. Look at the seal and come back.
+== survey_turn_in
+Halden: The seal is underwater, though the gate is on the roof. Don't ask me how. I thought so.
+{complete_quest:sunkenchoir_survey}
+{set_flag:sixteenth_gate_unsealed}
+Halden: Hymn Stones rung together. The water remembers the note and draws back. Stand back.
+-> warden_offer
+== warden_offer
+Halden: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:sunkenchoir_warden}
+* Give me a moment. -> end
+== warden_waiting
+Halden: The Sixteenth Gate is open. The Drowned Choir is beyond it. Come back.
+-> menu
+== warden_turn_in
+Halden: You came back. The whole floor felt The Cantor fall.
+{complete_quest:sunkenchoir_warden}
+Halden: Take the sigil. Floor Seventeen is open above The Spire Roof.
+== after_warden
+Halden: Floor Seventeen is open above The Spire Roof. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Halden: The Spire's sixteenth floor. A drowned cathedral. The Flooded Nave east, the Bell Pool west, the Spire Roof north.
+Halden: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "clockface_shield"
+display_name = "Clockface Shield"
+description = "Taken from The Horologer, Warden of the Fifteenth Gate."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.9, 0.75, 0.5, 1)
+weight = 3.0
+value = 1929
+required_level = 27
+max_stack = 1
+model_key = "spike"
+defense = 35.4
+vitality = 7
+max_health = 108

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "eleventh_gate_wakes"
+lines = "shot 4,32,10 -> 8,58,-112 6.0 look 0,40,-90 -> 0,50,-148
+say On The Lighthouse Head, the Eleventh Gate's seal breaks with a sound like a bell.
+waitshot
+say Marlow: There. The Eleventh Gate is open.
+"

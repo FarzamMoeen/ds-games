@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "slagforged_blade"
+display_name = "Slagforged Blade"
+description = "A sword from Cinderwatch, made for Emberdeep."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(1.0, 0.6, 0.4, 1)
+weight = 2.9
+value = 479
+required_level = 18
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 54.8
+strength = 3
+agility = 2

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "corvin"
+lines = "== start
+[quest_ready:gloamwood_hunt] -> hunt_turn_in
+[quest_active:gloamwood_hunt] -> hunt_waiting
+[quest_available:gloamwood_hunt] -> hunt_offer
+[quest_active:gloamwood_welcome, !flag:met_corvin] -> first_meet
+Corvin: Stores are open. Gold or Shade Wicks, I take both.
+-> menu
+== first_meet
+{set_flag:met_corvin}
+Corvin: Nell sent you. Corvin Ashwick, candlemaker. Whatever you need on Gloamwood, I've got it or I can get it.
+-> menu
+== hunt_offer
+Corvin: Gloom Thralls put out lanterns, and Shade Sentinels follow them. Their wicks burn cold, and my candles need them.
+Corvin: Break six Gloom Thralls and two Shade Sentinels, and bring me four Shade Wicks.
+* Consider it done. -> end {start_quest:gloamwood_hunt}
+* Not today. -> end
+== hunt_waiting
+Corvin: Six Gloom Thralls, two Shade Sentinels, four Shade Wicks. The Hollow Grove is east.
+== hunt_turn_in
+Corvin: Shade Wicks, and good ones. Hand them over.
+{complete_quest:gloamwood_hunt}
+Corvin: That blade's the best I've made this season. Nell was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

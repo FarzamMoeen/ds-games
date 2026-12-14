@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "marlow"
+lines = "== start
+[quest_ready:saltcliff_warden] -> warden_turn_in
+[quest_active:saltcliff_warden] -> warden_waiting
+[quest_available:saltcliff_warden] -> warden_offer
+[quest_ready:saltcliff_survey] -> survey_turn_in
+[quest_active:saltcliff_survey] -> survey_waiting
+[quest_available:saltcliff_survey] -> survey_offer
+[quest_ready:saltcliff_welcome] -> welcome_turn_in
+[quest_active:saltcliff_welcome] -> welcome_waiting
+[quest_available:saltcliff_welcome] -> welcome_offer
+[quest_done:saltcliff_warden] -> after_warden
+Marlow: The Waystone's lit and the walls are holding. That's a good day on The Saltcliff Coast.
+-> menu
+== welcome_offer
+Marlow: Another climber, still standing. I'm Marlow Teague, harbourmaster.
+Marlow: This is the Saltcliff Coast, $name. The sea took the ships, and the cliffs took the sailors. The pirates took the rest.
+Marlow: Meet Fenna, salvager, in camp. Then go and look at The Wreck Shoals, east of here. Only look.
+* I'll do both. -> end {start_quest:saltcliff_welcome}
+* Later. -> end
+== welcome_waiting
+Marlow: Fenna is in camp, The Wreck Shoals is east. Come back when you've seen both.
+== welcome_turn_in
+Marlow: So you've seen The Wreck Shoals. Now you know what we're up against.
+{complete_quest:saltcliff_welcome}
+Marlow: Take these. Fenna will want your help, and pays fairly.
+== survey_offer
+Marlow: Now I want the whole floor mapped.
+Marlow: West lies Smugglers' Cove. Find it. Then climb The Cliff Stair north to The Lighthouse Head and look at The Eleventh Gate's seal.
+* I'll go. -> end {start_quest:saltcliff_survey}
+* Not yet. -> end
+== survey_waiting
+Marlow: Smugglers' Cove to the west, then north to The Lighthouse Head. Look at the seal and come back.
+== survey_turn_in
+Marlow: The seal is crusted with salt and barnacles, like it's been under the sea for a hundred years. I thought so.
+{complete_quest:saltcliff_survey}
+{set_flag:eleventh_gate_unsealed}
+Marlow: Black Pearls in the lighthouse lamp. The light comes back, the sea lets go. Stand back.
+-> warden_offer
+== warden_offer
+Marlow: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:saltcliff_warden}
+* Give me a moment. -> end
+== warden_waiting
+Marlow: The Eleventh Gate is open. The Drowned Hold is beyond it. Come back.
+-> menu
+== warden_turn_in
+Marlow: You came back. The whole floor felt Captain Varga fall.
+{complete_quest:saltcliff_warden}
+Marlow: Take the sigil. Floor Twelve is open above The Lighthouse Head.
+== after_warden
+Marlow: Floor Twelve is open above The Lighthouse Head. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Marlow: The Spire's eleventh floor. Cliffs and wrecks. The Wreck Shoals east, Smugglers' Cove west, the Lighthouse Head north.
+Marlow: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

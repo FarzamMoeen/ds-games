@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "echoes_lore_2"
+title = "The Builders' Marker"
+location = "The Gallery of Names"
+floor_number = 20
+text = "A brass marker half-buried at The Gallery of Names: LUMEN FORGE · BIOME 20 · THE HALL OF ECHOES.
+
+Underneath, someone has carved a lantern."

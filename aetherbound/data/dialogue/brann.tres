@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "brann"
+lines = "== start
+[quest_ready:frosthold_warden] -> warden_turn_in
+[quest_active:frosthold_warden] -> warden_waiting
+[quest_available:frosthold_warden] -> warden_offer
+[quest_ready:frosthold_survey] -> survey_turn_in
+[quest_active:frosthold_survey] -> survey_waiting
+[quest_available:frosthold_survey] -> survey_offer
+[quest_ready:frosthold_welcome] -> welcome_turn_in
+[quest_active:frosthold_welcome] -> welcome_waiting
+[quest_available:frosthold_welcome] -> welcome_offer
+[quest_done:frosthold_warden] -> after_warden
+Brann: The Waystone's lit and the walls are holding. That's a good day on Frosthold.
+-> menu
+== welcome_offer
+Brann: Another climber, still standing. I'm Brann Icewright, captain of the hold.
+Brann: This is Frosthold, $name. Ice in the walls, ice in the wind, and the dead walking out of the snow.
+Brann: Meet Yeva, furrier and smith, in camp. Then go and look at The Shattered Bastion, east of here. Only look.
+* I'll do both. -> end {start_quest:frosthold_welcome}
+* Later. -> end
+== welcome_waiting
+Brann: Yeva is in camp, The Shattered Bastion is east. Come back when you've seen both.
+== welcome_turn_in
+Brann: So you've seen The Shattered Bastion. Now you know what we're up against.
+{complete_quest:frosthold_welcome}
+Brann: Take these. Yeva will want your help, and pays fairly.
+== survey_offer
+Brann: Now I want the whole floor mapped.
+Brann: West lies Rimewater. Find it. Then climb The Icewall Stair north to The Frozen Crown and look at The Sixth Gate's seal.
+* I'll go. -> end {start_quest:frosthold_survey}
+* Not yet. -> end
+== survey_waiting
+Brann: Rimewater to the west, then north to The Frozen Crown. Look at the seal and come back.
+== survey_turn_in
+Brann: The seal is buried under ice a hand thick. No fire we have can touch it. I thought so.
+{complete_quest:frosthold_survey}
+{set_flag:sixth_gate_unsealed}
+Brann: Frost Shards from Yeva's forge, thrown into the hold's great fire. Watch the ridge. Stand back.
+-> warden_offer
+== warden_offer
+Brann: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:frosthold_warden}
+* Give me a moment. -> end
+== warden_waiting
+Brann: The Sixth Gate is open. The Glacier Hall is beyond it. Come back.
+-> menu
+== warden_turn_in
+Brann: You came back. The whole floor felt Isolde fall.
+{complete_quest:frosthold_warden}
+Brann: Take the sigil. Floor Seven is open above The Frozen Crown.
+== after_warden
+Brann: Floor Seven is waiting above the Crown. It looks warm. Too warm. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Brann: The Spire's sixth floor. A fortress town against the winter. The Shattered Bastion east, Rimewater west, the Frozen Crown north.
+Brann: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

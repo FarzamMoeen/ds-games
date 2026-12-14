@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "lune"
+lines = "== start
+[quest_ready:twinmoon_warden] -> warden_turn_in
+[quest_active:twinmoon_warden] -> warden_waiting
+[quest_available:twinmoon_warden] -> warden_offer
+[quest_ready:twinmoon_survey] -> survey_turn_in
+[quest_active:twinmoon_survey] -> survey_waiting
+[quest_available:twinmoon_survey] -> survey_offer
+[quest_ready:twinmoon_welcome] -> welcome_turn_in
+[quest_active:twinmoon_welcome] -> welcome_waiting
+[quest_available:twinmoon_welcome] -> welcome_offer
+[quest_done:twinmoon_warden] -> after_warden
+Lune: The Waystone's lit and the walls are holding. That's a good day on The Twin-Moon Marsh.
+-> menu
+== welcome_offer
+Lune: Another climber, still standing. I'm Lune Hollowell, moonwatcher.
+Lune: This is the Twin-Moon Marsh, $name. Two moons, no sun. Watch your step; the ground here is mostly water.
+Lune: Meet Gideon, bog trader, in camp. Then go and look at The Drowned Village, east of here. Only look.
+* I'll do both. -> end {start_quest:twinmoon_welcome}
+* Later. -> end
+== welcome_waiting
+Lune: Gideon is in camp, The Drowned Village is east. Come back when you've seen both.
+== welcome_turn_in
+Lune: So you've seen The Drowned Village. Now you know what we're up against.
+{complete_quest:twinmoon_welcome}
+Lune: Take these. Gideon will want your help, and pays fairly.
+== survey_offer
+Lune: Now I want the whole floor mapped.
+Lune: West lies The Moonpools. Find it. Then climb The Causeway north to The Moon Crown and look at The Nineteenth Gate's seal.
+* I'll go. -> end {start_quest:twinmoon_survey}
+* Not yet. -> end
+== survey_waiting
+Lune: The Moonpools to the west, then north to The Moon Crown. Look at the seal and come back.
+== survey_turn_in
+Lune: The seal only shows under both moons, and they never line up. I thought so.
+{complete_quest:twinmoon_survey}
+{set_flag:nineteenth_gate_unsealed}
+Lune: Moon Lily oil on the seal. It holds the moonlight until both moons agree. Stand back.
+-> warden_offer
+== warden_offer
+Lune: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:twinmoon_warden}
+* Give me a moment. -> end
+== warden_waiting
+Lune: The Nineteenth Gate is open. The Eclipse Hall is beyond it. Come back.
+-> menu
+== warden_turn_in
+Lune: You came back. The whole floor felt Selene and Sorrow fall.
+{complete_quest:twinmoon_warden}
+Lune: Take the sigil. Floor Twenty is open above The Moon Crown.
+== after_warden
+Lune: Floor Twenty is open above The Moon Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Lune: The Spire's nineteenth floor. A marsh under two moons. The Drowned Village east, the Moonpools west, the Moon Crown north.
+Lune: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

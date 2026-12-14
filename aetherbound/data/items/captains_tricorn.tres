@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "captains_tricorn"
+display_name = "Captain's Tricorn"
+description = "Taken from Captain Varga, Warden of the Eleventh Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.55, 0.78, 0.8, 1)
+weight = 3.0
+value = 1584
+required_level = 23
+max_stack = 1
+defense = 20.6
+vitality = 6
+max_health = 93

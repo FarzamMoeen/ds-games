@@ -132,13 +132,15 @@ aetherbound/
 │       ├── interactables/     chest, gate, lever, scene_door, lore_stone, waystone_rest (built in code)
 │       ├── dungeon/           dungeon_builder.gd, crypt.tscn (the Hollow Crypt), keep_hall.tscn (Varkhal's arena),
 │       │                      cinder_forge.tscn (Korrath's arena, beyond the Second Gate),
-│       │                      briar_throne.tscn, drowned_chapel.tscn, sunken_vault.tscn (Floors 3–5's boss arenas)
+│       │                      and one boss arena per floor from Floor 3 (briar_throne … echo_hall)
 │       └── floors/            floor_001/floor_001.tscn, floor_002/floor_002.tscn (the Ironvein Highlands),
-│                              floor_003 (Thornwild), floor_004 (Mirrorfall Lakes), floor_005 (the Sunken Dunes)
+│                              floor_003 … floor_020 (generated; see tools/make_floors.py)
 ├── tests/                     smoke_test (movement/world), flow_test (menu→floor→title), combat_test, rpg_test, world_test, boss_test, story_test, save_test, expansion_test, net_test, forge_test, floors_test,
-│                              shared_test (+ shared_client, run as a second process)
+│                              shared_test (+ shared_client, run as a second process), polish_test, ascent_test;
+│                              floor_manifest.json (written by make_floors.py: the ids the floor tests need)
 ├── tools/                     make_audio.py (synthesises every sound), make_floor2.py (writes Floor 2's scene and data),
-│                              floorgen.py (writes a whole floor from one description), make_floors_3_5.py (Floors 3–5)
+│                              floorgen.py (writes a whole floor from one description), make_floors.py (every floor from 3:
+│                              Floors 3–5 from make_floors_3_5.py, Floors 6 up from themes)
 └── docs/                      this file, MILESTONES.md
 ```
 
@@ -297,6 +299,14 @@ props, grass, lakes, spawners, NPCs, lore stones, the sealed gate), two enemy ty
 loot, items, a merchant, a guide and four quests with dialogue, lore, four story events, and the
 boss arena with its boss. Roads are pinned to even ramps by chains of small plateaus, so they are
 always walkable.
+
+**Themes** (Milestone 14): from Floor 6 up, `tools/make_floors.py` keeps one short THEME per floor
+(look, props, camp, people, enemies, boss, places, gear names and a few lines of writing) and turns
+it into a full description. Every number comes from the floor's level (`16 + (n − 5) × 0.865`, so
+Floor 100 is about level 98): enemy and boss health, damage and XP, gear, gold and quest rewards
+all grow from the unrounded level, so every floor is harder than the one below. Landmark floors
+(10, 20, …) get a stronger boss. `LAST` is the highest floor built: its boss opens nothing and its
+ending says the Spire is still being built. To add floors, add themes and raise `LAST`.
 
 ### Waystone – `scenes/world/common/waystone.tscn`
 ```
@@ -684,6 +694,10 @@ The `SaveManager` autoload owns three slots: `user://saves/slot_1.json` … `slo
 | 11 | Floors 3–5 | ✅ Thornwild, Mirrorfall Lakes and the Sunken Dunes from a shared floor generator: camps, guides, merchants, two enemy types each, four quests each, lore, sealed gates, three bosses (Vexis, Ysolde, Ankharet), Waystone travel to all five floors |
 | 12 | Shared enemies | ✅ The host runs the enemies and bosses of its scene for everyone there: snapshots, host-checked hits and parries, enemies that fight any player, relayed boss ground attacks, kill credit for everyone who fought (and their party) |
 | 13 | Polish | ✅ Button prompts drawn as icons for keyboard, mouse, Xbox, PlayStation and Nintendo (HUD, dialogue, cutscenes, character menu, shop), and the hardcore Memorial on the title screen |
+| 14 | Floors 6–20 | ✅ Themed floor generator, Floors 6–20 from the story bible (landmark boss on Floor 10), snow, seven new music and ambience pairs, a scrolling Waystone list, every floor tested |
+| 15 | Floors 21–50 | The next three bands, with the Floor 25 betrayal and Floor 50 landmarks |
+| 16 | Floors 51–90 | Four more bands |
+| 17 | Floors 91–100 | The trial floors, the Keystone ending, and a balance pass from level 1 to 100 |
 
 ---
 

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "skybridge_lore_3"
+title = "The Thirteenth Seal"
+location = "The Windward Crown"
+floor_number = 13
+text = "Around the Thirteenth Gate's arch: THE WARDEN SLEEPS UNTIL THE CLIMB REMEMBERS SKY BRIDGES.
+
+The letters are worn smooth where hands have touched them. Climbers touch the seal for luck before they go through."

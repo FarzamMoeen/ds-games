@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "nell"
+lines = "== start
+[quest_ready:gloamwood_warden] -> warden_turn_in
+[quest_active:gloamwood_warden] -> warden_waiting
+[quest_available:gloamwood_warden] -> warden_offer
+[quest_ready:gloamwood_survey] -> survey_turn_in
+[quest_active:gloamwood_survey] -> survey_waiting
+[quest_available:gloamwood_survey] -> survey_offer
+[quest_ready:gloamwood_welcome] -> welcome_turn_in
+[quest_active:gloamwood_welcome] -> welcome_waiting
+[quest_available:gloamwood_welcome] -> welcome_offer
+[quest_done:gloamwood_warden] -> after_warden
+Nell: The Waystone's lit and the walls are holding. That's a good day on Gloamwood.
+-> menu
+== welcome_offer
+Nell: Another climber, still standing. I'm Nell Lanternwise, lamplighter.
+Nell: This is Gloamwood, $name. The sun set here once and never came back up. We keep the lanterns lit.
+Nell: Meet Corvin, candlemaker, in camp. Then go and look at The Hollow Grove, east of here. Only look.
+* I'll do both. -> end {start_quest:gloamwood_welcome}
+* Later. -> end
+== welcome_waiting
+Nell: Corvin is in camp, The Hollow Grove is east. Come back when you've seen both.
+== welcome_turn_in
+Nell: So you've seen The Hollow Grove. Now you know what we're up against.
+{complete_quest:gloamwood_welcome}
+Nell: Take these. Corvin will want your help, and pays fairly.
+== survey_offer
+Nell: Now I want the whole floor mapped.
+Nell: West lies Murkwater. Find it. Then climb The Lantern Path north to The Twilight Crown and look at The Ninth Gate's seal.
+* I'll go. -> end {start_quest:gloamwood_survey}
+* Not yet. -> end
+== survey_waiting
+Nell: Murkwater to the west, then north to The Twilight Crown. Look at the seal and come back.
+== survey_turn_in
+Nell: The seal is wrapped in shadow. You can't see it, only feel it. I thought so.
+{complete_quest:gloamwood_survey}
+{set_flag:ninth_gate_unsealed}
+Nell: A Shade Wick candle, lit on the ridge. Shadows can't stand their own light. Stand back.
+-> warden_offer
+== warden_offer
+Nell: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:gloamwood_warden}
+* Give me a moment. -> end
+== warden_waiting
+Nell: The Ninth Gate is open. The Hall of Night is beyond it. Come back.
+-> menu
+== warden_turn_in
+Nell: You came back. The whole floor felt Morwen fall.
+{complete_quest:gloamwood_warden}
+Nell: Take the sigil. Floor Ten is open above The Twilight Crown.
+== after_warden
+Nell: Floor Ten is open above The Twilight Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Nell: The Spire's ninth floor. A forest at dusk forever. The Hollow Grove east, Murkwater west, the Twilight Crown north.
+Nell: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

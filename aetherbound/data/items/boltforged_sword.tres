@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "boltforged_sword"
+display_name = "Boltforged Sword"
+description = "A sword from Thunderrest, made for The Storm Peaks."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.7, 0.78, 0.95, 1)
+weight = 2.9
+value = 839
+required_level = 27
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 80.7
+strength = 5
+agility = 4

@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "rowan"
+lines = "== start
+[quest_ready:aldmere_warden] -> warden_turn_in
+[quest_active:aldmere_warden] -> warden_waiting
+[quest_available:aldmere_warden] -> warden_offer
+[quest_ready:aldmere_survey] -> survey_turn_in
+[quest_active:aldmere_survey] -> survey_waiting
+[quest_available:aldmere_survey] -> survey_offer
+[quest_ready:aldmere_welcome] -> welcome_turn_in
+[quest_active:aldmere_welcome] -> welcome_waiting
+[quest_available:aldmere_welcome] -> welcome_offer
+[quest_done:aldmere_warden] -> after_warden
+Rowan: The Waystone's lit and the walls are holding. That's a good day on The Kingdom of Aldmere.
+-> menu
+== welcome_offer
+Rowan: Another climber, still standing. I'm Sir Rowan Vale, knight of the empty throne.
+Rowan: This is Aldmere, $name. A kingdom with a market, an abbey, an army of the dead and a throne nobody sits on.
+Rowan: Meet Hester, royal provisioner, in camp. Then go and look at The King's Road, east of here. Only look.
+* I'll do both. -> end {start_quest:aldmere_welcome}
+* Later. -> end
+== welcome_waiting
+Rowan: Hester is in camp, The King's Road is east. Come back when you've seen both.
+== welcome_turn_in
+Rowan: So you've seen The King's Road. Now you know what we're up against.
+{complete_quest:aldmere_welcome}
+Rowan: Take these. Hester will want your help, and pays fairly.
+== survey_offer
+Rowan: Now I want the whole floor mapped.
+Rowan: West lies Aldmere Abbey. Find it. Then climb The Processional north to The Throne Hill and look at The Eighth Gate's seal.
+* I'll go. -> end {start_quest:aldmere_survey}
+* Not yet. -> end
+== survey_waiting
+Rowan: Aldmere Abbey to the west, then north to The Throne Hill. Look at the seal and come back.
+== survey_turn_in
+Rowan: The seal is a king's seal, and only a king's word opens it. I thought so.
+{complete_quest:aldmere_survey}
+{set_flag:eighth_gate_unsealed}
+Rowan: A hundred royal seals melted into one. If the king won't speak, his orders will. Stand back.
+-> warden_offer
+== warden_offer
+Rowan: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:aldmere_warden}
+* Give me a moment. -> end
+== warden_waiting
+Rowan: The Eighth Gate is open. The Empty Throne Room is beyond it. Come back.
+-> menu
+== warden_turn_in
+Rowan: You came back. The whole floor felt King Aldric fall.
+{complete_quest:aldmere_warden}
+Rowan: Take the sigil. Floor Nine is open above The Throne Hill.
+== after_warden
+Rowan: Floor Nine is open above the hill. It's dark up there, they say. Always dusk. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Rowan: The Spire's eighth floor. A kingdom without a king. The King's Road east, the abbey west, the Throne Hill north.
+Rowan: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

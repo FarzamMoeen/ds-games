@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "tibbs"
+lines = "== start
+[quest_ready:sporewild_warden] -> warden_turn_in
+[quest_active:sporewild_warden] -> warden_waiting
+[quest_available:sporewild_warden] -> warden_offer
+[quest_ready:sporewild_survey] -> survey_turn_in
+[quest_active:sporewild_survey] -> survey_waiting
+[quest_available:sporewild_survey] -> survey_offer
+[quest_ready:sporewild_welcome] -> welcome_turn_in
+[quest_active:sporewild_welcome] -> welcome_waiting
+[quest_available:sporewild_welcome] -> welcome_offer
+[quest_done:sporewild_warden] -> after_warden
+Tibbs: The Waystone's lit and the walls are holding. That's a good day on The Sporewild.
+-> menu
+== welcome_offer
+Tibbs: Another climber, still standing. I'm Tibbs Mallow, spore warden.
+Tibbs: This is the Sporewild, $name. Breathe through cloth. The jungle breathes back.
+Tibbs: Meet Ula, herbalist, in camp. Then go and look at The Rot Gardens, east of here. Only look.
+* I'll do both. -> end {start_quest:sporewild_welcome}
+* Later. -> end
+== welcome_waiting
+Tibbs: Ula is in camp, The Rot Gardens is east. Come back when you've seen both.
+== welcome_turn_in
+Tibbs: So you've seen The Rot Gardens. Now you know what we're up against.
+{complete_quest:sporewild_welcome}
+Tibbs: Take these. Ula will want your help, and pays fairly.
+== survey_offer
+Tibbs: Now I want the whole floor mapped.
+Tibbs: West lies Glowmere. Find it. Then climb The Root Ladder north to The Canopy Crown and look at The Fourteenth Gate's seal.
+* I'll go. -> end {start_quest:sporewild_survey}
+* Not yet. -> end
+== survey_waiting
+Tibbs: Glowmere to the west, then north to The Canopy Crown. Look at the seal and come back.
+== survey_turn_in
+Tibbs: The seal is grown over with fungus as thick as bark. I thought so.
+{complete_quest:sporewild_survey}
+{set_flag:fourteenth_gate_unsealed}
+Tibbs: Glowcap brew on the fungus. It eats the rot faster than the rot eats stone. Stand back.
+-> warden_offer
+== warden_offer
+Tibbs: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:sporewild_warden}
+* Give me a moment. -> end
+== warden_waiting
+Tibbs: The Fourteenth Gate is open. The Spore Heart is beyond it. Come back.
+-> menu
+== warden_turn_in
+Tibbs: You came back. The whole floor felt Mycora fall.
+{complete_quest:sporewild_warden}
+Tibbs: Take the sigil. Floor Fifteen is open above The Canopy Crown.
+== after_warden
+Tibbs: Floor Fifteen is open above The Canopy Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Tibbs: The Spire's fourteenth floor. A jungle of fungus. The Rot Gardens east, Glowmere west, the Canopy Crown north.
+Tibbs: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

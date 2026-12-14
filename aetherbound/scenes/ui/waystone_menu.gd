@@ -14,6 +14,10 @@ var destinations: Array[int] = []
 var _root: Control
 var _title: Label
 var _list: VBoxContainer
+## Holds the buttons; at most VISIBLE_ROWS show at once.
+var scroll: ScrollContainer
+const VISIBLE_ROWS := 8
+const ROW := 54.0
 var _open := false
 
 
@@ -51,6 +55,7 @@ func open(point: WaystoneRest) -> void:
 		b.disabled = here
 		destinations.append(n)
 	_button("Leave", "Leave", close)
+	scroll.custom_minimum_size = Vector2(440, minf(_list.get_child_count(), VISIBLE_ROWS) * ROW - 10.0)
 	if floor_node and floor_node.player:
 		floor_node.player.input_enabled = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -145,7 +150,13 @@ func _build() -> void:
 	sub.add_theme_font_size_override("font_size", 15)
 	sub.add_theme_color_override("font_color", Color(0.75, 0.85, 0.95))
 	box.add_child(sub)
+	# The list scrolls once there are more floors than fit (follows the focused button).
+	scroll = ScrollContainer.new()
+	scroll.name = "Scroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	box.add_child(scroll)
 	_list = VBoxContainer.new()
 	_list.add_theme_constant_override("separation", 10)
-	_list.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	box.add_child(_list)
+	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(_list)

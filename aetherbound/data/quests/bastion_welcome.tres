@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/superior_healing_draught.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 3
+target = "osric"
+count = 1
+text = "Meet Osric Tenmark"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Ten Towers"
+count = 1
+text = "Look over The Ten Towers"
+
+[resource]
+script = ExtResource("1_q")
+id = "bastion_welcome"
+title = "Arrival: The Bastion of the First Ten"
+description = "Mira Solenne met you at the Bastion Waystone. Meet Osric Tenmark, then look at The Ten Towers for yourself."
+giver_npc = "mira"
+giver_name = "Mira Solenne"
+turn_in_npc = "mira"
+turn_in_text = "Return to Mira in camp"
+prerequisite = ""
+min_level = 20
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 1360
+reward_gold = 330
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(3)
+reward_rarity = 0

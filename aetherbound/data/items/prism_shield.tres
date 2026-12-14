@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "prism_shield"
+display_name = "Prism Shield"
+description = "A shield carried on The Crystal Caverns."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.7, 0.9, 1.0, 1)
+weight = 6.5
+value = 698
+required_level = 22
+max_stack = 1
+model_key = "round"
+defense = 28.0
+vitality = 4

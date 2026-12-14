@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "crowned_helm"
+display_name = "Crowned Helm"
+description = "Worn by the people of Aldmere Market."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.85, 0.82, 0.7, 1)
+weight = 1.6
+value = 462
+required_level = 20
+max_stack = 1
+defense = 16.0
+endurance = 3
+agility = 2

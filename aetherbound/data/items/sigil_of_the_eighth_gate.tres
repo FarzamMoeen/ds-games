@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "sigil_of_the_eighth_gate"
+display_name = "Sigil of the Eighth Gate"
+description = "The eighth gate opened for you; the ninth is listening."
+kind = 0
+slot = 5
+icon = "charm"
+icon_colour = Color(1.0, 0.85, 0.55, 1)
+weight = 0.3
+value = 1458
+required_level = 21
+max_stack = 1
+strength = 5
+vitality = 5
+endurance = 4
+agility = 2
+max_health = 81

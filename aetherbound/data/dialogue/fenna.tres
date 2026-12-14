@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "fenna"
+lines = "== start
+[quest_ready:saltcliff_hunt] -> hunt_turn_in
+[quest_active:saltcliff_hunt] -> hunt_waiting
+[quest_available:saltcliff_hunt] -> hunt_offer
+[quest_active:saltcliff_welcome, !flag:met_fenna] -> first_meet
+Fenna: Stores are open. Gold or Black Pearls, I take both.
+-> menu
+== first_meet
+{set_flag:met_fenna}
+Fenna: Marlow sent you. Fenna Brine, salvager. Whatever you need on The Saltcliff Coast, I've got it or I can get it.
+-> menu
+== hunt_offer
+Fenna: Drowned Corsairs still work the Wreck Shoals, and Reef Sentinels guard them. Their purses are full of Black Pearls, and pearls buy everything here.
+Fenna: Break six Drowned Corsairs and two Reef Sentinels, and bring me four Black Pearls.
+* Consider it done. -> end {start_quest:saltcliff_hunt}
+* Not today. -> end
+== hunt_waiting
+Fenna: Six Drowned Corsairs, two Reef Sentinels, four Black Pearls. The Wreck Shoals is east.
+== hunt_turn_in
+Fenna: Black Pearls, and good ones. Hand them over.
+{complete_quest:saltcliff_hunt}
+Fenna: That blade's the best I've made this season. Marlow was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

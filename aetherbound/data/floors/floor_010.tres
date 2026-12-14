@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 10
+display_name = "The Bastion of the First Ten"
+subtitle = "The fortress raised by the first ten climbers to reach it"
+scene_path = "res://scenes/world/floors/floor_010/floor_010.tscn"
+recommended_level = 20
+music_town = "bastion"
+music_wild = "bastion"
+ambience = "bastion"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 4, "cloudy": 3, "rain": 1, "mist": 1}
+loading_tips = PackedStringArray("Oathless Thralls come in groups. Keep your back to something solid.", "Bastion Sentinels block often. Heavy blows and parries open them up.", "Osric buys Oath Tokens. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Tenth Gate waits on The Bastion Wall, north of camp.")

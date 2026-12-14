@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "vargas_boarding_sabre"
+display_name = "Varga's Boarding Sabre"
+description = "Captain Varga's own weapon, taken in The Drowned Hold."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.55, 0.78, 0.8, 1)
+weight = 8.0
+value = 1729
+required_level = 23
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 77.3
+strength = 6
+agility = 3

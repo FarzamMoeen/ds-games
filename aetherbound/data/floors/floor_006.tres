@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 6
+display_name = "Frosthold"
+subtitle = "A fortress town at the edge of the endless winter"
+scene_path = "res://scenes/world/floors/floor_006/floor_006.tscn"
+recommended_level = 17
+music_town = "frost"
+music_wild = "frost"
+ambience = "frost"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 2, "cloudy": 3, "snow": 5, "mist": 1}
+loading_tips = PackedStringArray("Rimebound Thralls come in groups. Keep your back to something solid.", "Glacier Sentinels block often. Heavy blows and parries open them up.", "Yeva buys Frost Shards. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Sixth Gate waits on The Frozen Crown, north of camp.")

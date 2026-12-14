@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 13
+display_name = "The Sky Bridges"
+subtitle = "Islands strung together by bridges over nothing"
+scene_path = "res://scenes/world/floors/floor_013/floor_013.tscn"
+recommended_level = 23
+music_town = "kingdom"
+music_wild = "kingdom"
+ambience = "kingdom"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 6, "cloudy": 3}
+loading_tips = PackedStringArray("Windborn Thralls come in groups. Keep your back to something solid.", "Span Sentinels block often. Heavy blows and parries open them up.", "Tobin buys Sky Silks. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Thirteenth Gate waits on The Windward Crown, north of camp.")

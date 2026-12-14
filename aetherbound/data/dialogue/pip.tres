@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "pip"
+lines = "== start
+[quest_ready:emberdeep_hunt] -> hunt_turn_in
+[quest_active:emberdeep_hunt] -> hunt_waiting
+[quest_available:emberdeep_hunt] -> hunt_offer
+[quest_active:emberdeep_welcome, !flag:met_pip] -> first_meet
+Pip: Stores are open. Gold or Ember Ores, I take both.
+-> menu
+== first_meet
+{set_flag:met_pip}
+Pip: Dagny sent you. Pip Tallow, lampwright. Whatever you need on Emberdeep, I've got it or I can get it.
+-> menu
+== hunt_offer
+Pip: Cinder Thralls walk the Slag Galleries, and Magma Sentinels with them. Their chests hold Ember Ore, and my lamps keep this camp alive in the dark.
+Pip: Break six Cinder Thralls and two Magma Sentinels, and bring me four Ember Ores.
+* Consider it done. -> end {start_quest:emberdeep_hunt}
+* Not today. -> end
+== hunt_waiting
+Pip: Six Cinder Thralls, two Magma Sentinels, four Ember Ores. The Slag Galleries is east.
+== hunt_turn_in
+Pip: Ember Ores, and good ones. Hand them over.
+{complete_quest:emberdeep_hunt}
+Pip: That blade's the best I've made this season. Dagny was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

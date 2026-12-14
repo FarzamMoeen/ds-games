@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "emberdeep_lore_1"
+title = "The Miner's Roll"
+location = "Cinderwatch"
+floor_number = 7
+text = "A roll of names nailed by the lift, each with a mark: a pick for those still digging, a flame for those the deep took.
+
+The flames outnumber the picks."

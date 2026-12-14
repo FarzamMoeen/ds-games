@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "haldis"
+lines = "== start
+[quest_ready:stormpeaks_warden] -> warden_turn_in
+[quest_active:stormpeaks_warden] -> warden_waiting
+[quest_available:stormpeaks_warden] -> warden_offer
+[quest_ready:stormpeaks_survey] -> survey_turn_in
+[quest_active:stormpeaks_survey] -> survey_waiting
+[quest_available:stormpeaks_survey] -> survey_offer
+[quest_ready:stormpeaks_welcome] -> welcome_turn_in
+[quest_active:stormpeaks_welcome] -> welcome_waiting
+[quest_available:stormpeaks_welcome] -> welcome_offer
+[quest_done:stormpeaks_warden] -> after_warden
+Haldis: The Waystone's lit and the walls are holding. That's a good day on The Storm Peaks.
+-> menu
+== welcome_offer
+Haldis: Another climber, still standing. I'm Haldis Stormborn, peak warden.
+Haldis: This is the Storm Peaks, $name. If your hair stands on end, lie down. If it doesn't, lie down anyway.
+Haldis: Meet Quinn, lightning smith, in camp. Then go and look at The Shattered Peak, east of here. Only look.
+* I'll do both. -> end {start_quest:stormpeaks_welcome}
+* Later. -> end
+== welcome_waiting
+Haldis: Quinn is in camp, The Shattered Peak is east. Come back when you've seen both.
+== welcome_turn_in
+Haldis: So you've seen The Shattered Peak. Now you know what we're up against.
+{complete_quest:stormpeaks_welcome}
+Haldis: Take these. Quinn will want your help, and pays fairly.
+== survey_offer
+Haldis: Now I want the whole floor mapped.
+Haldis: West lies The Stormwell. Find it. Then climb The Thunder Stair north to The Storm Crown and look at The Eighteenth Gate's seal.
+* I'll go. -> end {start_quest:stormpeaks_survey}
+* Not yet. -> end
+== survey_waiting
+Haldis: The Stormwell to the west, then north to The Storm Crown. Look at the seal and come back.
+== survey_turn_in
+Haldis: The seal is charged. Touch it and you'll fly. I thought so.
+{complete_quest:stormpeaks_survey}
+{set_flag:eighteenth_gate_unsealed}
+Haldis: Storm Glass rods around the gate, to drink the lightning. When it's quiet, it opens. Stand back.
+-> warden_offer
+== warden_offer
+Haldis: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:stormpeaks_warden}
+* Give me a moment. -> end
+== warden_waiting
+Haldis: The Eighteenth Gate is open. The Thunder Hall is beyond it. Come back.
+-> menu
+== warden_turn_in
+Haldis: You came back. The whole floor felt Thundrel fall.
+{complete_quest:stormpeaks_warden}
+Haldis: Take the sigil. Floor Nineteen is open above The Storm Crown.
+== after_warden
+Haldis: Floor Nineteen is open above The Storm Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Haldis: The Spire's eighteenth floor. Mountains and lightning. The Shattered Peak east, the Stormwell west, the Storm Crown north.
+Haldis: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

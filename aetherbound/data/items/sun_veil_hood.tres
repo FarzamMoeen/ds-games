@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "sun_veil_hood"
+display_name = "Sun-Veil Hood"
+description = "Worn by the people of Brinewell."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.95, 0.95, 0.92, 1)
+weight = 1.6
+value = 727
+required_level = 27
+max_stack = 1
+defense = 22.0
+endurance = 4
+agility = 3

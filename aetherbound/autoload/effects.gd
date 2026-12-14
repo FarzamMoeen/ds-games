@@ -171,6 +171,10 @@ var _dot: GradientTexture2D
 
 ## A soft round spot (white centre fading to clear), generated once and shared by every effect,
 ## so particles read as glowing motes rather than hard squares.
+func soft_dot() -> GradientTexture2D:
+	return _soft_dot()
+
+
 func _soft_dot() -> GradientTexture2D:
 	if _dot == null:
 		var g := Gradient.new()

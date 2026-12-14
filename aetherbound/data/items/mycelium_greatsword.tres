@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "mycelium_greatsword"
+display_name = "Mycelium Greatsword"
+description = "A two-handed blade forged on The Sporewild. Heavy, and worth it."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(0.9, 0.6, 0.8, 1)
+weight = 7.8
+value = 937
+required_level = 25
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 94.3
+strength = 5

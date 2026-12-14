@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "floor8_arrival"
+lines = "fade out 0.01
+shot 90,70,120 -> 30,40,70 8.0 look 0,20,-60 -> 0,22,0
+fade in 1.5
+title FLOOR 8 | The Kingdom of Aldmere
+say The Waystone lets go, and you hear a market bell.
+say Green fields, a royal road and a town that still trades. To the north, a hill where a castle used to be.
+waitshot
+shot 30,40,70 -> @player+3,3,6 4.0 look 0,22,0 -> @player+0,1.4,0
+say Rowan: Welcome to Aldmere, climber. Bow to the throne if you like. Nobody's on it.
+waitshot
+"

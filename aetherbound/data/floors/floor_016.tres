@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 16
+display_name = "The Sunken Cathedral"
+subtitle = "A cathedral half under a still sea"
+scene_path = "res://scenes/world/floors/floor_016/floor_016.tscn"
+recommended_level = 26
+music_town = "coast"
+music_wild = "coast"
+ambience = "coast"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 2, "cloudy": 3, "mist": 5}
+loading_tips = PackedStringArray("Drowned Choristers come in groups. Keep your back to something solid.", "Nave Sentinels block often. Heavy blows and parries open them up.", "Wynn buys Hymn Stones. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Sixteenth Gate waits on The Spire Roof, north of camp.")

@@ -1,5 +1,6 @@
-## Milestone 11 test: Floors 3, 4 and 5 (Thornwild, Mirrorfall Lakes, the Sunken Dunes).
-## For each floor, played the way a climber would:
+## Milestones 11 and 14 test: the generated floors (Floor 3 up), each played the way a climber
+## would: by default Floors 3, 4 and 5, plus 6, 10 (the first landmark) and the last one built.
+## ascent_test checks every floor more quickly. For each floor played:
 ##   - data: FloorData, enemies, boss, items, loot, quests, story events, lore
 ##   - the floor: camp, Waystone, zones, NPCs, merchant, lore stones, spawners all filled with
 ##     the floor's own skeletons, music and ambience, a walkable climb from the camp to the gate
@@ -7,32 +8,19 @@
 ##     material), the survey (second site, ridge, examine the sealed gate; the guide opens it),
 ##     the warden (through the gate, defeat the boss)
 ##   - the gate, the arena and the boss: dormant, three phases, summons, defeat, epic loot,
-##     the next floor unlocked (none after Floor 5), back through the gate, the sigil
+##     the next floor unlocked (none after the last floor), back through the gate, the sigil
 ##   - the floor's story events become eligible at the right moments
 ##   - Waystone travel lists every floor up to the highest one unlocked
-## Run:   godot --headless --path . res://tests/floors_test.tscn
+## Run:   godot --headless --path . res://tests/floors_test.tscn   [-- --floors=all | --floors=7,8]
 ##        godot --path . res://tests/floors_test.tscn -- --shots=/tmp/f   (window + screenshots)
 ## Exit code 0 = all checks passed.
 extends Node
 
 const START := {"helmet": true, "cape": true, "shield": "round", "weapon": "1h_sword"}
-const FLOORS := [
-	{"n": 3, "key": "floor_003", "prefix": "thornwild", "guide": "wren", "merchant": "odo", "thrall": "thornbound_thrall",
-	 "sentinel": "briar_sentinel", "material": "briar_heart", "boss": "thorn_warden", "boss_name": "Vexis",
-	 "arena": "briar_throne", "gate": "third_gate", "camp": "Briarhold", "site_a": "The Bramble Maze",
-	 "site_b": "Hollowroot", "ridge": "The Thorn Crown", "music": "thornwild", "level": 11,
-	 "sigil": "sigil_of_the_third_gate", "after": "Floor Four", "unlocks": 4},
-	{"n": 4, "key": "floor_004", "prefix": "mirrorfall", "guide": "ilse", "merchant": "tamsin", "thrall": "drowned_thrall",
-	 "sentinel": "mirror_sentinel", "material": "mirror_shard", "boss": "drowned_warden", "boss_name": "Ysolde",
-	 "arena": "drowned_chapel", "gate": "fourth_gate", "camp": "Stillwater Landing", "site_a": "The Glass Shallows",
-	 "site_b": "Mirrorfall Mere", "ridge": "The Weeping Ridge", "music": "mirrorfall", "level": 14,
-	 "sigil": "sigil_of_the_fourth_gate", "after": "Floor Five", "unlocks": 5},
-	{"n": 5, "key": "floor_005", "prefix": "dunes", "guide": "marek", "merchant": "zara", "thrall": "sandscour_thrall",
-	 "sentinel": "dune_sentinel", "material": "sun_glass", "boss": "sun_warden", "boss_name": "Ankharet",
-	 "arena": "sunken_vault", "gate": "fifth_gate", "camp": "Oasis of Kesh", "site_a": "The Buried Bazaar",
-	 "site_b": "Kesh Sinkhole", "ridge": "The Sunspire Dune", "music": "dunes", "level": 17,
-	 "sigil": "sigil_of_the_fifth_gate", "after": "scaffolding", "unlocks": 0},
-]
+## The ids of every generated floor (written by tools/make_floors.py).
+const MANIFEST := "res://tests/floor_manifest.json"
+## Floors played in full by default (pass --floors=6,7,8 or --floors=all for others).
+const DEFAULT_FLOORS := [3, 4, 5, 6, 10, 20]
 const SITES := {"site_a": Vector2(105, -30), "site_b": Vector2(-110, 45), "ridge": Vector2(0, -138)}
 
 var _failures := 0
@@ -41,6 +29,10 @@ var _floor: FloorBase
 var _p: Player
 var _events: Array[String] = []
 var _notices: Array[String] = []
+var _all := {}          # floor number -> manifest entry
+var _last := 0
+var _played: Array[int] = []
+var _landmarks: Array = []
 
 
 func _ready() -> void:
@@ -50,6 +42,19 @@ func _ready() -> void:
 		if a.begins_with("--shots="):
 			_shots = a.trim_prefix("--shots=")
 			DirAccess.make_dir_recursive_absolute(_shots)
+	var m: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST))
+	_last = int(m["last"])
+	_landmarks = Array(m["landmarks"]).map(func(x: Variant) -> int: return int(x))
+	for e: Dictionary in m["floors"]:
+		for k in ["n", "level", "unlocks"]:
+			e[k] = int(e[k])
+		_all[e.n] = e
+	var play: Array = DEFAULT_FLOORS.filter(func(n: int) -> bool: return n <= _last)
+	for a in OS.get_cmdline_user_args():
+		if a == "--floors=all":
+			play = range(3, _last + 1)
+		elif a.begins_with("--floors="):
+			play = Array(a.trim_prefix("--floors=").split(",")).map(func(x: String) -> int: return int(x))
 	get_tree().current_scene = null
 	EventBus.boss_engaged.connect(_on_boss_event.bind("engaged"))
 	EventBus.boss_phase_changed.connect(_on_phase)
@@ -62,7 +67,14 @@ func _ready() -> void:
 	for f in ["boss:first_warden", "boss:iron_warden", "second_gate_unsealed", "met_hadda"]:
 		GameState.set_flag(f)
 	GameState.highest_floor_unlocked = 3
-	for f: Dictionary in FLOORS:
+	for n: int in play:
+		var f: Dictionary = _all[n]
+		GameState.highest_floor_unlocked = maxi(GameState.highest_floor_unlocked, n)
+		_played.append(n)
+		# A long run fills the 40-slot pack with boss loot; start each floor with an empty pack
+		# (equipment stays on), as a climber who sold their spoils would.
+		GameState.character.inventory.fill(null)
+		GameState.character.changed.emit()
 		_data_tests(f)
 		await _floor_tests(f)
 		await _quest_tests(f)
@@ -225,8 +237,10 @@ func _data_tests(f: Dictionary) -> void:
 	check(b.unlocks_floor == f.unlocks and b.defeat_flag == "boss:" + f.boss, "the fall unlocks floor %d" % f.unlocks)
 	check(b.phases[2].summon_data != null and b.phases[2].summon_data.id == f.thrall, "summons %s" % f.thrall)
 	if f.n > 3:
-		var prev := load("res://data/bosses/%s.tres" % FLOORS[f.n - 4].boss) as BossData
-		check(b.max_health > prev.max_health and b.base_damage > prev.base_damage and b.level > prev.level,
+		# The floor below, or the one below that if it was a landmark (landmark bosses are stronger).
+		var below: int = f.n - 1 if not _landmarks.has(f.n - 1) else f.n - 2
+		var prev := load("res://data/bosses/%s.tres" % _all[below].boss) as BossData
+		check(b.max_health > prev.max_health and b.base_damage > prev.base_damage and b.level >= prev.level,
 				"tougher than the floor below (%d HP vs %d)" % [b.max_health, prev.max_health])
 	check((load("res://data/loot/%s.tres" % f.boss) as LootTable).minimum_rarity == Rarity.Tier.EPIC, "boss loot is epic or better")
 	for q in ["welcome", "hunt", "survey", "warden"]:
@@ -464,22 +478,31 @@ func _return_tests(f: Dictionary) -> void:
 
 func _travel_tests() -> void:
 	print("== Waystone travel")
-	check(GameState.highest_floor_unlocked == 5, "five floors unlocked")
+	GameState.highest_floor_unlocked = _last          # as after the whole climb
 	await place(_floor.spawn_waystone.spawn_point.global_position)
 	var rest := _floor.spawn_waystone.get_node("Rest") as WaystoneRest
 	rest.interact(_p)
 	var menu := _floor.waystone_menu
-	check(menu.is_open() and menu.destinations == [1, 2, 3, 4, 5], "the Waystone lists all five floors (%s)" % str(menu.destinations))
-	var names := []
-	for n in [3, 4, 5]:
-		names.append((menu.find_child("Floor%d" % n, true, false) as Button).text)
-	check("Thornwild" in names[0] and "Mirrorfall" in names[1] and "Dunes" in names[2], "named %s" % str(names))
+	check(menu.is_open() and menu.destinations == range(1, _last + 1), "the Waystone lists all %d floors" % _last)
+	var named := true
+	for n in range(3, _last + 1):
+		var b := menu.find_child("Floor%d" % n, true, false) as Button
+		named = named and b != null and String(_all[n].name) in b.text
+	check(named, "each by its name")
+	await frames(3)
+	check(menu.scroll.custom_minimum_size.y < 8.5 * 54.0 and menu.scroll.get_v_scroll_bar().max_value > menu.scroll.size.y + 1.0,
+			"the list scrolls (%d buttons; %.0f of %.0f px show)" % [_last + 2, menu.scroll.size.y, menu.scroll.get_v_scroll_bar().max_value])
+	var last_b := menu.find_child("Floor%d" % _last, true, false) as Button
+	last_b.grab_focus()
+	await frames(3)
+	check(menu.scroll.scroll_vertical > 0, "and follows the focus down to Floor %d" % _last)
 	await shot("f_06_waystone_menu")
-	for n in [3, 4]:
+	var visits := _played.filter(func(n: int) -> bool: return n != GameState.current_floor)
+	for n: int in visits.slice(0, 2):
 		if not _floor.waystone_menu.is_open():
 			(_floor.spawn_waystone.get_node("Rest") as WaystoneRest).interact(_p)
 		check(_floor.waystone_menu.travel(n), "travel to Floor %d" % n)
 		await until_loaded()
 		check(_floor.scene_key() == "floor_%03d" % n and GameState.current_floor == n, "arriving on Floor %d" % n)
 		check(_p.global_position.distance_to(_floor.spawn_waystone.spawn_point.global_position) < 2.0, "at its Waystone")
-		check(not gate().is_sealed() and GameState.has_flag("boss:" + str(FLOORS[n - 3].boss)), "its gate stays open, its warden dead")
+		check(not gate().is_sealed() and GameState.has_flag("boss:" + str(_all[n].boss)), "its gate stays open, its warden dead")

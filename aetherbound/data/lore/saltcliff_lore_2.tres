@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "saltcliff_lore_2"
+title = "The Builders' Marker"
+location = "The Wreck Shoals"
+floor_number = 11
+text = "A brass marker half-buried at The Wreck Shoals: LUMEN FORGE · BIOME 11 · THE SALTCLIFF COAST.
+
+Underneath, someone has carved a lantern."

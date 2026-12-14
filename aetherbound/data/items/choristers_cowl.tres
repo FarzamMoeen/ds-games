@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "choristers_cowl"
+display_name = "Chorister's Cowl"
+description = "Worn by the people of Tidebell."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.7, 0.82, 0.9, 1)
+weight = 1.6
+value = 697
+required_level = 27
+max_stack = 1
+defense = 21.3
+endurance = 4
+agility = 3

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "floor6_arrival"
+lines = "fade out 0.01
+shot 90,70,120 -> 30,40,70 8.0 look 0,20,-60 -> 0,22,0
+fade in 1.5
+title FLOOR 6 | Frosthold
+say The Waystone lets go, and the cold bites at once.
+say Snow and stone and a fortress with its fire still burning. To the north, a ridge wears a crown of ice.
+waitshot
+shot 30,40,70 -> @player+3,3,6 4.0 look 0,22,0 -> @player+0,1.4,0
+say Brann: Inside the walls, climber, and stay near the fire. The cold kills slower than the dead, but it's patient.
+waitshot
+"

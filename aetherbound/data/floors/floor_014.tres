@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 14
+display_name = "The Sporewild"
+subtitle = "A jungle that breathes"
+scene_path = "res://scenes/world/floors/floor_014/floor_014.tscn"
+recommended_level = 24
+music_town = "gloam"
+music_wild = "gloam"
+ambience = "gloam"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 2, "rain": 4, "mist": 4}
+loading_tips = PackedStringArray("Sporebound Thralls come in groups. Keep your back to something solid.", "Bloom Sentinels block often. Heavy blows and parries open them up.", "Ula buys Glowcaps. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Fourteenth Gate waits on The Canopy Crown, north of camp.")

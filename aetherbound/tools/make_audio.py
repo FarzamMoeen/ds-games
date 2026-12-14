@@ -575,12 +575,129 @@ def floors_3_5():
                  drums={"pattern": ["T", "", "", "T", "S", "", "T", ""], "level": 0.5})
 
 
+def floors_6_20():
+    """Milestone 14: seven pairs of music and ambience shared by Floors 6-20 (see make_floors.py).
+    Generated after everything else, so the earlier files stay identical."""
+    L = 24.0
+    n = int(SR * L)
+    t = np.arange(n) / SR
+
+    def chimes(count, lo, hi, decay, level):
+        out = np.zeros(n - SR)
+        for k in range(count):
+            place_loop(out, bell(rng.uniform(lo, hi), 2.5, decay=decay, bright=0.5) * level, rng.uniform(0, L - 1.0))
+        return out
+
+    # Frost: a thin, high wind with ice chimes.
+    gale = filt(brown(L), "low", 700) * (0.5 + 0.5 * np.sin(2 * np.pi * t / L * 3) ** 2)
+    hiss = filt(noise(L), "band", (2000, 6000)) * 0.12
+    save("ambience", "frost", norm(loop_smooth(gale + hiss) + chimes(9, 1800, 3200, 4.0, 0.08), 0.5), quality=3)
+    # Ember: a deep rumble of lava, and crackling.
+    rumble = filt(brown(L), "low", 140) * (0.8 + 0.2 * np.sin(2 * np.pi * t / L * 2))
+    bed = loop_smooth(rumble + filt(noise(L), "low", 400) * 0.2)
+    pops = np.zeros(len(bed))
+    for k in range(60):
+        d = rng.uniform(0.01, 0.04)
+        place_loop(pops, filt(noise(d), "band", (800, 4000)) * env(int(SR * d), 0.0005, 60) * rng.uniform(0.2, 0.7),
+                   rng.uniform(0, L - 1.0))
+    save("ambience", "ember", norm(bed + pops * 0.5, 0.5), quality=3)
+    # Kingdom: a mild breeze, birds far off and a distant tower bell.
+    breeze = loop_smooth(filt(brown(L), "low", 500) * 0.6)
+    save("ambience", "kingdom", norm(breeze + chimes(3, 300, 420, 1.2, 0.18), 0.5), quality=3)
+    # Gloam: night insects and owls.
+    crick = np.zeros(n)
+    for k in range(4):
+        f = rng.uniform(3800, 5400)
+        gate = (np.sin(2 * np.pi * rng.uniform(10, 18) * t + k) > 0.5).astype(float)
+        crick += np.sin(2 * np.pi * f * t) * filt(gate, "low", 100) * 0.04
+    bed = loop_smooth(filt(brown(L), "low", 300) * 0.3 + crick)
+    owls = np.zeros(len(bed))
+    for k in range(4):
+        at = rng.uniform(0, L - 2.0)
+        for h in range(2):
+            d = 0.35
+            tt = t_axis(d)
+            hoot = sine(glide(420, 360, d), d) * np.sin(np.pi * tt / d) ** 2
+            place_loop(owls, hoot * 0.2, at + h * 0.5)
+    save("ambience", "gloam", norm(bed + owls, 0.5), quality=3)
+    # Bastion: a great hall, a hum and a slow wind through arches.
+    hum = 0.2 * np.sin(2 * np.pi * 49 * t) + 0.12 * np.sin(2 * np.pi * 73.5 * t)
+    arch = filt(noise(L), "band", (200, 700)) * (0.4 + 0.6 * np.sin(2 * np.pi * t / L * 2) ** 2) * 0.4
+    save("ambience", "bastion", norm(loop_smooth(hum + arch), 0.5), quality=3)
+    # Coast: breaking waves and gulls.
+    swell = (0.3 + 0.7 * np.sin(2 * np.pi * t / 6.0) ** 6)
+    waves = filt(noise(L), "low", 1800) * swell + filt(brown(L), "low", 200) * 0.3
+    bed = loop_smooth(waves)
+    gulls = np.zeros(len(bed))
+    for k in range(6):
+        d = rng.uniform(0.25, 0.4)
+        tt = t_axis(d)
+        cry = sine(glide(rng.uniform(1300, 1700), rng.uniform(800, 1000), d), d) * np.sin(np.pi * tt / d) ** 2
+        place_loop(gulls, filt(cry, "band", (600, 3000)) * 0.12, rng.uniform(0, L - 1.0))
+    save("ambience", "coast", norm(bed + gulls, 0.5), quality=3)
+    # Crystal: a resonant cave, drips and singing stone.
+    hum = filt(brown(L), "low", 160) * 0.4
+    bed = loop_smooth(hum)
+    drips = np.zeros(len(bed))
+    for k in range(18):
+        f = rng.uniform(1600, 2800)
+        tt = t_axis(0.3)
+        drop = np.sin(2 * np.pi * np.cumsum(f * np.geomspace(1.0, 1.8, len(tt))) / SR) * np.exp(-tt * 26)
+        place_loop(drips, drop * rng.uniform(0.1, 0.35), rng.uniform(0, L - 1.0))
+    save("ambience", "crystal", norm(bed + drips * 0.5 + chimes(7, 900, 1500, 1.5, 0.1), 0.5), quality=3)
+
+    def mel(notes, inst):
+        line = [(b, m, l, inst) for b, m, l in notes]
+        return line + [(b + 32, m, l, i) for b, m, l, i in line]
+
+    # Frost: B minor, slow and bright bells.
+    render_track("frost", 64, 16, [[47, 54, 59, 62], [43, 50, 55, 59], [45, 52, 57, 61], [42, 49, 54, 57]],
+                 mel([(0, 78, 3), (4, 76, 2), (6, 74, 2), (8, 73, 4), (12, 71, 4), (16, 74, 2), (18, 76, 2),
+                      (20, 78, 3), (24, 81, 2), (26, 79, 2), (28, 78, 4)], "bell"),
+                 pad_level=0.38, bell_level=0.3, bass_level=0.2, warmth=1800)
+    # Ember: C minor, heavy drums and a low ostinato.
+    render_track("ember", 96, 16, [[36, 43, 48, 51], [32, 39, 44, 48], [34, 41, 46, 50], [31, 38, 43, 47]],
+                 mel([(0, 60, 1), (1, 63, 1), (2, 67, 2), (4, 65, 1), (5, 63, 1), (6, 62, 2), (8, 60, 4), (16, 67, 1),
+                      (17, 68, 1), (18, 67, 2), (20, 65, 2), (22, 63, 2), (24, 62, 4)], "pluck"),
+                 pad_level=0.3, pluck_level=0.45, bass_level=0.38, warmth=900,
+                 drums={"pattern": ["K", "", "T", "", "K", "K", "T", ""], "level": 0.7})
+    # Kingdom: B-flat major, a stately march.
+    render_track("kingdom", 88, 16, [[46, 53, 58, 62], [51, 55, 58, 63], [41, 48, 53, 57], [46, 50, 53, 58]],
+                 mel([(0, 70, 1), (1, 74, 1), (2, 77, 2), (4, 75, 1), (5, 74, 1), (6, 72, 2), (8, 74, 3), (12, 70, 4),
+                      (16, 72, 1), (17, 74, 1), (18, 75, 2), (20, 77, 2), (22, 79, 2), (24, 77, 1), (25, 75, 1),
+                      (26, 74, 2), (28, 70, 4)], "pluck"),
+                 pad_level=0.3, pluck_level=0.42, bass_level=0.25, warmth=1500,
+                 drums={"pattern": ["K", "", "S", "", "K", "", "S", "S"], "level": 0.45})
+    # Gloam: G-sharp minor, eerie and sparse.
+    render_track("gloam", 58, 16, [[44, 51, 56, 59], [40, 47, 52, 56], [42, 49, 54, 57], [39, 46, 51, 55]],
+                 mel([(2, 68, 3), (8, 71, 2), (12, 70, 4), (18, 66, 3), (24, 63, 4), (28, 64, 4)], "bell"),
+                 pad_level=0.45, bell_level=0.22, bass_level=0.28, warmth=800,
+                 arp={"steps": 4, "pattern": [0, 2, 1, 3], "level": 0.08, "octave": 24, "decay": 5.0})
+    # Bastion: D major, solemn and wide.
+    render_track("bastion", 60, 16, [[38, 45, 50, 54], [43, 50, 55, 59], [45, 52, 57, 61], [47, 54, 59, 62]],
+                 mel([(0, 74, 4), (4, 76, 4), (8, 78, 4), (12, 81, 4), (16, 79, 4), (20, 78, 4), (24, 76, 4), (28, 74, 4)], "bell"),
+                 pad_level=0.45, bell_level=0.28, bass_level=0.3, warmth=1300,
+                 drums={"pattern": ["T", "", "", "", "", "", "", ""], "level": 0.5})
+    # Coast: A Mixolydian, a rolling sea shanty feel.
+    render_track("coast", 92, 16, [[45, 52, 57, 61], [43, 50, 55, 59], [45, 52, 57, 61], [50, 54, 57, 62]],
+                 mel([(0, 69, 1), (1, 73, 1), (2, 76, 1), (3, 73, 1), (4, 74, 2), (6, 71, 2), (8, 69, 3), (12, 76, 1),
+                      (13, 78, 1), (14, 79, 2), (16, 78, 1), (17, 76, 1), (18, 74, 2), (20, 73, 2), (22, 71, 2), (24, 69, 4)], "pluck"),
+                 pad_level=0.28, pluck_level=0.45, bass_level=0.26, warmth=1400,
+                 arp={"steps": 6, "pattern": [0, 1, 2, 3, 2, 1], "level": 0.12, "octave": 12})
+    # Crystal: F-sharp Lydian, shimmering arpeggios.
+    render_track("crystal", 70, 16, [[42, 49, 54, 60], [44, 51, 56, 60], [42, 49, 58, 61], [39, 46, 54, 58]],
+                 mel([(0, 78, 2), (2, 80, 2), (4, 82, 4), (8, 85, 2), (10, 84, 2), (12, 82, 4), (16, 78, 4), (24, 80, 4)], "bell"),
+                 pad_level=0.35, bell_level=0.26, bass_level=0.2, warmth=2000,
+                 arp={"steps": 8, "pattern": [0, 1, 2, 3, 4, 3, 2, 1], "level": 0.13, "octave": 24, "decay": 3.5})
+
+
 if __name__ == "__main__":
     try:
         sfx()
         ambience()
         music()
         floors_3_5()
+        floors_6_20()
     finally:
         shutil.rmtree(STAGE, ignore_errors=True)
     for w in written:

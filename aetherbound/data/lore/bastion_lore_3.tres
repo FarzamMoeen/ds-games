@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "bastion_lore_3"
+title = "The Oath"
+location = "The Bastion Wall"
+floor_number = 10
+text = "Carved in the Oathstone, in ten different hands: WE CLIMB SO THAT OTHERS CAN. WE DO NOT STOP. WE DO NOT LEAVE ANYONE BEHIND.
+
+Under it, in one hand: I COULDN'T LEAVE THEM."

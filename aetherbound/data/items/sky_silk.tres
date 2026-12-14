@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "sky_silk"
+display_name = "Sky Silk"
+description = "Thread spun from cloud. Tobin twists it into bridge rope."
+kind = 2
+slot = 0
+icon = "dust"
+icon_colour = Color(0.9, 0.95, 1.0, 1)
+weight = 0.4
+value = 22
+required_level = 1
+max_stack = 30
+can_roll_rarity = false

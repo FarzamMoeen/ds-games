@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "jory"
+lines = "== start
+[quest_ready:crystalvault_hunt] -> hunt_turn_in
+[quest_active:crystalvault_hunt] -> hunt_waiting
+[quest_available:crystalvault_hunt] -> hunt_offer
+[quest_active:crystalvault_welcome, !flag:met_jory] -> first_meet
+Jory: Stores are open. Gold or Prism Shards, I take both.
+-> menu
+== first_meet
+{set_flag:met_jory}
+Jory: Sela sent you. Jory Glint, gemcutter. Whatever you need on The Crystal Caverns, I've got it or I can get it.
+-> menu
+== hunt_offer
+Jory: Shardbound Thralls are made of the crystal they mined. Prism Sentinels guard the galleries. Bring me Prism Shards and I'll pay well.
+Jory: Break six Shardbound Thralls and two Prism Sentinels, and bring me four Prism Shards.
+* Consider it done. -> end {start_quest:crystalvault_hunt}
+* Not today. -> end
+== hunt_waiting
+Jory: Six Shardbound Thralls, two Prism Sentinels, four Prism Shards. The Singing Galleries is east.
+== hunt_turn_in
+Jory: Prism Shards, and good ones. Hand them over.
+{complete_quest:crystalvault_hunt}
+Jory: That blade's the best I've made this season. Sela was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

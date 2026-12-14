@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "bastion_lore_1"
+title = "The Founders' Table"
+location = "The Tenth Hold"
+floor_number = 10
+text = "A long table in the Tenth Hold with ten chairs. Nine have names carved in the back.
+
+The tenth says AUREK, and has been polished by many hands."

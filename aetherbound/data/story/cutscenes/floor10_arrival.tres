@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "floor10_arrival"
+lines = "fade out 0.01
+shot 90,70,120 -> 30,40,70 8.0 look 0,20,-60 -> 0,22,0
+fade in 1.5
+title FLOOR 10 | The Bastion of the First Ten
+say The Waystone lets go, and you hear a horn from the walls.
+say A fortress town of grey stone, built by climbers. Ten towers to the east, nine of them dark. To the north, the Bastion Wall and the Tenth Gate.
+waitshot
+shot 30,40,70 -> @player+3,3,6 4.0 look 0,22,0 -> @player+0,1.4,0
+say Mira: Ten floors, climber. That's further than most get. The Bastion was built for people like you. Rest here.
+waitshot
+"

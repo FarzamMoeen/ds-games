@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 17
+display_name = "The Salt Flats"
+subtitle = "A white plain so flat the sky seems to lie on it"
+scene_path = "res://scenes/world/floors/floor_017/floor_017.tscn"
+recommended_level = 26
+music_town = "frost"
+music_wild = "frost"
+ambience = "frost"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 8, "cloudy": 1}
+loading_tips = PackedStringArray("Saltbitten Thralls come in groups. Keep your back to something solid.", "Mirage Sentinels block often. Heavy blows and parries open them up.", "Abel buys Salt Crystals. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Seventeenth Gate waits on The White Crown, north of camp.")

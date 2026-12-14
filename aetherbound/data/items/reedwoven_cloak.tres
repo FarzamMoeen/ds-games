@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "reedwoven_cloak"
+display_name = "Reedwoven Cloak"
+description = "Worn by the people of Twinlight."
+kind = 0
+slot = 4
+icon = "cape"
+icon_colour = Color(0.55, 0.65, 0.55, 1)
+weight = 1.6
+value = 790
+required_level = 29
+max_stack = 1
+defense = 14.9
+endurance = 5
+agility = 3

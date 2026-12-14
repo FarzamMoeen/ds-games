@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "edda"
+lines = "== start
+[quest_ready:clockwork_warden] -> warden_turn_in
+[quest_active:clockwork_warden] -> warden_waiting
+[quest_available:clockwork_warden] -> warden_offer
+[quest_ready:clockwork_survey] -> survey_turn_in
+[quest_active:clockwork_survey] -> survey_waiting
+[quest_available:clockwork_survey] -> survey_offer
+[quest_ready:clockwork_welcome] -> welcome_turn_in
+[quest_active:clockwork_welcome] -> welcome_waiting
+[quest_available:clockwork_welcome] -> welcome_offer
+[quest_done:clockwork_warden] -> after_warden
+Edda: The Waystone's lit and the walls are holding. That's a good day on The Clockwork City.
+-> menu
+== welcome_offer
+Edda: Another climber, still standing. I'm Edda Spring, clockkeeper.
+Edda: This is the Clockwork City, $name. Every clock runs, and every clock is wrong. That's not an accident.
+Edda: Meet Barnaby, tinker, in camp. Then go and look at The Gearworks, east of here. Only look.
+* I'll do both. -> end {start_quest:clockwork_welcome}
+* Later. -> end
+== welcome_waiting
+Edda: Barnaby is in camp, The Gearworks is east. Come back when you've seen both.
+== welcome_turn_in
+Edda: So you've seen The Gearworks. Now you know what we're up against.
+{complete_quest:clockwork_welcome}
+Edda: Take these. Barnaby will want your help, and pays fairly.
+== survey_offer
+Edda: Now I want the whole floor mapped.
+Edda: West lies The Stopped Square. Find it. Then climb The Escapement north to The Clock Crown and look at The Fifteenth Gate's seal.
+* I'll go. -> end {start_quest:clockwork_survey}
+* Not yet. -> end
+== survey_waiting
+Edda: The Stopped Square to the west, then north to The Clock Crown. Look at the seal and come back.
+== survey_turn_in
+Edda: The seal is a lock with a thousand moving parts. I thought so.
+{complete_quest:clockwork_survey}
+{set_flag:fifteenth_gate_unsealed}
+Edda: Brass Cogs in the right places. Barnaby says it's simple. Barnaby lies. Stand back.
+-> warden_offer
+== warden_offer
+Edda: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:clockwork_warden}
+* Give me a moment. -> end
+== warden_waiting
+Edda: The Fifteenth Gate is open. The Great Clock is beyond it. Come back.
+-> menu
+== warden_turn_in
+Edda: You came back. The whole floor felt The Horologer fall.
+{complete_quest:clockwork_warden}
+Edda: Take the sigil. Floor Sixteen is open above The Clock Crown.
+== after_warden
+Edda: Floor Sixteen is open above The Clock Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Edda: The Spire's fifteenth floor. A city of gears. The Gearworks east, the Stopped Square west, the Clock Crown north.
+Edda: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "bastion_lore_4"
+title = "Aurek's Ledger"
+location = "The Hall of Ten"
+floor_number = 10
+text = "A ledger in the Hall of Ten: every climber who passed the Bastion, in Aurek's hand. The last few pages are written in a different ink, thinner, as if the hand is fading.
+
+The Lanternbearers call what he has become an echo."

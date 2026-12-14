@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "hale"
+lines = "== start
+[quest_ready:echoes_warden] -> warden_turn_in
+[quest_active:echoes_warden] -> warden_waiting
+[quest_available:echoes_warden] -> warden_offer
+[quest_ready:echoes_survey] -> survey_turn_in
+[quest_active:echoes_survey] -> survey_waiting
+[quest_available:echoes_survey] -> survey_offer
+[quest_ready:echoes_welcome] -> welcome_turn_in
+[quest_active:echoes_welcome] -> welcome_waiting
+[quest_available:echoes_welcome] -> welcome_offer
+[quest_done:echoes_warden] -> after_warden
+Hale: The Waystone's lit and the walls are holding. That's a good day on The Hall of Echoes.
+-> menu
+== welcome_offer
+Hale: Another climber, still standing. I'm Brother Hale, keeper of the book of the fallen.
+Hale: This is the Hall of Echoes, $name. The fallen come back here. Not whole. Not for long. Enough to say goodbye, sometimes.
+Hale: Meet Liesl, keeper of keepsakes, in camp. Then go and look at The Gallery of Names, east of here. Only look.
+* I'll do both. -> end {start_quest:echoes_welcome}
+* Later. -> end
+== welcome_waiting
+Hale: Liesl is in camp, The Gallery of Names is east. Come back when you've seen both.
+== welcome_turn_in
+Hale: So you've seen The Gallery of Names. Now you know what we're up against.
+{complete_quest:echoes_welcome}
+Hale: Take these. Liesl will want your help, and pays fairly.
+== survey_offer
+Hale: Now I want the whole floor mapped.
+Hale: West lies The Whispering Mere. Find it. Then climb The Mourners' Way north to The Echo Crown and look at The Twentieth Gate's seal.
+* I'll go. -> end {start_quest:echoes_survey}
+* Not yet. -> end
+== survey_waiting
+Hale: The Whispering Mere to the west, then north to The Echo Crown. Look at the seal and come back.
+== survey_turn_in
+Hale: The seal is made of voices, all saying no. I thought so.
+{complete_quest:echoes_survey}
+{set_flag:twentieth_gate_unsealed}
+Hale: Echo Shards, every name read aloud. When the names are said, the voices say yes. Stand back.
+-> warden_offer
+== warden_offer
+Hale: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:echoes_warden}
+* Give me a moment. -> end
+== warden_waiting
+Hale: The Twentieth Gate is open. The Hall of Echoes is beyond it. Come back.
+-> menu
+== warden_turn_in
+Hale: You came back. The whole floor felt The Chorus fall.
+{complete_quest:echoes_warden}
+Hale: Take the sigil. Above us there's nothing yet but scaffolding and light.
+== after_warden
+Hale: Nothing above us but scaffolding and light. Rest. Whatever comes next, you'll be the first to see it.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Hale: The Spire's twentieth floor. Where the echoes gather. The Gallery of Names east, the Whispering Mere west, the Echo Crown north.
+Hale: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

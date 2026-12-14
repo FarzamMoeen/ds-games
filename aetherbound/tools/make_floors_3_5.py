@@ -543,7 +543,7 @@ F5_ITEMS = {
                               1, "greatsword", (1.0, 0.95, 0.6), 8.5, 1200, 18, weapon_kind="2h_sword", damage=78.0, strength=6, agility=2),
     "vaultkeepers_crown": eq("Vaultkeeper's Crown", "A crown of gold and sun glass from the Sunken Vault. Heavier than it looks; worth more than it weighs.",
                              3, "helmet", (1.0, 0.85, 0.4), 2.0, 1100, 18, defense=16.0, vitality=5, max_health=70.0),
-    "sigil_of_the_fifth_gate": eq("Sigil of the Fifth Gate", "Gold, warm, and humming faintly. The fifth gate opened for you. Above it, the Spire is still being built.",
+    "sigil_of_the_fifth_gate": eq("Sigil of the Fifth Gate", "Gold, warm, and humming faintly. The fifth gate opened for you; the sixth is listening.",
                                   5, "charm", (1.0, 0.85, 0.45), 0.3, 1200, 18, strength=4, vitality=4, endurance=4, agility=2, max_health=70.0),
 }
 
@@ -571,7 +571,7 @@ F5 = {
     ],
     "boss": {"id": "sun_warden", "name": "Ankharet", "title": "Warden of the Fifth Gate", "level": 20, "health": 4600,
              "damage": 54, "poise": 480, "xp": 4400, "weapon": "axe", "shield": True, "tint": (1.0, 0.84, 0.48),
-             "unlocks": 0, "gold": (900, 1150), "enrage": 300.0, "run": 5.0, "cooldown": 1.35,
+             "unlocks": 6, "gold": (900, 1150), "enrage": 300.0, "run": 5.0, "cooldown": 1.35,
              "loot": [("ankharets_noonblade", 5), ("vaultkeepers_crown", 5), ("sunspire_greatblade", 2), ("dune_pavise", 2),
                       ("sandveil_mantle", 2), ("glasswind_scimitar", 2)],
              "hoard": [("ankharets_noonblade", 3), ("vaultkeepers_crown", 3), ("sunspire_greatblade", 3), ("dune_pavise", 3),
@@ -629,7 +629,7 @@ F5 = {
              ("fifth_gate_sand", "The Buried Seal", "The Sunspire Dune",
               "Sand drifts over the Fifth Gate's seal as fast as it can be cleared. Carved in the arch: THE WARDEN OF SUN SLEEPS UNTIL THE CARAVAN COMES HOME.\n\nThere are no caravans on this floor. There never have been."),
              ("vault_inscription", "The Last Inscription", "The Sunken Vault",
-              "Carved above the vault's inner door, in the builders' plain letters: LUMEN FORGE · BUILD 5 · CONTENT ENDS HERE.\n\nBelow it, scratched by a hundred different hands: KEEP CLIMBING. THEY ARE STILL BUILDING IT.")],
+              "Carved above the vault's inner door, in the builders' plain letters: LUMEN FORGE · BUILD 5 · CONTENT ENDS HERE.\n\nThe last three words have been chiselled away. Beneath them, scratched by a hundred different hands: KEEP CLIMBING.")],
     "story": story_set(5, "floor_005", "The Sunken Dunes", "fifth_gate", "The Fifth Gate", "sunken_vault", "sun_warden", "Ankharet",
                        "Warden of the Fifth Gate", {
         "arrival": "say The Waystone lets go, and heat hits you like an open oven door.\nsay Dunes roll away to the edge of the floor, and rooftops poke out of the sand. To the north, one dune stands higher than all the rest.",
@@ -638,9 +638,9 @@ F5 = {
         "gate_wakes_guide": "say Marek: The caravan's home. Told you the old words were instructions.",
         "boss_a": "say The vault under the sand is full of light that comes from nowhere. Gold glitters on every wall.",
         "boss_b": "say Ankharet stands up from the treasure where he has been sitting for a very long time. He has been counting it.",
-        "open": "say At the Oasis of Kesh, the well overflows for the first time anyone can remember.\nsay Overhead there is no new floor yet. Only scaffolding, and light, and the sound of something being built.",
-        "open_title": "FLOOR 5 CLEARED | The Spire is still being built",
-        "open_guide": "say Marek: That's as high as anyone's ever been, climber. Rest. Whatever's next, it isn't finished yet."}),
+        "open": "say At the Oasis of Kesh, the well overflows for the first time anyone can remember.\nsay Overhead, the underside of the sixth floor glitters with frost.",
+        "open_title": "FLOOR 6 UNLOCKED | The climb goes on",
+        "open_guide": "say Marek: Back to the Waystone, climber. Floor Six looks cold. Take a cloak."}),
     "quests": quests("dunes", "marek", "Marek Sallow", "zara", "Zara Quell", ("sandscour_thrall", "Sandscour Thrall"),
                      ("dune_sentinel", "Dune Sentinel"), ("sun_glass", "Sun Glass"), "The Buried Bazaar", "Kesh Sinkhole",
                      "The Sunspire Dune", "fifth_gate", "The Sunken Vault", "sun_warden", "Ankharet, Warden of the Fifth Gate",
@@ -671,8 +671,8 @@ F5["npcs"][0]["dialogue"] = guide_dialogue("dunes", "Marek", "fifth_gate", {
     "warden_offer": "Marek: Whatever's under that gate has been counting gold since before the sand. Go down there and stop the counting.",
     "warden_waiting": "Marek: The Fifth Gate's open. Down into the vault. Bring back a story, at least.",
     "warden_turn_in_a": "Marek: You're back. The well came up to the brim when he fell. Never seen that.",
-    "warden_turn_in_b": "Marek: Take the sigil. Above us there's scaffolding and light and nothing else. Not yet.",
-    "after_warden": "Marek: Nothing above us but scaffolding for now. Rest. Whatever comes next, you'll be the first to see it.",
+    "warden_turn_in_b": "Marek: Take the sigil. Above us there's frost on the underside of the sky. Floor Six.",
+    "after_warden": "Marek: Floor Six is open above the Sunspire. The Waystone will take you when you're ready.",
     "place": "Marek: The Spire's fifth floor. A city under the sand. The Buried Bazaar east, Kesh Sinkhole west, the Sunspire Dune north.\nMarek: Rest at the Waystone and it will carry you back down whenever you need."})
 F5["npcs"][1]["dialogue"] = merchant_dialogue("dunes", "zara", {
     "idle": "Zara: Glass for sale, glass for trade. Shade's extra.",
@@ -683,6 +683,6 @@ F5["npcs"][1]["dialogue"] = merchant_dialogue("dunes", "zara", {
     "hunt_turn_in_b": "Zara: That scimitar's folded with sun glass. Marek was asking for you, too."})
 
 if __name__ == "__main__":
-    for cfg in (F3, F4, F5):
-        cfg.setdefault("spawners", spawners(cfg["enemies"][0]["id"], cfg["enemies"][1]["id"]))
-        build_floor(cfg)
+    # All floors from 3 up are written by make_floors.py (which imports the three above).
+    import make_floors
+    make_floors.main()

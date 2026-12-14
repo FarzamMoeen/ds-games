@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 3
+target = "ula"
+count = 1
+text = "Meet Ula Fen"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Rot Gardens"
+count = 1
+text = "Look over The Rot Gardens"
+
+[resource]
+script = ExtResource("1_q")
+id = "sporewild_welcome"
+title = "Arrival: The Sporewild"
+description = "Tibbs Mallow met you at the Mossmere Waystone. Meet Ula Fen, then look at The Rot Gardens for yourself."
+giver_npc = "tibbs"
+giver_name = "Tibbs Mallow"
+turn_in_npc = "tibbs"
+turn_in_text = "Return to Tibbs in camp"
+prerequisite = ""
+min_level = 24
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 1722
+reward_gold = 387
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(3)
+reward_rarity = 0

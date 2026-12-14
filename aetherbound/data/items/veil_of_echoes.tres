@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "veil_of_echoes"
+display_name = "Veil of Echoes"
+description = "Worn by the people of Remembrance."
+kind = 0
+slot = 4
+icon = "cape"
+icon_colour = Color(0.8, 0.82, 0.95, 1)
+weight = 1.6
+value = 822
+required_level = 30
+max_stack = 1
+defense = 15.4
+endurance = 5
+agility = 3

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "crystalvault_lore_3"
+title = "The Twelfth Seal"
+location = "The Shining Crown"
+floor_number = 12
+text = "Around the Twelfth Gate's arch: THE WARDEN SLEEPS UNTIL THE CLIMB REMEMBERS CRYSTAL CAVERNS.
+
+The letters are worn smooth where hands have touched them. Climbers touch the seal for luck before they go through."

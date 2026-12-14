@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "saltplate_shield"
+display_name = "Saltplate Shield"
+description = "A shield carried on The Salt Flats."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.95, 0.9, 0.85, 1)
+weight = 6.5
+value = 881
+required_level = 26
+max_stack = 1
+model_key = "badge"
+defense = 32.9
+vitality = 5

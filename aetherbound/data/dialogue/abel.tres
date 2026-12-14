@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "abel"
+lines = "== start
+[quest_ready:saltflats_hunt] -> hunt_turn_in
+[quest_active:saltflats_hunt] -> hunt_waiting
+[quest_available:saltflats_hunt] -> hunt_offer
+[quest_active:saltflats_welcome, !flag:met_abel] -> first_meet
+Abel: Stores are open. Gold or Salt Crystals, I take both.
+-> menu
+== first_meet
+{set_flag:met_abel}
+Abel: Cass sent you. Abel Brine, salt merchant. Whatever you need on The Salt Flats, I've got it or I can get it.
+-> menu
+== hunt_offer
+Abel: Saltbitten Thralls dig in the pans and the Mirage Sentinels watch. They hoard Salt Crystals. Bring them to me before the sun bleaches them.
+Abel: Break six Saltbitten Thralls and two Mirage Sentinels, and bring me four Salt Crystals.
+* Consider it done. -> end {start_quest:saltflats_hunt}
+* Not today. -> end
+== hunt_waiting
+Abel: Six Saltbitten Thralls, two Mirage Sentinels, four Salt Crystals. The Salt Pans is east.
+== hunt_turn_in
+Abel: Salt Crystals, and good ones. Hand them over.
+{complete_quest:saltflats_hunt}
+Abel: That blade's the best I've made this season. Cass was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

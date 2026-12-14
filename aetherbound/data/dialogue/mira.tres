@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "mira"
+lines = "== start
+[quest_ready:bastion_warden] -> warden_turn_in
+[quest_active:bastion_warden] -> warden_waiting
+[quest_available:bastion_warden] -> warden_offer
+[quest_ready:bastion_survey] -> survey_turn_in
+[quest_active:bastion_survey] -> survey_waiting
+[quest_available:bastion_survey] -> survey_offer
+[quest_ready:bastion_welcome] -> welcome_turn_in
+[quest_active:bastion_welcome] -> welcome_waiting
+[quest_available:bastion_welcome] -> welcome_offer
+[quest_done:bastion_warden] -> after_warden
+Mira: The Waystone's lit and the walls are holding. That's a good day on The Bastion of the First Ten.
+-> menu
+== welcome_offer
+Mira: Another climber, still standing. I'm Mira Solenne, waystone keeper.
+Mira: This is the Bastion, $name. Ten climbers built it when this was the top of the world. Now it's a halfway house.
+Mira: Meet Osric, quartermaster of the bastion, in camp. Then go and look at The Ten Towers, east of here. Only look.
+* I'll do both. -> end {start_quest:bastion_welcome}
+* Later. -> end
+== welcome_waiting
+Mira: Osric is in camp, The Ten Towers is east. Come back when you've seen both.
+== welcome_turn_in
+Mira: So you've seen The Ten Towers. Now you know what we're up against.
+{complete_quest:bastion_welcome}
+Mira: Take these. Osric will want your help, and pays fairly.
+== survey_offer
+Mira: Now I want the whole floor mapped.
+Mira: West lies The Oathstone. Find it. Then climb The Founders' Road north to The Bastion Wall and look at The Tenth Gate's seal.
+* I'll go. -> end {start_quest:bastion_survey}
+* Not yet. -> end
+== survey_waiting
+Mira: The Oathstone to the west, then north to The Bastion Wall. Look at the seal and come back.
+== survey_turn_in
+Mira: The seal on the Tenth Gate answers to the oath, not to keys. I thought so.
+{complete_quest:bastion_survey}
+{set_flag:tenth_gate_unsealed}
+Mira: Every Oath Token returned to the Oathstone. The oath kept, the gate keeps its word. Stand back.
+-> warden_offer
+== warden_offer
+Mira: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:bastion_warden}
+* Give me a moment. -> end
+== warden_waiting
+Mira: The Tenth Gate is open. The Hall of Ten is beyond it. Come back.
+-> menu
+== warden_turn_in
+Mira: You came back. The whole floor felt Aurek fall.
+{complete_quest:bastion_warden}
+Mira: Take the sigil. Floor Eleven is open above The Bastion Wall.
+== after_warden
+Mira: Floor Eleven is open above the Wall. Salt air, Mira says. The sea. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Mira: The Spire's tenth floor. The Bastion of the First Ten. The Ten Towers east, the Oathstone west, the Bastion Wall north.
+Mira: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"
