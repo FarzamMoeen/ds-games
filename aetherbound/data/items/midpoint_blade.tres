@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "midpoint_blade"
+display_name = "Midpoint Blade"
+description = "A sword from Halfway House, made for The Revelation."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.45, 0.4, 0.75, 1)
+weight = 2.9
+value = 2087
+required_level = 55
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 151.7
+strength = 12
+agility = 9

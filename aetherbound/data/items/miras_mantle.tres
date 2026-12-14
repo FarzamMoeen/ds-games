@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "miras_mantle"
+display_name = "Mira's Mantle"
+description = "Worn by the people of Halfway House."
+kind = 0
+slot = 4
+icon = "cape"
+icon_colour = Color(0.45, 0.4, 0.75, 1)
+weight = 1.6
+value = 1888
+required_level = 56
+max_stack = 1
+defense = 27.3
+endurance = 10
+agility = 7

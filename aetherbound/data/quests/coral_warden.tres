@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/sigil_of_the_thirty_third_gate.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Coral Palace"
+count = 1
+text = "Pass through the gate"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "coral_warden"
+count = 1
+text = "Defeat Queen Nerissa, Warden of the Thirty-Third Gate"
+
+[resource]
+script = ExtResource("1_q")
+id = "coral_warden"
+title = "The Coral Palace"
+description = "The Thirty-Third Gate is open. Beyond it waits Queen Nerissa, Warden of the Thirty-Third Gate. Go through and end it."
+giver_npc = "marin"
+giver_name = "Marin Shoal"
+turn_in_npc = "marin"
+turn_in_text = "Report to Marin in camp"
+prerequisite = "coral_survey"
+min_level = 41
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 12754
+reward_gold = 3016
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 3

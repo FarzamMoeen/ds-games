@@ -53,9 +53,9 @@ Hale: The Twentieth Gate is open. The Hall of Echoes is beyond it. Come back.
 == warden_turn_in
 Hale: You came back. The whole floor felt The Chorus fall.
 {complete_quest:echoes_warden}
-Hale: Take the sigil. Above us there's nothing yet but scaffolding and light.
+Hale: Take the sigil. Floor Twenty-One is open above The Echo Crown.
 == after_warden
-Hale: Nothing above us but scaffolding and light. Rest. Whatever comes next, you'll be the first to see it.
+Hale: Floor Twenty-One is open above The Echo Crown. The Waystone will take you when you're ready.
 -> menu
 == menu
 * What is this place? -> place

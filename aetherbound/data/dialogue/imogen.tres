@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "imogen"
+lines = "== start
+[quest_ready:vanguard_warden] -> warden_turn_in
+[quest_active:vanguard_warden] -> warden_waiting
+[quest_available:vanguard_warden] -> warden_offer
+[quest_ready:vanguard_survey] -> survey_turn_in
+[quest_active:vanguard_survey] -> survey_waiting
+[quest_available:vanguard_survey] -> survey_offer
+[quest_ready:vanguard_welcome] -> welcome_turn_in
+[quest_active:vanguard_welcome] -> welcome_waiting
+[quest_available:vanguard_welcome] -> welcome_offer
+[quest_done:vanguard_warden] -> after_warden
+Imogen: The Waystone's lit and the walls are holding. That's a good day on The Vanguard's Wall.
+-> menu
+== welcome_offer
+Imogen: Another climber, still standing. I'm Imogen Hart, vanguard who stayed.
+Imogen: This is the Vanguard's Wall, $name. Varek Holt led the Vanguard of the Dawn up here, then sealed the gate behind him so nobody else could follow.
+Imogen: Meet Silas, factor of the gilded ledger, in camp. Then go and look at The Broken Muster, east of here. Only look.
+* I'll do both. -> end {start_quest:vanguard_welcome}
+* Later. -> end
+== welcome_waiting
+Imogen: Silas is in camp, The Broken Muster is east. Come back when you've seen both.
+== welcome_turn_in
+Imogen: So you've seen The Broken Muster. Now you know what we're up against.
+{complete_quest:vanguard_welcome}
+Imogen: Take these. Silas will want your help, and pays fairly.
+== survey_offer
+Imogen: Now I want the whole floor mapped.
+Imogen: West lies The Refusers' Graves. Find it. Then climb The Vanguard Road north to The Sealed Wall and look at The Twenty-Fifth Gate's seal.
+* I'll go. -> end {start_quest:vanguard_survey}
+* Not yet. -> end
+== survey_waiting
+Imogen: The Refusers' Graves to the west, then north to The Sealed Wall. Look at the seal and come back.
+== survey_turn_in
+Imogen: Varek sealed it with the Undercurrent's help. It answers to his guild, not to us. I thought so.
+{complete_quest:vanguard_survey}
+{set_flag:twenty_fifth_gate_unsealed}
+Imogen: Every Vanguard banner burned on the seal. His guild withdraws its consent, and the bargain breaks. Stand back.
+-> warden_offer
+== warden_offer
+Imogen: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:vanguard_warden}
+* Give me a moment. -> end
+== warden_waiting
+Imogen: The Twenty-Fifth Gate is open. The Hall of the Bargain is beyond it. Come back.
+-> menu
+== warden_turn_in
+Imogen: You came back. The whole floor felt Varek Holt fall.
+{complete_quest:vanguard_warden}
+Imogen: Take the sigil. Floor Twenty-Six is open above The Sealed Wall.
+== after_warden
+Imogen: Floor Twenty-Six is open above the Wall. The way up is clear again, for everyone. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Imogen: The Spire's twenty-fifth floor. Where the Vanguard broke. The Broken Muster east, the Refusers' Graves west, the Sealed Wall north.
+Imogen: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "ottilie"
+lines = "== start
+[quest_ready:mirrormaze_warden] -> warden_turn_in
+[quest_active:mirrormaze_warden] -> warden_waiting
+[quest_available:mirrormaze_warden] -> warden_offer
+[quest_ready:mirrormaze_survey] -> survey_turn_in
+[quest_active:mirrormaze_survey] -> survey_waiting
+[quest_available:mirrormaze_survey] -> survey_offer
+[quest_ready:mirrormaze_welcome] -> welcome_turn_in
+[quest_active:mirrormaze_welcome] -> welcome_waiting
+[quest_available:mirrormaze_welcome] -> welcome_offer
+[quest_done:mirrormaze_warden] -> after_warden
+Ottilie: The Waystone's lit and the walls are holding. That's a good day on The Mirror Maze.
+-> menu
+== welcome_offer
+Ottilie: Another climber, still standing. I'm Ottilie Glass, mapmaker of the maze.
+Ottilie: This is The Mirror Maze, $name. A labyrinth where every reflection lies.
+Ottilie: Meet Rennick, silversmith, in camp. Then go and look at The Hall of Lies, east of here. Only look.
+* I'll do both. -> end {start_quest:mirrormaze_welcome}
+* Later. -> end
+== welcome_waiting
+Ottilie: Rennick is in camp, The Hall of Lies is east. Come back when you've seen both.
+== welcome_turn_in
+Ottilie: So you've seen The Hall of Lies. Now you know what we're up against.
+{complete_quest:mirrormaze_welcome}
+Ottilie: Take these. Rennick will want your help, and pays fairly.
+== survey_offer
+Ottilie: Now I want the whole floor mapped.
+Ottilie: West lies The Still Pool. Find it. Then climb The North Road north to The Silver Crown and look at The Twenty-Fourth Gate's seal.
+* I'll go. -> end {start_quest:mirrormaze_survey}
+* Not yet. -> end
+== survey_waiting
+Ottilie: The Still Pool to the west, then north to The Silver Crown. Look at the seal and come back.
+== survey_turn_in
+Ottilie: There are a hundred gates on the ridge, and only one of them is real. I thought so.
+{complete_quest:mirrormaze_survey}
+{set_flag:twenty_fourth_gate_unsealed}
+Ottilie: Silvered Glass held up to each gate in turn. The false ones break. Stand back.
+-> warden_offer
+== warden_offer
+Ottilie: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:mirrormaze_warden}
+* Give me a moment. -> end
+== warden_waiting
+Ottilie: The Twenty-Fourth Gate is open. The Hall of Reflections is beyond it. Come back.
+-> menu
+== warden_turn_in
+Ottilie: You came back. The whole floor felt Narcissa fall.
+{complete_quest:mirrormaze_warden}
+Ottilie: Take the sigil. Floor Twenty-Five is open above The Silver Crown.
+== after_warden
+Ottilie: Floor Twenty-Five is open above The Silver Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Ottilie: The Spire's twenty-fourth floor. The Hall of Lies east, The Still Pool west, The Silver Crown north.
+Ottilie: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

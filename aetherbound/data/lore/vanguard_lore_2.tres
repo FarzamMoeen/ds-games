@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "vanguard_lore_2"
+title = "The Muster Orders"
+location = "The Broken Muster"
+floor_number = 25
+text = "A Vanguard order, nailed to a post at the Broken Muster: THE GUILD CLIMBS FIRST. OTHERS WILL FOLLOW WHEN IT IS SAFE.
+
+Underneath, scratched with a knife: IT WILL NEVER BE SAFE. THAT WAS THE POINT."

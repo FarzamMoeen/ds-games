@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "crown_of_the_compass"
+display_name = "Crown of the Compass"
+description = "Taken from The Four Winds, Wardens of the Thirty-Ninth Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.9, 0.92, 1.0, 1)
+weight = 3.0
+value = 4269
+required_level = 47
+max_stack = 1
+defense = 40.9
+vitality = 13
+max_health = 199

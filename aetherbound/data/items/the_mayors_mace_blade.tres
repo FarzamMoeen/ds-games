@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "the_mayors_mace_blade"
+display_name = "The Mayor's Mace-Blade"
+description = "The Mayor's own weapon, taken in The Council Chamber."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(1.0, 0.88, 0.6, 1)
+weight = 8.0
+value = 5241
+required_level = 52
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 216.5
+strength = 15
+agility = 9

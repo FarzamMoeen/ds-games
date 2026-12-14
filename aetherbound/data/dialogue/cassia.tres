@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "cassia"
+lines = "== start
+[quest_ready:colosseum_warden] -> warden_turn_in
+[quest_active:colosseum_warden] -> warden_waiting
+[quest_available:colosseum_warden] -> warden_offer
+[quest_ready:colosseum_survey] -> survey_turn_in
+[quest_active:colosseum_survey] -> survey_waiting
+[quest_available:colosseum_survey] -> survey_offer
+[quest_ready:colosseum_welcome] -> welcome_turn_in
+[quest_active:colosseum_welcome] -> welcome_waiting
+[quest_available:colosseum_welcome] -> welcome_offer
+[quest_done:colosseum_warden] -> after_warden
+Cassia: The Waystone's lit and the walls are holding. That's a good day on The Colosseum.
+-> menu
+== welcome_offer
+Cassia: Another climber, still standing. I'm Cassia Laurel, mistress of the games.
+Cassia: This is The Colosseum, $name. An arena that has been waiting for its champion.
+Cassia: Meet Brutus, armourer of the arena, in camp. Then go and look at The Training Pits, east of here. Only look.
+* I'll do both. -> end {start_quest:colosseum_welcome}
+* Later. -> end
+== welcome_waiting
+Cassia: Brutus is in camp, The Training Pits is east. Come back when you've seen both.
+== welcome_turn_in
+Cassia: So you've seen The Training Pits. Now you know what we're up against.
+{complete_quest:colosseum_welcome}
+Cassia: Take these. Brutus will want your help, and pays fairly.
+== survey_offer
+Cassia: Now I want the whole floor mapped.
+Cassia: West lies The Beast Pens. Find it. Then climb The North Road north to The Emperor's Box and look at The Thirtieth Gate's seal.
+* I'll go. -> end {start_quest:colosseum_survey}
+* Not yet. -> end
+== survey_waiting
+Cassia: The Beast Pens to the west, then north to The Emperor's Box. Look at the seal and come back.
+== survey_turn_in
+Cassia: The seal opens only for a champion of the games. I thought so.
+{complete_quest:colosseum_survey}
+{set_flag:thirtieth_gate_unsealed}
+Cassia: Enough Laurel Tokens won, and the arena names you champion. The gate obeys. Stand back.
+-> warden_offer
+== warden_offer
+Cassia: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:colosseum_warden}
+* Give me a moment. -> end
+== warden_waiting
+Cassia: The Thirtieth Gate is open. The Grand Arena is beyond it. Come back.
+-> menu
+== warden_turn_in
+Cassia: You came back. The whole floor felt Imperator fall.
+{complete_quest:colosseum_warden}
+Cassia: Take the sigil. Floor Thirty-One is open above The Emperor's Box.
+== after_warden
+Cassia: Floor Thirty-One is open above The Emperor's Box. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Cassia: The Spire's thirtieth floor. The Training Pits east, The Beast Pens west, The Emperor's Box north.
+Cassia: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

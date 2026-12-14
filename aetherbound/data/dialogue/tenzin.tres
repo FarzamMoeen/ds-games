@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "tenzin"
+lines = "== start
+[quest_ready:windtemples_warden] -> warden_turn_in
+[quest_active:windtemples_warden] -> warden_waiting
+[quest_available:windtemples_warden] -> warden_offer
+[quest_ready:windtemples_survey] -> survey_turn_in
+[quest_active:windtemples_survey] -> survey_waiting
+[quest_available:windtemples_survey] -> survey_offer
+[quest_ready:windtemples_welcome] -> welcome_turn_in
+[quest_active:windtemples_welcome] -> welcome_waiting
+[quest_available:windtemples_welcome] -> welcome_offer
+[quest_done:windtemples_warden] -> after_warden
+Tenzin: The Waystone's lit and the walls are holding. That's a good day on The Wind Temples.
+-> menu
+== welcome_offer
+Tenzin: Another climber, still standing. I'm Brother Tenzin, keeper of the four winds.
+Tenzin: This is The Wind Temples, $name. Temples on mountain tops, joined by the wind.
+Tenzin: Meet Dawa, mountain porter, in camp. Then go and look at The Temple of the East Wind, east of here. Only look.
+* I'll do both. -> end {start_quest:windtemples_welcome}
+* Later. -> end
+== welcome_waiting
+Tenzin: Dawa is in camp, The Temple of the East Wind is east. Come back when you've seen both.
+== welcome_turn_in
+Tenzin: So you've seen The Temple of the East Wind. Now you know what we're up against.
+{complete_quest:windtemples_welcome}
+Tenzin: Take these. Dawa will want your help, and pays fairly.
+== survey_offer
+Tenzin: Now I want the whole floor mapped.
+Tenzin: West lies The Bell Pass. Find it. Then climb The North Road north to The Temple of All Winds and look at The Thirty-Ninth Gate's seal.
+* I'll go. -> end {start_quest:windtemples_survey}
+* Not yet. -> end
+== survey_waiting
+Tenzin: The Bell Pass to the west, then north to The Temple of All Winds. Look at the seal and come back.
+== survey_turn_in
+Tenzin: The seal is a sail, and the wind keeps it shut. I thought so.
+{complete_quest:windtemples_survey}
+{set_flag:thirty_ninth_gate_unsealed}
+Tenzin: Prayer Flags strung across the gate. The winds read the prayers and turn aside. Stand back.
+-> warden_offer
+== warden_offer
+Tenzin: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:windtemples_warden}
+* Give me a moment. -> end
+== warden_waiting
+Tenzin: The Thirty-Ninth Gate is open. The Sanctum of Winds is beyond it. Come back.
+-> menu
+== warden_turn_in
+Tenzin: You came back. The whole floor felt The Four Winds fall.
+{complete_quest:windtemples_warden}
+Tenzin: Take the sigil. Floor Forty is open above The Temple of All Winds.
+== after_warden
+Tenzin: Floor Forty is open above The Temple of All Winds. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Tenzin: The Spire's thirty-ninth floor. The Temple of the East Wind east, The Bell Pass west, The Temple of All Winds north.
+Tenzin: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

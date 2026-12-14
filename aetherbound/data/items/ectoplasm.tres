@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "ectoplasm"
+display_name = "Ectoplasm"
+description = "Cold, faintly glowing and very unpleasant. Agatha bottles it for her seances."
+kind = 2
+slot = 0
+icon = "dust"
+icon_colour = Color(0.7, 1.0, 0.85, 1)
+weight = 0.4
+value = 41
+required_level = 1
+max_stack = 30
+can_roll_rarity = false

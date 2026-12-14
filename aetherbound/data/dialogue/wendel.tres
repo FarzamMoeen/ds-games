@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "wendel"
+lines = "== start
+[quest_ready:inverted_warden] -> warden_turn_in
+[quest_active:inverted_warden] -> warden_waiting
+[quest_available:inverted_warden] -> warden_offer
+[quest_ready:inverted_survey] -> survey_turn_in
+[quest_active:inverted_survey] -> survey_waiting
+[quest_available:inverted_survey] -> survey_offer
+[quest_ready:inverted_welcome] -> welcome_turn_in
+[quest_active:inverted_welcome] -> welcome_waiting
+[quest_available:inverted_welcome] -> welcome_offer
+[quest_done:inverted_warden] -> after_warden
+Wendel: The Waystone's lit and the walls are holding. That's a good day on The Inverted Castle.
+-> menu
+== welcome_offer
+Wendel: Another climber, still standing. I'm Wendel Upright, steward of the wrong way up.
+Wendel: This is The Inverted Castle, $name. A castle hanging upside down from the floor above.
+Wendel: Meet Fig, lost property keeper, in camp. Then go and look at The Hanging Gardens, east of here. Only look.
+* I'll do both. -> end {start_quest:inverted_welcome}
+* Later. -> end
+== welcome_waiting
+Wendel: Fig is in camp, The Hanging Gardens is east. Come back when you've seen both.
+== welcome_turn_in
+Wendel: So you've seen The Hanging Gardens. Now you know what we're up against.
+{complete_quest:inverted_welcome}
+Wendel: Take these. Fig will want your help, and pays fairly.
+== survey_offer
+Wendel: Now I want the whole floor mapped.
+Wendel: West lies The Upside-Down Well. Find it. Then climb The North Road north to The Inverted Keep and look at The Thirty-Sixth Gate's seal.
+* I'll go. -> end {start_quest:inverted_survey}
+* Not yet. -> end
+== survey_waiting
+Wendel: The Upside-Down Well to the west, then north to The Inverted Keep. Look at the seal and come back.
+== survey_turn_in
+Wendel: The seal is on the underside of the gate. You'd need to stand on the sky to touch it. I thought so.
+{complete_quest:inverted_survey}
+{set_flag:thirty_sixth_gate_unsealed}
+Wendel: Fallen Stars carried up the tower. With enough of them, up and down trade places for a moment. Stand back.
+-> warden_offer
+== warden_offer
+Wendel: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:inverted_warden}
+* Give me a moment. -> end
+== warden_waiting
+Wendel: The Thirty-Sixth Gate is open. The Throne on the Ceiling is beyond it. Come back.
+-> menu
+== warden_turn_in
+Wendel: You came back. The whole floor felt King Downfall fall.
+{complete_quest:inverted_warden}
+Wendel: Take the sigil. Floor Thirty-Seven is open above The Inverted Keep.
+== after_warden
+Wendel: Floor Thirty-Seven is open above The Inverted Keep. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Wendel: The Spire's thirty-sixth floor. The Hanging Gardens east, The Upside-Down Well west, The Inverted Keep north.
+Wendel: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

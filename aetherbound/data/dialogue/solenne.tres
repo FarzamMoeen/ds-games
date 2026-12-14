@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "solenne"
+lines = "== start
+[quest_ready:revelation_warden] -> warden_turn_in
+[quest_active:revelation_warden] -> warden_waiting
+[quest_available:revelation_warden] -> warden_offer
+[quest_ready:revelation_survey] -> survey_turn_in
+[quest_active:revelation_survey] -> survey_waiting
+[quest_available:revelation_survey] -> survey_offer
+[quest_ready:revelation_welcome] -> welcome_turn_in
+[quest_active:revelation_welcome] -> welcome_waiting
+[quest_available:revelation_welcome] -> welcome_offer
+[quest_done:revelation_warden] -> after_warden
+Mira: The Waystone's lit and the walls are holding. That's a good day on The Revelation.
+-> menu
+== welcome_offer
+Mira: Another climber, still standing. I'm Mira Solenne, waystone keeper.
+Mira: You made it to fifty, $name. Halfway. I'm Mira. You've seen me at the Bastion, and at Dawnhollow before that, though you won't remember. There's something I have to tell you, once you're ready.
+Mira: Meet Wil, lanternbearer quartermaster, in camp. Then go and look at The Testers' Camp, east of here. Only look.
+* I'll do both. -> end {start_quest:revelation_welcome}
+* Later. -> end
+== welcome_waiting
+Mira: Wil is in camp, The Testers' Camp is east. Come back when you've seen both.
+== welcome_turn_in
+Mira: So you've seen The Testers' Camp. Now you know what we're up against.
+{complete_quest:revelation_welcome}
+Mira: Take these. Wil will want your help, and pays fairly.
+== survey_offer
+Mira: Now I want the whole floor mapped.
+Mira: West lies The Still Pool. Find it. Then climb The Halfway Stair north to The Midpoint and look at The Fiftieth Gate's seal.
+* I'll go. -> end {start_quest:revelation_survey}
+* Not yet. -> end
+== survey_waiting
+Mira: The Still Pool to the west, then north to The Midpoint. Look at the seal and come back.
+== survey_turn_in
+Mira: The Fiftieth Gate is sealed by the Undercurrent itself. It wants something before it lets anyone past. I thought so.
+{complete_quest:revelation_survey}
+{set_flag:fiftieth_gate_unsealed}
+Mira: It wants me. I'm one of its echoes, $name. I always was. Hold the badges up and let it see that I've chosen this side. Stand back.
+-> warden_offer
+== warden_offer
+Mira: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:revelation_warden}
+* Give me a moment. -> end
+== warden_waiting
+Mira: The Fiftieth Gate is open. The Undertow is beyond it. Come back.
+-> menu
+== warden_turn_in
+Mira: You came back. The whole floor felt The Undertow fall.
+{complete_quest:revelation_warden}
+Mira: Take the sigil. Above us there's nothing yet but scaffolding and light.
+== after_warden
+Mira: Nothing above us but scaffolding and light. Rest. Whatever comes next, you'll be the first to see it.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Mira: The Spire's fiftieth floor. The halfway point. The Testers' Camp east, the Still Pool west, the Midpoint north.
+Mira: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

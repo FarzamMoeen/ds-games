@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "crown_of_spring"
+display_name = "Crown of Spring"
+description = "Taken from Hanami, Warden of the Thirty-First Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(1.0, 0.8, 0.9, 1)
+weight = 3.0
+value = 3443
+required_level = 40
+max_stack = 1
+defense = 35.3
+vitality = 11
+max_health = 168

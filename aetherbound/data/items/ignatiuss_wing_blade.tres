@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "ignatiuss_wing_blade"
+display_name = "Ignatius's Wing-Blade"
+description = "Ignatius's own weapon, taken in The Dragon's Lair."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(1.0, 0.45, 0.3, 1)
+weight = 8.0
+value = 4772
+required_level = 48
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 202.9
+strength = 14
+agility = 8

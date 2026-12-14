@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "barley"
+lines = "== start
+[quest_ready:giantgarden_hunt] -> hunt_turn_in
+[quest_active:giantgarden_hunt] -> hunt_waiting
+[quest_available:giantgarden_hunt] -> hunt_offer
+[quest_active:giantgarden_welcome, !flag:met_barley] -> first_meet
+Barley: Stores are open. Gold or Giant Seeds, I take both.
+-> menu
+== first_meet
+{set_flag:met_barley}
+Barley: Pippa sent you. Barley Root, seed seller. Whatever you need on The Giant's Garden, I've got it or I can get it.
+-> menu
+== hunt_offer
+Barley: Weedbound Thralls haunt The Vegetable Patch, and Bramble Sentinels guard them. They carry Giant Seeds, and I need them.
+Barley: Break six Weedbound Thralls and two Bramble Sentinels, and bring me four Giant Seeds.
+* Consider it done. -> end {start_quest:giantgarden_hunt}
+* Not today. -> end
+== hunt_waiting
+Barley: Six Weedbound Thralls, two Bramble Sentinels, four Giant Seeds. The Vegetable Patch is east.
+== hunt_turn_in
+Barley: Giant Seeds, and good ones. Hand them over.
+{complete_quest:giantgarden_hunt}
+Barley: That blade's the best I've made this season. Pippa was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

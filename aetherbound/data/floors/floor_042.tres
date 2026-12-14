@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 42
+display_name = "The Moth Forests"
+subtitle = "A forest of pale trees, drowned in moths"
+scene_path = "res://scenes/world/floors/floor_042/floor_042.tscn"
+recommended_level = 48
+music_town = "gloam"
+music_wild = "gloam"
+ambience = "gloam"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 2, "mist": 6, "cloudy": 2}
+loading_tips = PackedStringArray("Mothswarm Thralls come in groups. Keep your back to something solid.", "Silkbound Sentinels block often. Heavy blows and parries open them up.", "Moll buys Moth Silks. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Forty-Second Gate waits on The Pale Crown, north of camp.")

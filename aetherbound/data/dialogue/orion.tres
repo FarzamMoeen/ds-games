@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "orion"
+lines = "== start
+[quest_ready:starlit_warden] -> warden_turn_in
+[quest_active:starlit_warden] -> warden_waiting
+[quest_available:starlit_warden] -> warden_offer
+[quest_ready:starlit_survey] -> survey_turn_in
+[quest_active:starlit_survey] -> survey_waiting
+[quest_available:starlit_survey] -> survey_offer
+[quest_ready:starlit_welcome] -> welcome_turn_in
+[quest_active:starlit_welcome] -> welcome_waiting
+[quest_available:starlit_welcome] -> welcome_offer
+[quest_done:starlit_warden] -> after_warden
+Orion: The Waystone's lit and the walls are holding. That's a good day on The Starlit Plains.
+-> menu
+== welcome_offer
+Orion: Another climber, still standing. I'm Orion Fleece, star shepherd.
+Orion: This is The Starlit Plains, $name. Grass that glows under a sky of a million stars.
+Orion: Meet Nova, astrologer, in camp. Then go and look at The Fallen Star, east of here. Only look.
+* I'll do both. -> end {start_quest:starlit_welcome}
+* Later. -> end
+== welcome_waiting
+Orion: Nova is in camp, The Fallen Star is east. Come back when you've seen both.
+== welcome_turn_in
+Orion: So you've seen The Fallen Star. Now you know what we're up against.
+{complete_quest:starlit_welcome}
+Orion: Take these. Nova will want your help, and pays fairly.
+== survey_offer
+Orion: Now I want the whole floor mapped.
+Orion: West lies The Moonmere. Find it. Then climb The North Road north to The Zenith and look at The Thirty-Seventh Gate's seal.
+* I'll go. -> end {start_quest:starlit_survey}
+* Not yet. -> end
+== survey_waiting
+Orion: The Moonmere to the west, then north to The Zenith. Look at the seal and come back.
+== survey_turn_in
+Orion: The seal is a constellation, and one star is missing. I thought so.
+{complete_quest:starlit_survey}
+{set_flag:thirty_seventh_gate_unsealed}
+Orion: Star Dust thrown up into the gap. The constellation is whole, and the gate opens. Stand back.
+-> warden_offer
+== warden_offer
+Orion: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:starlit_warden}
+* Give me a moment. -> end
+== warden_waiting
+Orion: The Thirty-Seventh Gate is open. The Observatory is beyond it. Come back.
+-> menu
+== warden_turn_in
+Orion: You came back. The whole floor felt Astraeus fall.
+{complete_quest:starlit_warden}
+Orion: Take the sigil. Floor Thirty-Eight is open above The Zenith.
+== after_warden
+Orion: Floor Thirty-Eight is open above The Zenith. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Orion: The Spire's thirty-seventh floor. The Fallen Star east, The Moonmere west, The Zenith north.
+Orion: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

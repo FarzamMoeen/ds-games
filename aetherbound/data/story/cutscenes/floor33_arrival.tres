@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "floor33_arrival"
+lines = "fade out 0.01
+shot 90,70,120 -> 30,40,70 8.0 look 0,20,-60 -> 0,22,0
+fade in 1.5
+title FLOOR 33 | The Coral Kingdom
+say The Waystone lets go, and you are on Floor 33.
+say A kingdom of reefs and lagoons, half under the sea. To the north, the Thirty-Third Gate waits on The Coral Crown.
+waitshot
+shot 30,40,70 -> @player+3,3,6 4.0 look 0,22,0 -> @player+0,1.4,0
+say Marin: Welcome, climber. Keep close to the Waystone until you know the floor.
+waitshot
+"

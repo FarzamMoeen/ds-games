@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "lostlibrary_lore_1"
+title = "The Folio Stone"
+location = "Folio"
+floor_number = 28
+text = "A stone at the edge of Folio, scratched with tallies. Each mark is a climber who arrived.
+
+The Lanternbearers add one for every newcomer. Yours is the newest, still pale against the old ones."

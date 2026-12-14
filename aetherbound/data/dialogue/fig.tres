@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "fig"
+lines = "== start
+[quest_ready:inverted_hunt] -> hunt_turn_in
+[quest_active:inverted_hunt] -> hunt_waiting
+[quest_available:inverted_hunt] -> hunt_offer
+[quest_active:inverted_welcome, !flag:met_fig] -> first_meet
+Fig: Stores are open. Gold or Fallen Stars, I take both.
+-> menu
+== first_meet
+{set_flag:met_fig}
+Fig: Wendel sent you. Fig Topsy, lost property keeper. Whatever you need on The Inverted Castle, I've got it or I can get it.
+-> menu
+== hunt_offer
+Fig: Hanging Thralls haunt The Hanging Gardens, and Upturned Sentinels guard them. They carry Fallen Stars, and I need them.
+Fig: Break six Hanging Thralls and two Upturned Sentinels, and bring me four Fallen Stars.
+* Consider it done. -> end {start_quest:inverted_hunt}
+* Not today. -> end
+== hunt_waiting
+Fig: Six Hanging Thralls, two Upturned Sentinels, four Fallen Stars. The Hanging Gardens is east.
+== hunt_turn_in
+Fig: Fallen Stars, and good ones. Hand them over.
+{complete_quest:inverted_hunt}
+Fig: That blade's the best I've made this season. Wendel was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

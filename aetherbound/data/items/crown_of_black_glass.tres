@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "crown_of_black_glass"
+display_name = "Crown of Black Glass"
+description = "Taken from Nyx, Warden of the Forty-First Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.4, 0.35, 0.5, 1)
+weight = 3.0
+value = 4481
+required_level = 49
+max_stack = 1
+defense = 42.3
+vitality = 14
+max_health = 206

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "rennick"
+lines = "== start
+[quest_ready:mirrormaze_hunt] -> hunt_turn_in
+[quest_active:mirrormaze_hunt] -> hunt_waiting
+[quest_available:mirrormaze_hunt] -> hunt_offer
+[quest_active:mirrormaze_welcome, !flag:met_rennick] -> first_meet
+Rennick: Stores are open. Gold or Silvered Glasss, I take both.
+-> menu
+== first_meet
+{set_flag:met_rennick}
+Rennick: Ottilie sent you. Rennick Pane, silversmith. Whatever you need on The Mirror Maze, I've got it or I can get it.
+-> menu
+== hunt_offer
+Rennick: Reflected Thralls haunt The Hall of Lies, and Looking-Glass Sentinels guard them. They carry Silvered Glasss, and I need them.
+Rennick: Break six Reflected Thralls and two Looking-Glass Sentinels, and bring me four Silvered Glasss.
+* Consider it done. -> end {start_quest:mirrormaze_hunt}
+* Not today. -> end
+== hunt_waiting
+Rennick: Six Reflected Thralls, two Looking-Glass Sentinels, four Silvered Glasss. The Hall of Lies is east.
+== hunt_turn_in
+Rennick: Silvered Glasss, and good ones. Hand them over.
+{complete_quest:mirrormaze_hunt}
+Rennick: That blade's the best I've made this season. Ottilie was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "nils"
+lines = "== start
+[quest_ready:frozensea_hunt] -> hunt_turn_in
+[quest_active:frozensea_hunt] -> hunt_waiting
+[quest_available:frozensea_hunt] -> hunt_offer
+[quest_active:frozensea_welcome, !flag:met_nils] -> first_meet
+Nils: Stores are open. Gold or Blue Sea Ices, I take both.
+-> menu
+== first_meet
+{set_flag:met_nils}
+Nils: Sigrun sent you. Nils Harpoon, whaler. Whatever you need on The Frozen Sea, I've got it or I can get it.
+-> menu
+== hunt_offer
+Nils: Frozen Sailors haunt The Frozen Fleet, and Iceberg Sentinels guard them. They carry Blue Sea Ices, and I need them.
+Nils: Break six Frozen Sailors and two Iceberg Sentinels, and bring me four Blue Sea Ices.
+* Consider it done. -> end {start_quest:frozensea_hunt}
+* Not today. -> end
+== hunt_waiting
+Nils: Six Frozen Sailors, two Iceberg Sentinels, four Blue Sea Ices. The Frozen Fleet is east.
+== hunt_turn_in
+Nils: Blue Sea Ices, and good ones. Hand them over.
+{complete_quest:frozensea_hunt}
+Nils: That blade's the best I've made this season. Sigrun was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 28
+display_name = "The Library of Lost Names"
+subtitle = "Every name ever forgotten, shelved and indexed"
+scene_path = "res://scenes/world/floors/floor_028/floor_028.tscn"
+recommended_level = 36
+music_town = "gloam"
+music_wild = "gloam"
+ambience = "gloam"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 3, "mist": 5, "cloudy": 2}
+loading_tips = PackedStringArray("Forgotten Thralls come in groups. Keep your back to something solid.", "Index Sentinels block often. Heavy blows and parries open them up.", "Peregrine buys Lost Pages. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Twenty-Eighth Gate waits on The Index Tower, north of camp.")

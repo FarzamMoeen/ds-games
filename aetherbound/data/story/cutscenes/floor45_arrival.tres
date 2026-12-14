@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "floor45_arrival"
+lines = "fade out 0.01
+shot 90,70,120 -> 30,40,70 8.0 look 0,20,-60 -> 0,22,0
+fade in 1.5
+title FLOOR 45 | The Clocktower
+say The Waystone lets go, and you are on Floor 45.
+say A floor built around one impossibly tall clocktower. To the north, the Forty-Fifth Gate waits on The Clock Face.
+waitshot
+shot 30,40,70 -> @player+3,3,6 4.0 look 0,22,0 -> @player+0,1.4,0
+say Tock: Welcome, climber. Keep close to the Waystone until you know the floor.
+waitshot
+"

@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "raven"
+lines = "== start
+[quest_ready:obsidian_warden] -> warden_turn_in
+[quest_active:obsidian_warden] -> warden_waiting
+[quest_available:obsidian_warden] -> warden_offer
+[quest_ready:obsidian_survey] -> survey_turn_in
+[quest_active:obsidian_survey] -> survey_waiting
+[quest_available:obsidian_survey] -> survey_offer
+[quest_ready:obsidian_welcome] -> welcome_turn_in
+[quest_active:obsidian_welcome] -> welcome_waiting
+[quest_available:obsidian_welcome] -> welcome_offer
+[quest_done:obsidian_warden] -> after_warden
+Raven: The Waystone's lit and the walls are holding. That's a good day on The Obsidian Canyon.
+-> menu
+== welcome_offer
+Raven: Another climber, still standing. I'm Raven Knapp, canyon guide.
+Raven: This is The Obsidian Canyon, $name. A canyon of black glass and red light.
+Raven: Meet Cobb, knapper, in camp. Then go and look at The Glass Narrows, east of here. Only look.
+* I'll do both. -> end {start_quest:obsidian_welcome}
+* Later. -> end
+== welcome_waiting
+Raven: Cobb is in camp, The Glass Narrows is east. Come back when you've seen both.
+== welcome_turn_in
+Raven: So you've seen The Glass Narrows. Now you know what we're up against.
+{complete_quest:obsidian_welcome}
+Raven: Take these. Cobb will want your help, and pays fairly.
+== survey_offer
+Raven: Now I want the whole floor mapped.
+Raven: West lies The Red Pool. Find it. Then climb The North Road north to The Canyon Rim and look at The Forty-First Gate's seal.
+* I'll go. -> end {start_quest:obsidian_survey}
+* Not yet. -> end
+== survey_waiting
+Raven: The Red Pool to the west, then north to The Canyon Rim. Look at the seal and come back.
+== survey_turn_in
+Raven: The seal is polished glass, and you can see something moving inside it. I thought so.
+{complete_quest:obsidian_survey}
+{set_flag:forty_first_gate_unsealed}
+Raven: Volcanic Glass struck against the seal. Glass cuts glass. Stand back.
+-> warden_offer
+== warden_offer
+Raven: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:obsidian_warden}
+* Give me a moment. -> end
+== warden_waiting
+Raven: The Forty-First Gate is open. The Black Hall is beyond it. Come back.
+-> menu
+== warden_turn_in
+Raven: You came back. The whole floor felt Nyx fall.
+{complete_quest:obsidian_warden}
+Raven: Take the sigil. Floor Forty-Two is open above The Canyon Rim.
+== after_warden
+Raven: Floor Forty-Two is open above The Canyon Rim. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Raven: The Spire's forty-first floor. The Glass Narrows east, The Red Pool west, The Canyon Rim north.
+Raven: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

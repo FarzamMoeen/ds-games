@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "berrin"
+lines = "== start
+[quest_ready:vinehold_warden] -> warden_turn_in
+[quest_active:vinehold_warden] -> warden_waiting
+[quest_available:vinehold_warden] -> warden_offer
+[quest_ready:vinehold_survey] -> survey_turn_in
+[quest_active:vinehold_survey] -> survey_waiting
+[quest_available:vinehold_survey] -> survey_offer
+[quest_ready:vinehold_welcome] -> welcome_turn_in
+[quest_active:vinehold_welcome] -> welcome_waiting
+[quest_available:vinehold_welcome] -> welcome_offer
+[quest_done:vinehold_warden] -> after_warden
+Berrin: The Waystone's lit and the walls are holding. That's a good day on The Autumn Vineyards.
+-> menu
+== welcome_offer
+Berrin: Another climber, still standing. I'm Berrin Oakbarrel, vintner of the terraces.
+Berrin: This is The Autumn Vineyards, $name. Terraced vineyards in a harvest that never ends.
+Berrin: Meet Della, cellar keeper, in camp. Then go and look at The Rotting Terraces, east of here. Only look.
+* I'll do both. -> end {start_quest:vinehold_welcome}
+* Later. -> end
+== welcome_waiting
+Berrin: Della is in camp, The Rotting Terraces is east. Come back when you've seen both.
+== welcome_turn_in
+Berrin: So you've seen The Rotting Terraces. Now you know what we're up against.
+{complete_quest:vinehold_welcome}
+Berrin: Take these. Della will want your help, and pays fairly.
+== survey_offer
+Berrin: Now I want the whole floor mapped.
+Berrin: West lies The Old Cellars. Find it. Then climb The North Road north to The Harvest Crown and look at The Twenty-First Gate's seal.
+* I'll go. -> end {start_quest:vinehold_survey}
+* Not yet. -> end
+== survey_waiting
+Berrin: The Old Cellars to the west, then north to The Harvest Crown. Look at the seal and come back.
+== survey_turn_in
+Berrin: The seal is choked with vines, and they grow back as fast as they are cut. I thought so.
+{complete_quest:vinehold_survey}
+{set_flag:twenty_first_gate_unsealed}
+Berrin: Bloodgrape wine poured on the roots. The vines drink, and sleep. Stand back.
+-> warden_offer
+== warden_offer
+Berrin: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:vinehold_warden}
+* Give me a moment. -> end
+== warden_waiting
+Berrin: The Twenty-First Gate is open. The Deep Cellar is beyond it. Come back.
+-> menu
+== warden_turn_in
+Berrin: You came back. The whole floor felt Bacchant fall.
+{complete_quest:vinehold_warden}
+Berrin: Take the sigil. Floor Twenty-Two is open above The Harvest Crown.
+== after_warden
+Berrin: Floor Twenty-Two is open above The Harvest Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Berrin: The Spire's twenty-first floor. The Rotting Terraces east, The Old Cellars west, The Harvest Crown north.
+Berrin: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

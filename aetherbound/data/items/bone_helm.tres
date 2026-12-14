@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "bone_helm"
+display_name = "Bone Helm"
+description = "Worn by the people of Marrowell."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.98, 0.95, 0.85, 1)
+weight = 1.6
+value = 886
+required_level = 32
+max_stack = 1
+defense = 25.2
+endurance = 5
+agility = 3

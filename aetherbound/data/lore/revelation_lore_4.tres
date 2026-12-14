@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "revelation_lore_4"
+title = "What Mira Remembers"
+location = "The Undertow"
+floor_number = 50
+text = "Words left in the Undertow's hall, in Mira's hand: I tested Lumen. I didn't wake up when it closed. The Undercurrent kept me and sent me back to guide you, so you'd climb into its hands.
+
+I've been guiding you the other way all along. I hope that was enough."

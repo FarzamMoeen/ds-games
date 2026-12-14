@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "crown_of_storms"
+display_name = "Crown of Storms"
+description = "Taken from The Stampede, Warden of the Forty-Seventh Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.7, 0.78, 1.0, 1)
+weight = 3.0
+value = 5133
+required_level = 54
+max_stack = 1
+defense = 46.5
+vitality = 15
+max_health = 229

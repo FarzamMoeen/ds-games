@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/quill_blade.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 0
+target = "forgotten_thrall"
+count = 6
+text = "Break Forgotten Thralls"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "index_sentinel"
+count = 2
+text = "Bring down Index Sentinels"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 1
+target = "lost_page"
+count = 4
+text = "Gather Lost Pages"
+
+[resource]
+script = ExtResource("1_q")
+id = "lostlibrary_hunt"
+title = "Lost Pages for Peregrine"
+description = "Forgotten Thralls haunt The Fallen Stacks, and Index Sentinels guard them. They carry Lost Pages, and I need them."
+giver_npc = "peregrine"
+giver_name = "Peregrine Ink"
+turn_in_npc = "peregrine"
+turn_in_text = "Return to Peregrine"
+prerequisite = "lostlibrary_welcome"
+min_level = 36
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 6720
+reward_gold = 1256
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 2

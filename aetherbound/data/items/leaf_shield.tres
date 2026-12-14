@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "leaf_shield"
+display_name = "Leaf Shield"
+description = "A shield carried on The Giant's Garden."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.55, 0.7, 0.4, 1)
+weight = 6.5
+value = 1610
+required_level = 42
+max_stack = 1
+model_key = "spike"
+defense = 50.0
+vitality = 9

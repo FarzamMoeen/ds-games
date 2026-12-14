@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 26
+display_name = "The Glass Forest"
+subtitle = "A forest whose trees are glass, and sing when the wind blows"
+scene_path = "res://scenes/world/floors/floor_026/floor_026.tscn"
+recommended_level = 34
+music_town = "crystal"
+music_wild = "crystal"
+ambience = "crystal"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 6, "cloudy": 2, "mist": 2}
+loading_tips = PackedStringArray("Glassbound Thralls come in groups. Keep your back to something solid.", "Pane Sentinels block often. Heavy blows and parries open them up.", "Rook buys Singing Glasss. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Twenty-Sixth Gate waits on The Crystal Canopy, north of camp.")

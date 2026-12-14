@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 32
+display_name = "The Rust Wastes"
+subtitle = "A plain of rusted machines, still trying to work"
+scene_path = "res://scenes/world/floors/floor_032/floor_032.tscn"
+recommended_level = 39
+music_town = "wastes"
+music_wild = "wastes"
+ambience = "wastes"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 3, "cloudy": 4, "rain": 2}
+loading_tips = PackedStringArray("Rusted Thralls come in groups. Keep your back to something solid.", "Scrapheap Sentinels block often. Heavy blows and parries open them up.", "Gus buys Clean Bolts. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Thirty-Second Gate waits on The Smokestack Crown, north of camp.")

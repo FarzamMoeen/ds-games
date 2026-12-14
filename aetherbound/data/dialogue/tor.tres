@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "tor"
+lines = "== start
+[quest_ready:aurora_hunt] -> hunt_turn_in
+[quest_active:aurora_hunt] -> hunt_waiting
+[quest_available:aurora_hunt] -> hunt_offer
+[quest_active:aurora_welcome, !flag:met_tor] -> first_meet
+Tor: Stores are open. Gold or Aurora Shards, I take both.
+-> menu
+== first_meet
+{set_flag:met_tor}
+Tor: Ingrid sent you. Tor Frostbeard, trapper. Whatever you need on The Aurora Tundra, I've got it or I can get it.
+-> menu
+== hunt_offer
+Tor: Lightstruck Thralls haunt The Frozen Camp, and Tundra Sentinels guard them. They carry Aurora Shards, and I need them.
+Tor: Break six Lightstruck Thralls and two Tundra Sentinels, and bring me four Aurora Shards.
+* Consider it done. -> end {start_quest:aurora_hunt}
+* Not today. -> end
+== hunt_waiting
+Tor: Six Lightstruck Thralls, two Tundra Sentinels, four Aurora Shards. The Frozen Camp is east.
+== hunt_turn_in
+Tor: Aurora Shards, and good ones. Hand them over.
+{complete_quest:aurora_hunt}
+Tor: That blade's the best I've made this season. Ingrid was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

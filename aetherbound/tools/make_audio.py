@@ -691,6 +691,94 @@ def floors_6_20():
                  arp={"steps": 8, "pattern": [0, 1, 2, 3, 4, 3, 2, 1], "level": 0.13, "octave": 24, "decay": 3.5})
 
 
+def floors_21_50():
+    """Milestone 15: six more pairs of music and ambience for Floors 21-50 (see make_floors.py).
+    Generated after everything else, so the earlier files stay identical."""
+    L = 24.0
+    n = int(SR * L)
+    t = np.arange(n) / SR
+
+    def scatter(count, make, level):
+        out = np.zeros(n - SR)
+        for k in range(count):
+            place_loop(out, make() * level, rng.uniform(0, L - 1.0))
+        return out
+
+    def mel(notes, inst):
+        line = [(b, m, l, inst) for b, m, l in notes]
+        return line + [(b + 32, m, l, i) for b, m, l, i in line]
+
+    # Autumn: a soft breeze through dry leaves, and a distant cart bell.
+    leaves = filt(noise(L), "band", (1500, 5000)) * (0.3 + 0.7 * np.sin(2 * np.pi * t / L * 5) ** 2) * 0.18
+    save("ambience", "autumn", norm(loop_smooth(filt(brown(L), "low", 450) * 0.55 + leaves)
+                                    + scatter(3, lambda: bell(rng.uniform(600, 800), 2.0, decay=2.0, bright=0.4), 0.08), 0.5), quality=3)
+    # Bloom: a warm garden, bees and birds.
+    bees = np.zeros(n)
+    for k in range(3):
+        f = rng.uniform(180, 240)
+        bees += np.sin(2 * np.pi * f * t + 3 * np.sin(2 * np.pi * 7 * t)) * (0.5 + 0.5 * np.sin(2 * np.pi * t / L * (k + 2))) * 0.03
+    def chirp():
+        d = rng.uniform(0.06, 0.12)
+        tt = t_axis(d)
+        return np.sin(2 * np.pi * np.cumsum(rng.uniform(2500, 4200) * np.linspace(1, 1.2, len(tt))) / SR) * np.sin(np.pi * tt / d) ** 2
+    save("ambience", "bloom", norm(loop_smooth(filt(brown(L), "low", 400) * 0.4 + bees) + scatter(30, chirp, 0.25), 0.5), quality=3)
+    # Wastes: a dry, hollow wind and grit.
+    hollow = filt(brown(L), "band", (80, 400)) * (0.6 + 0.4 * np.sin(2 * np.pi * t / L * 3))
+    grit = filt(noise(L), "high", 4000) * (0.2 + 0.8 * np.clip(np.sin(2 * np.pi * t / L * 5), 0, 1) ** 3) * 0.15
+    save("ambience", "wastes", norm(loop_smooth(hollow + grit), 0.5), quality=3)
+    # Haunt: creaks, a far-off chime and a slow breath of wind.
+    def creak():
+        d = rng.uniform(0.4, 0.8)
+        tt = t_axis(d)
+        c = np.sin(2 * np.pi * np.cumsum(np.linspace(rng.uniform(150, 260), rng.uniform(90, 140), len(tt))) / SR)
+        return filt(c * np.sin(np.pi * tt / d) ** 2, "band", (100, 900))
+    breath = filt(brown(L), "low", 300) * (0.3 + 0.7 * np.sin(2 * np.pi * t / 8.0) ** 4) * 0.6
+    save("ambience", "haunt", norm(loop_smooth(breath) + scatter(6, creak, 0.25)
+                                   + scatter(2, lambda: bell(rng.uniform(1000, 1300), 2.5, decay=1.5, bright=0.3), 0.06), 0.5), quality=3)
+    # Wind: high open air, a steady gale with whistling.
+    gale = filt(brown(L), "low", 900) * (0.6 + 0.4 * np.sin(2 * np.pi * t / L * 4) ** 2)
+    whistle = np.sin(2 * np.pi * np.cumsum(1100 + 200 * np.sin(2 * np.pi * t / L * 3)) / SR) * 0.04 * np.clip(np.sin(2 * np.pi * t / L * 2), 0, 1)
+    save("ambience", "wind_high", norm(loop_smooth(gale + whistle), 0.5), quality=3)
+    # Lumen: a broken world, a hum that drops out, digital ticks.
+    hum = 0.2 * np.sin(2 * np.pi * 110 * t) * (np.sin(2 * np.pi * t / 3.0) > -0.7)
+    def tick():
+        d = 0.03
+        return np.sign(np.sin(2 * np.pi * rng.uniform(800, 2400) * t_axis(d))) * env(int(SR * d), 0.001, 80)
+    save("ambience", "lumen", norm(loop_smooth(hum + filt(brown(L), "low", 200) * 0.3) + scatter(40, tick, 0.12), 0.5), quality=3)
+
+    # Autumn: A-flat major, gentle and warm.
+    render_track("autumn", 74, 16, [[44, 51, 56, 60], [49, 56, 61, 65], [41, 48, 53, 56], [46, 53, 58, 61]],
+                 mel([(0, 72, 2), (2, 75, 2), (4, 77, 3), (8, 75, 2), (10, 72, 2), (12, 70, 4), (16, 72, 2), (18, 73, 2),
+                      (20, 75, 3), (24, 77, 2), (26, 75, 2), (28, 72, 4)], "pluck"),
+                 pad_level=0.34, pluck_level=0.42, bass_level=0.24, warmth=1300,
+                 arp={"steps": 8, "pattern": [0, 1, 2, 1, 3, 1, 2, 1], "level": 0.1, "octave": 12})
+    # Bloom: D Lydian, light and bright bells.
+    render_track("bloom", 82, 16, [[50, 57, 62, 68], [52, 59, 64, 68], [47, 54, 59, 62], [45, 52, 57, 61]],
+                 mel([(0, 81, 2), (2, 80, 1), (3, 78, 1), (4, 76, 2), (6, 78, 2), (8, 80, 4), (16, 74, 2), (18, 76, 2), (20, 78, 3), (24, 81, 4)], "bell"),
+                 pad_level=0.3, bell_level=0.3, bass_level=0.2, warmth=1900,
+                 arp={"steps": 8, "pattern": [0, 2, 1, 3, 0, 2, 1, 3], "level": 0.11, "octave": 12})
+    # Wastes: E Phrygian, slow and dusty with low drums.
+    render_track("wastes", 66, 16, [[40, 47, 52, 55], [41, 48, 53, 56], [40, 47, 52, 55], [38, 45, 50, 53]],
+                 mel([(0, 64, 2), (2, 65, 1), (3, 64, 1), (4, 62, 4), (8, 60, 2), (10, 59, 2), (12, 57, 4), (16, 64, 4), (24, 65, 2), (26, 64, 6)], "pluck"),
+                 pad_level=0.36, pluck_level=0.38, bass_level=0.32, warmth=900,
+                 drums={"pattern": ["T", "", "", "", "T", "", "S", ""], "level": 0.5})
+    # Haunt: F minor, a music-box melody over cold pads.
+    render_track("haunt", 64, 16, [[41, 48, 53, 56], [37, 44, 49, 53], [39, 46, 51, 55], [36, 43, 48, 52]],
+                 mel([(0, 77, 1), (1, 80, 1), (2, 84, 2), (4, 82, 1), (5, 80, 1), (6, 79, 2), (8, 77, 4), (16, 72, 1), (17, 75, 1),
+                      (18, 77, 2), (20, 80, 2), (22, 79, 2), (24, 77, 4)], "bell"),
+                 pad_level=0.42, bell_level=0.26, bass_level=0.24, warmth=800)
+    # Wind: G Mixolydian, soaring.
+    render_track("wind_high", 96, 16, [[43, 50, 55, 59], [41, 48, 53, 57], [48, 55, 60, 64], [43, 50, 55, 59]],
+                 mel([(0, 74, 2), (2, 79, 2), (4, 81, 4), (8, 77, 2), (10, 79, 2), (12, 74, 4), (16, 79, 2), (18, 81, 2), (20, 83, 4), (24, 81, 2), (26, 77, 2), (28, 79, 4)], "pluck"),
+                 pad_level=0.3, pluck_level=0.42, bass_level=0.22, warmth=1700,
+                 arp={"steps": 6, "pattern": [0, 1, 2, 3, 2, 1], "level": 0.1, "octave": 24})
+    # Lumen: C whole-tone, unsettled, glitched bells.
+    render_track("lumen", 60, 16, [[36, 46, 52, 56], [38, 48, 54, 58], [40, 46, 50, 56], [42, 48, 52, 58]],
+                 mel([(0, 72, 3), (4, 78, 3), (8, 76, 2), (10, 70, 2), (12, 74, 4), (18, 80, 3), (24, 72, 2), (26, 66, 6)], "bell"),
+                 pad_level=0.42, bell_level=0.28, bass_level=0.26, warmth=1000,
+                 arp={"steps": 5, "pattern": [0, 3, 1, 4, 2], "level": 0.08, "octave": 24, "decay": 6.0})
+
+
 if __name__ == "__main__":
     try:
         sfx()
@@ -698,6 +786,7 @@ if __name__ == "__main__":
         music()
         floors_3_5()
         floors_6_20()
+        floors_21_50()
     finally:
         shutil.rmtree(STAGE, ignore_errors=True)
     for w in written:

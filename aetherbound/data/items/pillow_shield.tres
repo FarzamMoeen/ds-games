@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "pillow_shield"
+display_name = "Pillow Shield"
+description = "A shield carried on The Dream Orchard."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.55, 0.45, 0.75, 1)
+weight = 6.5
+value = 2192
+required_level = 53
+max_stack = 1
+model_key = "round"
+defense = 61.9
+vitality = 11

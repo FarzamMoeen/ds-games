@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "lumenremnant_lore_3"
+title = "The Seam"
+location = "The Seam"
+floor_number = 49
+text = "Where the Forty-Ninth Gate stands, the ground is two grounds at once: the Spire's stone, and something smoother underneath.
+
+The Undercurrent comes up through the seam. You can feel it, like a draught."

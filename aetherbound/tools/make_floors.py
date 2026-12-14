@@ -21,16 +21,45 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from floorgen import ROOT, build_floor  # noqa: E402
+from themes_21_50 import themes as themes_21_50  # noqa: E402
 from make_floors_3_5 import (F3, F4, F5, ARENA_TIPS, LORE_SPOTS, eq, guide_dialogue, material,  # noqa: E402
                              merchant_dialogue, npcs, quests, spawners, story_set)
 
-LAST = 20
-LANDMARKS = {10: 1.6, 20: 1.35}
-WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
-         "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty", "Twenty-One"]
-ORDINALS = ["", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth",
-            "Eleventh", "Twelfth", "Thirteenth", "Fourteenth", "Fifteenth", "Sixteenth", "Seventeenth",
-            "Eighteenth", "Nineteenth", "Twentieth", "Twenty-First"]
+LAST = 50
+LANDMARKS = {10: 1.6, 20: 1.35, 25: 1.7, 30: 1.3, 40: 1.45, 50: 1.8}
+_ONES = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
+         "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"]
+_TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"]
+_ORD = {"One": "First", "Two": "Second", "Three": "Third", "Five": "Fifth", "Eight": "Eighth", "Nine": "Ninth", "Twelve": "Twelfth"}
+
+
+def word(n):
+    """3 -> "Three", 42 -> "Forty-Two", 100 -> "One Hundred"."""
+    if n == 100:
+        return "One Hundred"
+    if n < 20:
+        return _ONES[n]
+    return _TENS[n // 10] + ("-" + _ONES[n % 10] if n % 10 else "")
+
+
+def ordinal(n):
+    """3 -> "Third", 42 -> "Forty-Second", 20 -> "Twentieth"."""
+    w = word(n)
+    head, _, last = w.rpartition("-")
+    if last in _ORD:
+        last = _ORD[last]
+    elif last.endswith("y"):
+        last = last[:-1] + "ieth"
+    elif last == "Hundred":
+        last = "Hundredth"
+    else:
+        last += "th"
+    return (head + "-" if head else "") + last
+
+
+WORDS = [word(i) for i in range(101)]
+ORDINALS = [""] + [ordinal(i) for i in range(1, 101)]
+assert ORDINALS[20] == "Twentieth" and ORDINALS[21] == "Twenty-First" and ORDINALS[42] == "Forty-Second" and ORDINALS[100] == "One Hundredth"
 
 
 def snake(name):
@@ -453,8 +482,20 @@ THEMES = {
           lakes=[(-112.0, 48.0, 20.0, 5.9)]),
 }
 
-# Writing for themes without their own lore lines: built from the places.
+THEMES.update(themes_21_50(T, palette))
+
+
+def first_name(full):
+    parts = full.split()
+    return parts[1] if parts[0] in ("Sir", "Brother", "Sister", "Captain", "Doctor", "Lady", "Queen", "King", "Old") else parts[0]
+
+
+# Writing a theme leaves out is built from its own places and people.
 for n, th in THEMES.items():
+    th.setdefault("hello", f"This is {th['name']}, $name. {th['subtitle']}.")
+    th.setdefault("place", f"The Spire's {ORDINALS[n].lower()} floor. {th['site_a'][0]} east, {th['site_b'][0]} west, {th['ridge'][0]} north.")
+    th.setdefault("pass_name", "The North Road")
+    th.setdefault("hunt", f"{th['thrall'][1]}s haunt {th['site_a'][0]}, and {th['sentinel'][1]}s guard them. They carry {th['mat'][1]}s, and I need them.")
     if "lore" not in th:
         a, b = th["site_a"][0], th["site_b"][0]
         th["lore"] = [f"The {th['camp_name']} Stone", f"A stone at the edge of {th['camp_name']}, scratched with tallies. Each mark is a climber who arrived.\n\nThe Lanternbearers add one for every newcomer. Yours is the newest, still pale against the old ones.",
@@ -462,7 +503,7 @@ for n, th in THEMES.items():
                       f"The {ORDINALS[n]} Seal", f"Around the {ORDINALS[n]} Gate's arch: THE WARDEN SLEEPS UNTIL THE CLIMB REMEMBERS {th['name'].upper().replace('THE ', '')}.\n\nThe letters are worn smooth where hands have touched them. Climbers touch the seal for luck before they go through.",
                       f"{th['boss'][1]}'s Tally", f"In {th['arena'][1]}, tally marks cover one wall: every climber who turned back.\n\nThe newest marks are cut deeper than the old ones, as if whoever makes them has started to enjoy it."]
     th.setdefault("arrival", [f"The Waystone lets go, and you are on Floor {n}.", f"{th['subtitle']}. To the north, the {ORDINALS[n]} Gate waits on {th['ridge'][0]}."])
-    th.setdefault("arrival_guide", f"{th['guide'][1].split()[0] if not th['guide'][1].startswith(('Sir', 'Brother')) else th['guide'][1].split()[1]}: Welcome, climber. Keep close to the Waystone until you know the floor.")
+    th.setdefault("arrival_guide", f"{first_name(th['guide'][1])}: Welcome, climber. Keep close to the Waystone until you know the floor.")
     th.setdefault("gate_wakes", f"On {th['ridge'][0]}, the {ORDINALS[n]} Gate's seal breaks with a sound like a bell.")
     th.setdefault("boss_a", f"{th['arena'][1]} is very still.")
     th.setdefault("boss_b", f"{th['boss'][1]} rises to meet you.")
@@ -485,10 +526,6 @@ THEMES[10].update(
 
 
 # --- One theme -> one floorgen description -----------------------------------------------------
-
-def first_name(full):
-    parts = full.split()
-    return parts[1] if parts[0] in ("Sir", "Brother", "Sister", "Captain") else parts[0]
 
 
 def themed(n, th):
@@ -659,7 +696,7 @@ def themed(n, th):
                 "material": mat_id, "boss": boss_id, "boss_name": boss_name, "arena": arena_key, "gate": gate_key,
                 "camp": th["camp_name"], "site_a": th["site_a"][0], "site_b": th["site_b"][0], "ridge": th["ridge"][0],
                 "music": th["music"], "level": L + 1, "sigil": f"sigil_of_the_{gate_key}", "after": w_after, "unlocks": unlocks,
-                "name": th["name"]}
+                "name": th["name"], "guide_short": G}
     return cfg, manifest
 
 
@@ -669,7 +706,27 @@ def manifest_3_5(cfg, after, sigil):
             "material": [k for k, v in cfg["items"].items() if v.get("kind") == 2][0], "boss": cfg["boss"]["id"],
             "boss_name": cfg["boss"]["name"], "arena": cfg["arena"]["key"], "gate": cfg["gate"]["key"], "camp": cfg["camp"]["name"],
             "site_a": cfg["sites"][0]["name"], "site_b": cfg["sites"][1]["name"], "ridge": cfg["ridge"]["name"], "music": cfg["music"][0],
-            "level": cfg["level"] + 1, "sigil": sigil, "after": after, "unlocks": cfg["boss"]["unlocks"], "name": cfg["name"]}
+            "level": cfg["level"] + 1, "sigil": sigil, "after": after, "unlocks": cfg["boss"]["unlocks"], "name": cfg["name"],
+            "guide_short": cfg["npcs"][0]["name"].split()[-1] if cfg["npcs"][0]["name"].startswith("Sister") else cfg["npcs"][0]["name"].split()[0]}
+
+
+def check(cfgs):
+    """Catch mistakes before anything is written: ids used twice, and lore that breaks the game's
+    rule (titles under 30 characters without a colon, at least two paragraphs)."""
+    seen = {}
+    for cfg in cfgs:
+        n = cfg["n"]
+        ids = [("item", i) for i in cfg["items"]] + [("enemy", e["id"]) for e in cfg["enemies"]] + [("boss", cfg["boss"]["id"])]
+        ids += [("npc", p["id"]) for p in cfg["npcs"]] + [("arena", cfg["arena"]["key"]), ("gate", cfg["gate"]["key"])]
+        ids += [("quest", q[0]) for q in cfg["quests"]] + [("lore", lo[0]) for lo in cfg["lore"]]
+        for kind, i in ids:
+            if kind == "item" and i in ("ascent_elixir",):
+                continue
+            assert (kind, i) not in seen or seen[(kind, i)] == n, f"{kind} {i} used on Floors {seen.get((kind, i))} and {n}"
+            seen[(kind, i)] = n
+        for lid, title, _place, text in cfg["lore"]:
+            assert len(title) < 30 and ":" not in title, f"Floor {n}: lore title {title!r}"
+            assert len([p for p in text.split("\n\n") if p.strip()]) >= 2, f"Floor {n}: lore {lid} needs two paragraphs"
 
 
 def main():
@@ -679,9 +736,13 @@ def main():
         cfg.setdefault("spawners", spawners(cfg["enemies"][0]["id"], cfg["enemies"][1]["id"]))
         build_floor(cfg)
         manifest.append(manifest_3_5(cfg, after, sigil))
+    built = []
     for n in range(6, LAST + 1):
         cfg, entry = themed(n, THEMES[n])
         cfg["spawners"] = spawners(cfg["enemies"][0]["id"], cfg["enemies"][1]["id"])
+        built.append((cfg, entry))
+    check([F3, F4, F5] + [c for c, _ in built])
+    for cfg, entry in built:
         build_floor(cfg)
         manifest.append(entry)
     path = os.path.join(ROOT, "tests", "floor_manifest.json")

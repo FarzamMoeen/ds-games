@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 3
+target = "fern"
+count = 1
+text = "Meet Fern Mossley"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Felled Giant"
+count = 1
+text = "Look over The Felled Giant"
+
+[resource]
+script = ExtResource("1_q")
+id = "eldergrove_welcome"
+title = "Arrival: The Elder Grove"
+description = "Oakhart Elm met you at the Rootholm Waystone. Meet Fern Mossley, then look at The Felled Giant for yourself."
+giver_npc = "oakhart"
+giver_name = "Oakhart Elm"
+turn_in_npc = "oakhart"
+turn_in_text = "Return to Oakhart in camp"
+prerequisite = ""
+min_level = 51
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 5480
+reward_gold = 836
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(3)
+reward_rarity = 0

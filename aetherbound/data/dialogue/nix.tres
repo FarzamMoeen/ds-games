@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "nix"
+lines = "== start
+[quest_ready:rustwaste_warden] -> warden_turn_in
+[quest_active:rustwaste_warden] -> warden_waiting
+[quest_available:rustwaste_warden] -> warden_offer
+[quest_ready:rustwaste_survey] -> survey_turn_in
+[quest_active:rustwaste_survey] -> survey_waiting
+[quest_available:rustwaste_survey] -> survey_offer
+[quest_ready:rustwaste_welcome] -> welcome_turn_in
+[quest_active:rustwaste_welcome] -> welcome_waiting
+[quest_available:rustwaste_welcome] -> welcome_offer
+[quest_done:rustwaste_warden] -> after_warden
+Nix: The Waystone's lit and the walls are holding. That's a good day on The Rust Wastes.
+-> menu
+== welcome_offer
+Nix: Another climber, still standing. I'm Nix Rivet, scrap boss.
+Nix: This is The Rust Wastes, $name. A plain of rusted machines, still trying to work.
+Nix: Meet Gus, junk dealer, in camp. Then go and look at The Machine Graveyard, east of here. Only look.
+* I'll do both. -> end {start_quest:rustwaste_welcome}
+* Later. -> end
+== welcome_waiting
+Nix: Gus is in camp, The Machine Graveyard is east. Come back when you've seen both.
+== welcome_turn_in
+Nix: So you've seen The Machine Graveyard. Now you know what we're up against.
+{complete_quest:rustwaste_welcome}
+Nix: Take these. Gus will want your help, and pays fairly.
+== survey_offer
+Nix: Now I want the whole floor mapped.
+Nix: West lies The Oil Pits. Find it. Then climb The North Road north to The Smokestack Crown and look at The Thirty-Second Gate's seal.
+* I'll go. -> end {start_quest:rustwaste_survey}
+* Not yet. -> end
+== survey_waiting
+Nix: The Oil Pits to the west, then north to The Smokestack Crown. Look at the seal and come back.
+== survey_turn_in
+Nix: The seal is rusted solid. I thought so.
+{complete_quest:rustwaste_survey}
+{set_flag:thirty_second_gate_unsealed}
+Nix: Clean Bolts in place of the rusted ones. Gus says it'll turn. Gus is usually right. Stand back.
+-> warden_offer
+== warden_offer
+Nix: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:rustwaste_warden}
+* Give me a moment. -> end
+== warden_waiting
+Nix: The Thirty-Second Gate is open. The Engine Room is beyond it. Come back.
+-> menu
+== warden_turn_in
+Nix: You came back. The whole floor felt The Engine fall.
+{complete_quest:rustwaste_warden}
+Nix: Take the sigil. Floor Thirty-Three is open above The Smokestack Crown.
+== after_warden
+Nix: Floor Thirty-Three is open above The Smokestack Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Nix: The Spire's thirty-second floor. The Machine Graveyard east, The Oil Pits west, The Smokestack Crown north.
+Nix: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

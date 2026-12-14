@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "moth_silk"
+display_name = "Moth Silk"
+description = "Silk spun by moths the size of hands. Moll weaves it into cloaks."
+kind = 2
+slot = 0
+icon = "dust"
+icon_colour = Color(0.95, 0.92, 0.85, 1)
+weight = 0.4
+value = 48
+required_level = 1
+max_stack = 30
+can_roll_rarity = false

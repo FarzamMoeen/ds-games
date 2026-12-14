@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "pippa"
+lines = "== start
+[quest_ready:giantgarden_warden] -> warden_turn_in
+[quest_active:giantgarden_warden] -> warden_waiting
+[quest_available:giantgarden_warden] -> warden_offer
+[quest_ready:giantgarden_survey] -> survey_turn_in
+[quest_active:giantgarden_survey] -> survey_waiting
+[quest_available:giantgarden_survey] -> survey_offer
+[quest_ready:giantgarden_welcome] -> welcome_turn_in
+[quest_active:giantgarden_welcome] -> welcome_waiting
+[quest_available:giantgarden_welcome] -> welcome_offer
+[quest_done:giantgarden_warden] -> after_warden
+Pippa: The Waystone's lit and the walls are holding. That's a good day on The Giant's Garden.
+-> menu
+== welcome_offer
+Pippa: Another climber, still standing. I'm Pippa Thimble, gardener's mouse.
+Pippa: This is The Giant's Garden, $name. A garden grown for someone fifty feet tall.
+Pippa: Meet Barley, seed seller, in camp. Then go and look at The Vegetable Patch, east of here. Only look.
+* I'll do both. -> end {start_quest:giantgarden_welcome}
+* Later. -> end
+== welcome_waiting
+Pippa: Barley is in camp, The Vegetable Patch is east. Come back when you've seen both.
+== welcome_turn_in
+Pippa: So you've seen The Vegetable Patch. Now you know what we're up against.
+{complete_quest:giantgarden_welcome}
+Pippa: Take these. Barley will want your help, and pays fairly.
+== survey_offer
+Pippa: Now I want the whole floor mapped.
+Pippa: West lies The Watering Can. Find it. Then climb The North Road north to The Garden Wall and look at The Thirty-Fifth Gate's seal.
+* I'll go. -> end {start_quest:giantgarden_survey}
+* Not yet. -> end
+== survey_waiting
+Pippa: The Watering Can to the west, then north to The Garden Wall. Look at the seal and come back.
+== survey_turn_in
+Pippa: The garden gate is latched, and the latch is far too high to reach. I thought so.
+{complete_quest:giantgarden_survey}
+{set_flag:thirty_fifth_gate_unsealed}
+Pippa: A Giant Seed planted under the gate. By morning a beanstalk has lifted the latch. Stand back.
+-> warden_offer
+== warden_offer
+Pippa: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:giantgarden_warden}
+* Give me a moment. -> end
+== warden_waiting
+Pippa: The Thirty-Fifth Gate is open. The Potting Shed is beyond it. Come back.
+-> menu
+== warden_turn_in
+Pippa: You came back. The whole floor felt The Gardener fall.
+{complete_quest:giantgarden_warden}
+Pippa: Take the sigil. Floor Thirty-Six is open above The Garden Wall.
+== after_warden
+Pippa: Floor Thirty-Six is open above The Garden Wall. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Pippa: The Spire's thirty-fifth floor. The Vegetable Patch east, The Watering Can west, The Garden Wall north.
+Pippa: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

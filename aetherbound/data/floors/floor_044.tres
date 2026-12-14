@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 44
+display_name = "The Sand-Buried Metropolis"
+subtitle = "A city of millions, buried to its rooftops"
+scene_path = "res://scenes/world/floors/floor_044/floor_044.tscn"
+recommended_level = 50
+music_town = "dunes"
+music_wild = "dunes"
+ambience = "dunes"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 7, "cloudy": 2}
+loading_tips = PackedStringArray("Lost Delvers come in groups. Keep your back to something solid.", "Buried Citizens block often. Heavy blows and parries open them up.", "Yasmin buys Metropolis Coins. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Forty-Fourth Gate waits on The Town Hall Dome, north of camp.")

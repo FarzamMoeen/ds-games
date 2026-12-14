@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "hollis"
+lines = "== start
+[quest_ready:plague_warden] -> warden_turn_in
+[quest_active:plague_warden] -> warden_waiting
+[quest_available:plague_warden] -> warden_offer
+[quest_ready:plague_survey] -> survey_turn_in
+[quest_active:plague_survey] -> survey_waiting
+[quest_available:plague_survey] -> survey_offer
+[quest_ready:plague_welcome] -> welcome_turn_in
+[quest_active:plague_welcome] -> welcome_waiting
+[quest_available:plague_welcome] -> welcome_offer
+[quest_done:plague_warden] -> after_warden
+Hollis: The Waystone's lit and the walls are holding. That's a good day on The Plague Village.
+-> menu
+== welcome_offer
+Hollis: Another climber, still standing. I'm Doctor Hollis Crane, plague doctor.
+Hollis: This is the Plague Village, $name. Wear the mask, wash your hands, and don't drink from the well.
+Hollis: Meet Mabel, apothecary, in camp. Then go and look at The Sick Quarter, east of here. Only look.
+* I'll do both. -> end {start_quest:plague_welcome}
+* Later. -> end
+== welcome_waiting
+Hollis: Mabel is in camp, The Sick Quarter is east. Come back when you've seen both.
+== welcome_turn_in
+Hollis: So you've seen The Sick Quarter. Now you know what we're up against.
+{complete_quest:plague_welcome}
+Hollis: Take these. Mabel will want your help, and pays fairly.
+== survey_offer
+Hollis: Now I want the whole floor mapped.
+Hollis: West lies The Well of Ill Water. Find it. Then climb The North Road north to The Bell Tower and look at The Thirty-Eighth Gate's seal.
+* I'll go. -> end {start_quest:plague_survey}
+* Not yet. -> end
+== survey_waiting
+Hollis: The Well of Ill Water to the west, then north to The Bell Tower. Look at the seal and come back.
+== survey_turn_in
+Hollis: The seal is painted with the plague cross. Nobody will touch it. I thought so.
+{complete_quest:plague_survey}
+{set_flag:thirty_eighth_gate_unsealed}
+Hollis: Cureleaf burned at the seal. The cross fades. The quarantine is over. Stand back.
+-> warden_offer
+== warden_offer
+Hollis: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:plague_warden}
+* Give me a moment. -> end
+== warden_waiting
+Hollis: The Thirty-Eighth Gate is open. The Infirmary is beyond it. Come back.
+-> menu
+== warden_turn_in
+Hollis: You came back. The whole floor felt The Physician fall.
+{complete_quest:plague_warden}
+Hollis: Take the sigil. Floor Thirty-Nine is open above The Bell Tower.
+== after_warden
+Hollis: Floor Thirty-Nine is open above The Bell Tower. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Hollis: The Spire's thirty-eighth floor. The Sick Quarter east, The Well of Ill Water west, The Bell Tower north.
+Hollis: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

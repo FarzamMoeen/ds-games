@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 45
+display_name = "The Clocktower"
+subtitle = "A floor built around one impossibly tall clocktower"
+scene_path = "res://scenes/world/floors/floor_045/floor_045.tscn"
+recommended_level = 51
+music_town = "kingdom"
+music_wild = "kingdom"
+ambience = "kingdom"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 4, "cloudy": 4, "rain": 2}
+loading_tips = PackedStringArray("Pendulum Thralls come in groups. Keep your back to something solid.", "Chime Sentinels block often. Heavy blows and parries open them up.", "Winnie buys Mainsprings. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Forty-Fifth Gate waits on The Clock Face, north of camp.")

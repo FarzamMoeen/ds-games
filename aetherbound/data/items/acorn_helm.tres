@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "acorn_helm"
+display_name = "Acorn Helm"
+description = "Worn by the people of Thimbleton."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.6, 0.85, 0.45, 1)
+weight = 1.6
+value = 1330
+required_level = 43
+max_stack = 1
+defense = 33.3
+endurance = 7
+agility = 5

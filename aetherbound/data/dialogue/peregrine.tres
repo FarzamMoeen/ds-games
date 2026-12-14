@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "peregrine"
+lines = "== start
+[quest_ready:lostlibrary_hunt] -> hunt_turn_in
+[quest_active:lostlibrary_hunt] -> hunt_waiting
+[quest_available:lostlibrary_hunt] -> hunt_offer
+[quest_active:lostlibrary_welcome, !flag:met_peregrine] -> first_meet
+Peregrine: Stores are open. Gold or Lost Pages, I take both.
+-> menu
+== first_meet
+{set_flag:met_peregrine}
+Peregrine: Aldous sent you. Peregrine Ink, bookbinder. Whatever you need on The Library of Lost Names, I've got it or I can get it.
+-> menu
+== hunt_offer
+Peregrine: Forgotten Thralls haunt The Fallen Stacks, and Index Sentinels guard them. They carry Lost Pages, and I need them.
+Peregrine: Break six Forgotten Thralls and two Index Sentinels, and bring me four Lost Pages.
+* Consider it done. -> end {start_quest:lostlibrary_hunt}
+* Not today. -> end
+== hunt_waiting
+Peregrine: Six Forgotten Thralls, two Index Sentinels, four Lost Pages. The Fallen Stacks is east.
+== hunt_turn_in
+Peregrine: Lost Pages, and good ones. Hand them over.
+{complete_quest:lostlibrary_hunt}
+Peregrine: That blade's the best I've made this season. Aldous was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

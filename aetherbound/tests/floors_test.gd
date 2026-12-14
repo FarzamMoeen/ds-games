@@ -1,5 +1,5 @@
 ## Milestones 11 and 14 test: the generated floors (Floor 3 up), each played the way a climber
-## would: by default Floors 3, 4 and 5, plus 6, 10 (the first landmark) and the last one built.
+## would: by default Floors 3, 4 and 5, plus 6, and the landmarks 10, 25 and 50.
 ## ascent_test checks every floor more quickly. For each floor played:
 ##   - data: FloorData, enemies, boss, items, loot, quests, story events, lore
 ##   - the floor: camp, Waystone, zones, NPCs, merchant, lore stones, spawners all filled with
@@ -20,7 +20,7 @@ const START := {"helmet": true, "cape": true, "shield": "round", "weapon": "1h_s
 ## The ids of every generated floor (written by tools/make_floors.py).
 const MANIFEST := "res://tests/floor_manifest.json"
 ## Floors played in full by default (pass --floors=6,7,8 or --floors=all for others).
-const DEFAULT_FLOORS := [3, 4, 5, 6, 10, 20]
+const DEFAULT_FLOORS := [3, 4, 5, 6, 10, 25, 50]
 const SITES := {"site_a": Vector2(105, -30), "site_b": Vector2(-110, 45), "ridge": Vector2(0, -138)}
 
 var _failures := 0
@@ -310,7 +310,7 @@ func _floor_tests(f: Dictionary) -> void:
 				worst = maxf(worst, absf(h - last))
 				last = h
 		check(worst < 3.0, "the way to the %s is a walkable climb (worst 4 m step %.1f m)" % [route, worst])
-	check(gate().is_sealed() and f.guide.capitalize() in gate().locked_text, "the gate is sealed and hints at the guide")
+	check(gate().is_sealed() and String(f.get("guide_short", f.guide.capitalize())) in gate().locked_text, "the gate is sealed and hints at the guide")
 	await shot("f%d_01_camp" % f.n)
 	await place(Vector3(0, ground(0, -132), -132), Vector3.FORWARD)
 	await shot("f%d_02_gate" % f.n)

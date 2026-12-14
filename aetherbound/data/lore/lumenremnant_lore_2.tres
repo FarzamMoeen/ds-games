@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "lumenremnant_lore_2"
+title = "A Lumen Sign"
+location = "The Broken Render"
+floor_number = 49
+text = "A sign half sunk in crystal, in plain letters from another world: LUMEN · TEST BUILD · TESTERS REPORT TO HUB.
+
+There is no hub. There is only the Spire, built on top of it."

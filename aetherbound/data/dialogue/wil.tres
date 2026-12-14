@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "wil"
+lines = "== start
+[quest_ready:revelation_hunt] -> hunt_turn_in
+[quest_active:revelation_hunt] -> hunt_waiting
+[quest_available:revelation_hunt] -> hunt_offer
+[quest_active:revelation_welcome, !flag:met_wil] -> first_meet
+Wil: Stores are open. Gold or Tester's Badges, I take both.
+-> menu
+== first_meet
+{set_flag:met_wil}
+Wil: Mira sent you. Wil Brightwater, lanternbearer quartermaster. Whatever you need on The Revelation, I've got it or I can get it.
+-> menu
+== hunt_offer
+Wil: The Undertow Thralls came up through the Testers' Camp, and the Echo Knights with them. They wear Lumen badges. Mira wants every one. Bring me four.
+Wil: Break six Undertow Thralls and two Echo Knights, and bring me four Tester's Badges.
+* Consider it done. -> end {start_quest:revelation_hunt}
+* Not today. -> end
+== hunt_waiting
+Wil: Six Undertow Thralls, two Echo Knights, four Tester's Badges. The Testers' Camp is east.
+== hunt_turn_in
+Wil: Tester's Badges, and good ones. Hand them over.
+{complete_quest:revelation_hunt}
+Wil: That blade's the best I've made this season. Mira was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

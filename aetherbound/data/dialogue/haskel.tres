@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "haskel"
+lines = "== start
+[quest_ready:bonedust_hunt] -> hunt_turn_in
+[quest_active:bonedust_hunt] -> hunt_waiting
+[quest_available:bonedust_hunt] -> hunt_offer
+[quest_active:bonedust_welcome, !flag:met_haskel] -> first_meet
+Haskel: Stores are open. Gold or Giant's Marrows, I take both.
+-> menu
+== first_meet
+{set_flag:met_haskel}
+Haskel: Kesta sent you. Haskel Grim, ivory trader. Whatever you need on The Bone Deserts, I've got it or I can get it.
+-> menu
+== hunt_offer
+Haskel: Ossuary Thralls haunt The Ribcage Dunes, and Marrow Sentinels guard them. They carry Giant's Marrows, and I need them.
+Haskel: Break six Ossuary Thralls and two Marrow Sentinels, and bring me four Giant's Marrows.
+* Consider it done. -> end {start_quest:bonedust_hunt}
+* Not today. -> end
+== hunt_waiting
+Haskel: Six Ossuary Thralls, two Marrow Sentinels, four Giant's Marrows. The Ribcage Dunes is east.
+== hunt_turn_in
+Haskel: Giant's Marrows, and good ones. Hand them over.
+{complete_quest:bonedust_hunt}
+Haskel: That blade's the best I've made this season. Kesta was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

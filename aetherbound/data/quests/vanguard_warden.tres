@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/sigil_of_the_twenty_fifth_gate.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Hall of the Bargain"
+count = 1
+text = "Pass through the gate"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "vanguard_warden"
+count = 1
+text = "Defeat Varek Holt, The Man Who Sealed the Gate"
+
+[resource]
+script = ExtResource("1_q")
+id = "vanguard_warden"
+title = "The Hall of the Bargain"
+description = "The Twenty-Fifth Gate is open. Beyond it waits Varek Holt, The Man Who Sealed the Gate. Go through and end it."
+giver_npc = "imogen"
+giver_name = "Imogen Hart"
+turn_in_npc = "imogen"
+turn_in_text = "Report to Imogen in camp"
+prerequisite = "vanguard_survey"
+min_level = 34
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 9608
+reward_gold = 2498
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 3

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 33
+display_name = "The Coral Kingdom"
+subtitle = "A kingdom of reefs and lagoons, half under the sea"
+scene_path = "res://scenes/world/floors/floor_033/floor_033.tscn"
+recommended_level = 40
+music_town = "coast"
+music_wild = "coast"
+ambience = "coast"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 5, "cloudy": 2, "rain": 3}
+loading_tips = PackedStringArray("Coralbound Thralls come in groups. Keep your back to something solid.", "Reefguard Sentinels block often. Heavy blows and parries open them up.", "Pearl buys Living Corals. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Thirty-Third Gate waits on The Coral Crown, north of camp.")

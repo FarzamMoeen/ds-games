@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "revelation_lore_2"
+title = "The Testers' Roster"
+location = "The Testers' Camp"
+floor_number = 50
+text = "A roster in the Testers' Camp, from Lumen: forty names, each with a number. Most are crossed out.
+
+Number forty-two is not crossed out. It says SOLENNE, M."

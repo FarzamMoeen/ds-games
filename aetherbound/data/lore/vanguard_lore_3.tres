@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "vanguard_lore_3"
+title = "Varek's Seal"
+location = "The Sealed Wall"
+floor_number = 25
+text = "The seal on the Twenty-Fifth Gate is not stone. It is a contract, written in light, signed by Varek Holt and by something that signs with a ripple.
+
+The Lanternbearers call that something the Undercurrent."

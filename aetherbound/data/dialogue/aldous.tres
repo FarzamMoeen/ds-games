@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "aldous"
+lines = "== start
+[quest_ready:lostlibrary_warden] -> warden_turn_in
+[quest_active:lostlibrary_warden] -> warden_waiting
+[quest_available:lostlibrary_warden] -> warden_offer
+[quest_ready:lostlibrary_survey] -> survey_turn_in
+[quest_active:lostlibrary_survey] -> survey_waiting
+[quest_available:lostlibrary_survey] -> survey_offer
+[quest_ready:lostlibrary_welcome] -> welcome_turn_in
+[quest_active:lostlibrary_welcome] -> welcome_waiting
+[quest_available:lostlibrary_welcome] -> welcome_offer
+[quest_done:lostlibrary_warden] -> after_warden
+Aldous: The Waystone's lit and the walls are holding. That's a good day on The Library of Lost Names.
+-> menu
+== welcome_offer
+Aldous: Another climber, still standing. I'm Aldous Quire, head librarian.
+Aldous: This is The Library of Lost Names, $name. Every name ever forgotten, shelved and indexed.
+Aldous: Meet Peregrine, bookbinder, in camp. Then go and look at The Fallen Stacks, east of here. Only look.
+* I'll do both. -> end {start_quest:lostlibrary_welcome}
+* Later. -> end
+== welcome_waiting
+Aldous: Peregrine is in camp, The Fallen Stacks is east. Come back when you've seen both.
+== welcome_turn_in
+Aldous: So you've seen The Fallen Stacks. Now you know what we're up against.
+{complete_quest:lostlibrary_welcome}
+Aldous: Take these. Peregrine will want your help, and pays fairly.
+== survey_offer
+Aldous: Now I want the whole floor mapped.
+Aldous: West lies The Reading Pool. Find it. Then climb The North Road north to The Index Tower and look at The Twenty-Eighth Gate's seal.
+* I'll go. -> end {start_quest:lostlibrary_survey}
+* Not yet. -> end
+== survey_waiting
+Aldous: The Reading Pool to the west, then north to The Index Tower. Look at the seal and come back.
+== survey_turn_in
+Aldous: The seal is a word. Nobody remembers it. I thought so.
+{complete_quest:lostlibrary_survey}
+{set_flag:twenty_eighth_gate_unsealed}
+Aldous: Every Lost Page read aloud on the ridge. One of them is the word. Stand back.
+-> warden_offer
+== warden_offer
+Aldous: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:lostlibrary_warden}
+* Give me a moment. -> end
+== warden_waiting
+Aldous: The Twenty-Eighth Gate is open. The Closed Archive is beyond it. Come back.
+-> menu
+== warden_turn_in
+Aldous: You came back. The whole floor felt The Archivist fall.
+{complete_quest:lostlibrary_warden}
+Aldous: Take the sigil. Floor Twenty-Nine is open above The Index Tower.
+== after_warden
+Aldous: Floor Twenty-Nine is open above The Index Tower. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Aldous: The Spire's twenty-eighth floor. The Fallen Stacks east, The Reading Pool west, The Index Tower north.
+Aldous: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "clockface_buckler"
+display_name = "Clockface Buckler"
+description = "A shield carried on The Clocktower."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.9, 0.8, 0.5, 1)
+weight = 6.5
+value = 2054
+required_level = 51
+max_stack = 1
+model_key = "badge"
+defense = 59.2
+vitality = 11

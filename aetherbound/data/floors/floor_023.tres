@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 23
+display_name = "The Floating Archipelago"
+subtitle = "Islands adrift in an endless sky"
+scene_path = "res://scenes/world/floors/floor_023/floor_023.tscn"
+recommended_level = 32
+music_town = "wind_high"
+music_wild = "wind_high"
+ambience = "wind_high"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 6, "cloudy": 3, "rain": 1}
+loading_tips = PackedStringArray("Drifting Thralls come in groups. Keep your back to something solid.", "Cloudwall Sentinels block often. Heavy blows and parries open them up.", "Tilly buys Cloud Pearls. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Twenty-Third Gate waits on The Highest Isle, north of camp.")

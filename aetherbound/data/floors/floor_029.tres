@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 29
+display_name = "The Aurora Tundra"
+subtitle = "A frozen plain under a sky full of light"
+scene_path = "res://scenes/world/floors/floor_029/floor_029.tscn"
+recommended_level = 37
+music_town = "frost"
+music_wild = "frost"
+ambience = "frost"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 4, "snow": 5, "cloudy": 1}
+loading_tips = PackedStringArray("Lightstruck Thralls come in groups. Keep your back to something solid.", "Tundra Sentinels block often. Heavy blows and parries open them up.", "Tor buys Aurora Shards. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Twenty-Ninth Gate waits on The Polar Crown, north of camp.")

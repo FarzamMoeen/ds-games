@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "dragonscale_aegis"
+display_name = "Dragonscale Aegis"
+description = "Taken from Ignatius, Warden of the Fortieth Gate."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(1.0, 0.45, 0.3, 1)
+weight = 3.0
+value = 4375
+required_level = 48
+max_stack = 1
+model_key = "spike"
+defense = 62.4
+vitality = 14
+max_health = 202

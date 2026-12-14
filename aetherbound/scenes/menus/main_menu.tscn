@@ -363,4 +363,4 @@ offset_bottom = -30.0
 grow_vertical = 0
 theme_override_colors/font_color = Color(0.7, 0.72, 0.8, 0.7)
 theme_override_font_sizes/font_size = 14
-text = "Milestone 14 build"
+text = "Milestone 15 build"

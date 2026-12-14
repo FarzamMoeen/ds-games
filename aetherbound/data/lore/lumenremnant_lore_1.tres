@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "lumenremnant_lore_1"
+title = "The Outpost Log"
+location = "Lastlight"
+floor_number = 49
+text = "The Lanternbearers' log at Lastlight: FLOOR FLICKERED AGAIN AT DAWN. SAW TREES THAT WERE NOT THERE.
+
+The next entry: THE TREES WERE THERE. WE WERE NOT."

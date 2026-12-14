@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "wing_shield"
+display_name = "Wing Shield"
+description = "A shield carried on The Moth Forests."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.95, 0.92, 0.85, 1)
+weight = 6.5
+value = 1918
+required_level = 48
+max_stack = 1
+model_key = "rectangle"
+defense = 56.5
+vitality = 10

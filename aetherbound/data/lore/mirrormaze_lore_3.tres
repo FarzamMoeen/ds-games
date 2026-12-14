@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "mirrormaze_lore_3"
+title = "The Twenty-Fourth Seal"
+location = "The Silver Crown"
+floor_number = 24
+text = "Around the Twenty-Fourth Gate's arch: THE WARDEN SLEEPS UNTIL THE CLIMB REMEMBERS MIRROR MAZE.
+
+The letters are worn smooth where hands have touched them. Climbers touch the seal for luck before they go through."

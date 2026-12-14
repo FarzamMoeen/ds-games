@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "shield_of_the_refusers"
+display_name = "Shield of the Refusers"
+description = "A shield carried on The Vanguard's Wall."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.75, 0.45, 0.5, 1)
+weight = 6.5
+value = 1192
+required_level = 33
+max_stack = 1
+model_key = "badge"
+defense = 40.6
+vitality = 7

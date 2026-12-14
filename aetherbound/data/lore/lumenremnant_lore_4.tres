@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "lumenremnant_lore_4"
+title = "The Debugger's Notes"
+location = "The Debug Room"
+floor_number = 49
+text = "Notes scrawled on the walls of the Debug Room: FIND THE TESTERS. GET THEM OUT. DON'T LET IT KEEP THEM.
+
+The writing gets older and older towards the floor. The last line is a name: SOLENNE."

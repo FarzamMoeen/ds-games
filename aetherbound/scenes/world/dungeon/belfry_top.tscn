@@ -1,0 +1,85 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scenes/world/common/floor_base.gd" id="1_floor_base"]
+[ext_resource type="Resource" path="res://data/floors/belfry_top.tres" id="2_info"]
+[ext_resource type="Script" path="res://scenes/world/dungeon/dungeon_builder.gd" id="3_builder"]
+[ext_resource type="Resource" path="res://data/bosses/tower_warden.tres" id="4_boss"]
+[ext_resource type="Resource" path="res://data/loot/tower_warden_hoard.tres" id="5_hoard"]
+[ext_resource type="Resource" path="res://data/floors/floor_045.tres" id="6_floor"]
+[ext_resource type="Resource" path="res://data/enemies/pendulum_thrall.tres" id="7_thrall"]
+[ext_resource type="Resource" path="res://data/enemies/chime_sentinel.tres" id="8_sentinel"]
+[ext_resource type="Resource" path="res://data/lore/clocktower_lore_4.tres" id="20_lore"]
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="21_lore_script"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.06, 0.05, 0.03, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.55, 0.45, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 2
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 1.3
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.08
+fog_enabled = true
+fog_light_color = Color(0.14, 0.12, 0.06, 1)
+fog_density = 0.02
+
+[node name="BelfryTop" type="Node3D"]
+script = ExtResource("1_floor_base")
+floor_data = ExtResource("2_info")
+kill_height = -20.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="ArenaGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 5, 52)
+light_color = Color(1.0, 0.85, 0.5, 1)
+light_energy = 2.0
+omni_range = 26.0
+
+[node name="Dungeon" type="Node3D" parent="."]
+script = ExtResource("3_builder")
+layout = "###############
+#######S#######
+######...######
+######e.e######
+#######.#######
+#####K...K#####
+#####.w.w.#####
+#######.#######
+#######Z#######
+#######.#######
+###.........###
+##.P.......P.##
+##...........##
+##.....X.....##
+##...........##
+##.P.......P.##
+###L...g....###
+###############"
+dungeon_id = "belfry_top"
+thrall_data = ExtResource("7_thrall")
+sentinel_data = ExtResource("8_sentinel")
+boss_data = ExtResource("4_boss")
+boss_flag = "boss:tower_warden"
+gold_chest_loot = ExtResource("5_hoard")
+exit_scene = "res://scenes/world/floors/floor_045/floor_045.tscn"
+exit_info = ExtResource("6_floor")
+exit_arrival = "forty_fifth_gate"
+entrance_arrival = "belfry_top_entrance"
+zone_name = "The Belfry"
+zone_description = "At the very top of the tower, with the great bell"
+torch_every = 2
+gold_chest_flag = "boss:tower_warden"
+entrance_style = "doorway"
+entrance_prompt = "Leave"
+entrance_label = "The Forty-Fifth Gate"
+safe_name = "Gate Threshold"
+safe_description = "The Bell will not follow you onto the threshold."
+lore_entries = Array[ExtResource("21_lore_script")]([ExtResource("20_lore")])

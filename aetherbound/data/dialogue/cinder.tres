@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "cinder"
+lines = "== start
+[quest_ready:lavaterraces_warden] -> warden_turn_in
+[quest_active:lavaterraces_warden] -> warden_waiting
+[quest_available:lavaterraces_warden] -> warden_offer
+[quest_ready:lavaterraces_survey] -> survey_turn_in
+[quest_active:lavaterraces_survey] -> survey_waiting
+[quest_available:lavaterraces_survey] -> survey_offer
+[quest_ready:lavaterraces_welcome] -> welcome_turn_in
+[quest_active:lavaterraces_welcome] -> welcome_waiting
+[quest_available:lavaterraces_welcome] -> welcome_offer
+[quest_done:lavaterraces_warden] -> after_warden
+Cinder: The Waystone's lit and the walls are holding. That's a good day on The Lava Terraces.
+-> menu
+== welcome_offer
+Cinder: Another climber, still standing. I'm Cinder Halloway, terrace keeper.
+Cinder: This is The Lava Terraces, $name. Fields terraced into a living volcano.
+Cinder: Meet Magda, ash farmer, in camp. Then go and look at The Burning Steps, east of here. Only look.
+* I'll do both. -> end {start_quest:lavaterraces_welcome}
+* Later. -> end
+== welcome_waiting
+Cinder: Magda is in camp, The Burning Steps is east. Come back when you've seen both.
+== welcome_turn_in
+Cinder: So you've seen The Burning Steps. Now you know what we're up against.
+{complete_quest:lavaterraces_welcome}
+Cinder: Take these. Magda will want your help, and pays fairly.
+== survey_offer
+Cinder: Now I want the whole floor mapped.
+Cinder: West lies The Ash Fields. Find it. Then climb The North Road north to The Caldera Rim and look at The Twenty-Seventh Gate's seal.
+* I'll go. -> end {start_quest:lavaterraces_survey}
+* Not yet. -> end
+== survey_waiting
+Cinder: The Ash Fields to the west, then north to The Caldera Rim. Look at the seal and come back.
+== survey_turn_in
+Cinder: The seal is under a lake of lava. I thought so.
+{complete_quest:lavaterraces_survey}
+{set_flag:twenty_seventh_gate_unsealed}
+Cinder: Fire Seeds planted in the lava. They drink the heat, and the lava cools to stone. Stand back.
+-> warden_offer
+== warden_offer
+Cinder: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:lavaterraces_warden}
+* Give me a moment. -> end
+== warden_waiting
+Cinder: The Twenty-Seventh Gate is open. The Caldera is beyond it. Come back.
+-> menu
+== warden_turn_in
+Cinder: You came back. The whole floor felt Pyrrhus fall.
+{complete_quest:lavaterraces_warden}
+Cinder: Take the sigil. Floor Twenty-Eight is open above The Caldera Rim.
+== after_warden
+Cinder: Floor Twenty-Eight is open above The Caldera Rim. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Cinder: The Spire's twenty-seventh floor. The Burning Steps east, The Ash Fields west, The Caldera Rim north.
+Cinder: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

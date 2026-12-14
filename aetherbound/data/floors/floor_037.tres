@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 37
+display_name = "The Starlit Plains"
+subtitle = "Grass that glows under a sky of a million stars"
+scene_path = "res://scenes/world/floors/floor_037/floor_037.tscn"
+recommended_level = 44
+music_town = "wind_high"
+music_wild = "wind_high"
+ambience = "wind_high"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 8, "mist": 2}
+loading_tips = PackedStringArray("Starfallen Thralls come in groups. Keep your back to something solid.", "Constellation Sentinels block often. Heavy blows and parries open them up.", "Nova buys Star Dusts. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Thirty-Seventh Gate waits on The Zenith, north of camp.")

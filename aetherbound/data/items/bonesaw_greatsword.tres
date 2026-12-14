@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "bonesaw_greatsword"
+display_name = "Bonesaw Greatsword"
+description = "A two-handed blade forged on The Plague Village. Heavy, and worth it."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(0.55, 0.6, 0.45, 1)
+weight = 7.8
+value = 2119
+required_level = 46
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 165.9
+strength = 10

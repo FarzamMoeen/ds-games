@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "aisha"
+lines = "== start
+[quest_ready:thundersteppe_hunt] -> hunt_turn_in
+[quest_active:thundersteppe_hunt] -> hunt_waiting
+[quest_available:thundersteppe_hunt] -> hunt_offer
+[quest_active:thundersteppe_welcome, !flag:met_aisha] -> first_meet
+Aisha: Stores are open. Gold or Thunder Horns, I take both.
+-> menu
+== first_meet
+{set_flag:met_aisha}
+Aisha: Temur sent you. Aisha Saddle, horse trader. Whatever you need on The Thunder Steppes, I've got it or I can get it.
+-> menu
+== hunt_offer
+Aisha: Stormherd Thralls haunt The Scorched Plain, and Thunderhoof Sentinels guard them. They carry Thunder Horns, and I need them.
+Aisha: Break six Stormherd Thralls and two Thunderhoof Sentinels, and bring me four Thunder Horns.
+* Consider it done. -> end {start_quest:thundersteppe_hunt}
+* Not today. -> end
+== hunt_waiting
+Aisha: Six Stormherd Thralls, two Thunderhoof Sentinels, four Thunder Horns. The Scorched Plain is east.
+== hunt_turn_in
+Aisha: Thunder Horns, and good ones. Hand them over.
+{complete_quest:thundersteppe_hunt}
+Aisha: That blade's the best I've made this season. Temur was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

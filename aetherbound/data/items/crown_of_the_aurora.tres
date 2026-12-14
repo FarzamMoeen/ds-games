@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "crown_of_the_aurora"
+display_name = "Crown of the Aurora"
+description = "Taken from Borealis, Warden of the Twenty-Ninth Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.6, 1.0, 0.85, 1)
+weight = 3.0
+value = 3243
+required_level = 39
+max_stack = 1
+defense = 33.8
+vitality = 11
+max_health = 161

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "ice_floe_shield"
+display_name = "Ice Floe Shield"
+description = "A shield carried on The Frozen Sea."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.7, 0.85, 1.0, 1)
+weight = 6.5
+value = 1964
+required_level = 49
+max_stack = 1
+model_key = "spike"
+defense = 57.4
+vitality = 10

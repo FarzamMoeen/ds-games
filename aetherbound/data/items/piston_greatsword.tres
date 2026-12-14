@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "piston_greatsword"
+display_name = "Piston Greatsword"
+description = "A two-handed blade forged on The Rust Wastes. Heavy, and worth it."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(0.65, 0.5, 0.4, 1)
+weight = 7.8
+value = 1804
+required_level = 40
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 148.4
+strength = 9

@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "ingrid"
+lines = "== start
+[quest_ready:aurora_warden] -> warden_turn_in
+[quest_active:aurora_warden] -> warden_waiting
+[quest_available:aurora_warden] -> warden_offer
+[quest_ready:aurora_survey] -> survey_turn_in
+[quest_active:aurora_survey] -> survey_waiting
+[quest_available:aurora_survey] -> survey_offer
+[quest_ready:aurora_welcome] -> welcome_turn_in
+[quest_active:aurora_welcome] -> welcome_waiting
+[quest_available:aurora_welcome] -> welcome_offer
+[quest_done:aurora_warden] -> after_warden
+Ingrid: The Waystone's lit and the walls are holding. That's a good day on The Aurora Tundra.
+-> menu
+== welcome_offer
+Ingrid: Another climber, still standing. I'm Ingrid Skyreach, aurora watcher.
+Ingrid: This is The Aurora Tundra, $name. A frozen plain under a sky full of light.
+Ingrid: Meet Tor, trapper, in camp. Then go and look at The Frozen Camp, east of here. Only look.
+* I'll do both. -> end {start_quest:aurora_welcome}
+* Later. -> end
+== welcome_waiting
+Ingrid: Tor is in camp, The Frozen Camp is east. Come back when you've seen both.
+== welcome_turn_in
+Ingrid: So you've seen The Frozen Camp. Now you know what we're up against.
+{complete_quest:aurora_welcome}
+Ingrid: Take these. Tor will want your help, and pays fairly.
+== survey_offer
+Ingrid: Now I want the whole floor mapped.
+Ingrid: West lies The Ice Eye. Find it. Then climb The North Road north to The Polar Crown and look at The Twenty-Ninth Gate's seal.
+* I'll go. -> end {start_quest:aurora_survey}
+* Not yet. -> end
+== survey_waiting
+Ingrid: The Ice Eye to the west, then north to The Polar Crown. Look at the seal and come back.
+== survey_turn_in
+Ingrid: The seal only opens in daylight, and here the sky is never dark or light, only shining. I thought so.
+{complete_quest:aurora_survey}
+{set_flag:twenty_ninth_gate_unsealed}
+Ingrid: Aurora Shards set in the seal. They hold the light still long enough. Stand back.
+-> warden_offer
+== warden_offer
+Ingrid: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:aurora_warden}
+* Give me a moment. -> end
+== warden_waiting
+Ingrid: The Twenty-Ninth Gate is open. The Hall of Lights is beyond it. Come back.
+-> menu
+== warden_turn_in
+Ingrid: You came back. The whole floor felt Borealis fall.
+{complete_quest:aurora_warden}
+Ingrid: Take the sigil. Floor Thirty is open above The Polar Crown.
+== after_warden
+Ingrid: Floor Thirty is open above The Polar Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Ingrid: The Spire's twenty-ninth floor. The Frozen Camp east, The Ice Eye west, The Polar Crown north.
+Ingrid: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

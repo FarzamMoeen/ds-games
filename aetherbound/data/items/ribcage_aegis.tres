@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "ribcage_aegis"
+display_name = "Ribcage Aegis"
+description = "Taken from Osseus, Warden of the Twenty-Second Gate."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(1.0, 0.96, 0.85, 1)
+weight = 3.0
+value = 2566
+required_level = 33
+max_stack = 1
+model_key = "spike"
+defense = 43.2
+vitality = 9
+max_health = 134

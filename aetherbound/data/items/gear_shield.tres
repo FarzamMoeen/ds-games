@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "gear_shield"
+display_name = "Gear Shield"
+description = "A shield carried on The Rust Wastes."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.65, 0.5, 0.4, 1)
+weight = 6.5
+value = 1482
+required_level = 39
+max_stack = 1
+model_key = "round"
+defense = 47.2
+vitality = 8

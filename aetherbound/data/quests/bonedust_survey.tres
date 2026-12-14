@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/bone_helm.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Ossuary Pit"
+count = 1
+text = "Find The Ossuary Pit"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Skull Crown"
+count = 1
+text = "Climb to The Skull Crown"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 4
+target = "twenty_second_gate_door"
+count = 1
+text = "Examine the gate's seal"
+
+[resource]
+script = ExtResource("1_q")
+id = "bonedust_survey"
+title = "The Twenty-Second Gate"
+description = "Kesta wants the floor mapped: The Ossuary Pit to the west, then The Skull Crown and The Twenty-Second Gate to the north."
+giver_npc = "kesta"
+giver_name = "Kesta Dunmore"
+turn_in_npc = "kesta"
+turn_in_text = "Return to Kesta in camp"
+prerequisite = "bonedust_hunt"
+min_level = 32
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 3456
+reward_gold = 806
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 1

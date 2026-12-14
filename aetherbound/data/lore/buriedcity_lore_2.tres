@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "buriedcity_lore_2"
+title = "The Builders' Marker"
+location = "The Avenue of Spires"
+floor_number = 44
+text = "A brass marker half-buried at The Avenue of Spires: LUMEN FORGE · BIOME 44 · THE SAND-BURIED METROPOLIS.
+
+Underneath, someone has carved a lantern."

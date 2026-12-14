@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "nyxs_black_edge"
+display_name = "Nyx's Black Edge"
+description = "Nyx's own weapon, taken in The Black Hall."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.4, 0.35, 0.5, 1)
+weight = 8.0
+value = 4889
+required_level = 49
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 158.7
+strength = 14
+agility = 8

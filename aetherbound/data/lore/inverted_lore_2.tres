@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "inverted_lore_2"
+title = "The Builders' Marker"
+location = "The Hanging Gardens"
+floor_number = 36
+text = "A brass marker half-buried at The Hanging Gardens: LUMEN FORGE · BIOME 36 · THE INVERTED CASTLE.
+
+Underneath, someone has carved a lantern."

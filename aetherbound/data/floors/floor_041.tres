@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 41
+display_name = "The Obsidian Canyon"
+subtitle = "A canyon of black glass and red light"
+scene_path = "res://scenes/world/floors/floor_041/floor_041.tscn"
+recommended_level = 47
+music_town = "wastes"
+music_wild = "wastes"
+ambience = "wastes"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 5, "cloudy": 3, "mist": 1}
+loading_tips = PackedStringArray("Obsidian Thralls come in groups. Keep your back to something solid.", "Blackglass Sentinels block often. Heavy blows and parries open them up.", "Cobb buys Volcanic Glasss. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Forty-First Gate waits on The Canyon Rim, north of camp.")

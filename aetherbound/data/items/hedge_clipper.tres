@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "hedge_clipper"
+display_name = "Hedge Clipper"
+description = "A two-handed blade forged on The Giant's Garden. Heavy, and worth it."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(0.55, 0.7, 0.4, 1)
+weight = 7.8
+value = 1960
+required_level = 43
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 157.1
+strength = 10

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "lady_ravenscrofts_hatpin"
+display_name = "Lady Ravenscroft's Hatpin"
+description = "Lady Ravenscroft's own weapon, taken in The Ballroom."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.75, 0.7, 0.95, 1)
+weight = 8.0
+value = 4088
+required_level = 43
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 140.2
+strength = 12
+agility = 7

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "vanguard_lore_1"
+title = "The Refusers' Roll"
+location = "Dawnbreak Camp"
+floor_number = 25
+text = "A list of names on the camp gate: every member of the Vanguard who would not follow Varek through.
+
+Imogen's is the first. She wrote it herself, the night he sealed the wall."

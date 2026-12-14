@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/sigil_of_the_twenty_eighth_gate.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Closed Archive"
+count = 1
+text = "Pass through the gate"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "library_warden"
+count = 1
+text = "Defeat The Archivist, Warden of the Twenty-Eighth Gate"
+
+[resource]
+script = ExtResource("1_q")
+id = "lostlibrary_warden"
+title = "The Closed Archive"
+description = "The Twenty-Eighth Gate is open. Beyond it waits The Archivist, Warden of the Twenty-Eighth Gate. Go through and end it."
+giver_npc = "aldous"
+giver_name = "Aldous Quire"
+turn_in_npc = "aldous"
+turn_in_text = "Report to Aldous in camp"
+prerequisite = "lostlibrary_survey"
+min_level = 37
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 10753
+reward_gold = 2692
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 3

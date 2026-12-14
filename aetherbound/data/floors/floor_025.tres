@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 25
+display_name = "The Vanguard's Wall"
+subtitle = "Where the Vanguard of the Dawn sealed the climb"
+scene_path = "res://scenes/world/floors/floor_025/floor_025.tscn"
+recommended_level = 33
+music_town = "bastion"
+music_wild = "bastion"
+ambience = "bastion"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"cloudy": 4, "rain": 3, "clear": 2, "mist": 1}
+loading_tips = PackedStringArray("Oathbreakers come in groups. Keep your back to something solid.", "Hollow Vanguards block often. Heavy blows and parries open them up.", "Silas buys Vanguard Banners. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Twenty-Fifth Gate waits on The Sealed Wall, north of camp.")

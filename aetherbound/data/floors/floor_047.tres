@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 47
+display_name = "The Thunder Steppes"
+subtitle = "Grasslands where the storms run like herds"
+scene_path = "res://scenes/world/floors/floor_047/floor_047.tscn"
+recommended_level = 52
+music_town = "wind_high"
+music_wild = "wind_high"
+ambience = "wind_high"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 2, "cloudy": 3, "rain": 5}
+loading_tips = PackedStringArray("Stormherd Thralls come in groups. Keep your back to something solid.", "Thunderhoof Sentinels block often. Heavy blows and parries open them up.", "Aisha buys Thunder Horns. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Forty-Seventh Gate waits on The Thunder Hill, north of camp.")

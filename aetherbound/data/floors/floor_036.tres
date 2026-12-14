@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 36
+display_name = "The Inverted Castle"
+subtitle = "A castle hanging upside down from the floor above"
+scene_path = "res://scenes/world/floors/floor_036/floor_036.tscn"
+recommended_level = 43
+music_town = "kingdom"
+music_wild = "kingdom"
+ambience = "kingdom"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 3, "cloudy": 4, "mist": 3}
+loading_tips = PackedStringArray("Hanging Thralls come in groups. Keep your back to something solid.", "Upturned Sentinels block often. Heavy blows and parries open them up.", "Fig buys Fallen Stars. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Thirty-Sixth Gate waits on The Inverted Keep, north of camp.")

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "pearl"
+lines = "== start
+[quest_ready:coral_hunt] -> hunt_turn_in
+[quest_active:coral_hunt] -> hunt_waiting
+[quest_available:coral_hunt] -> hunt_offer
+[quest_active:coral_welcome, !flag:met_pearl] -> first_meet
+Pearl: Stores are open. Gold or Living Corals, I take both.
+-> menu
+== first_meet
+{set_flag:met_pearl}
+Pearl: Marin sent you. Pearl Anemone, shell trader. Whatever you need on The Coral Kingdom, I've got it or I can get it.
+-> menu
+== hunt_offer
+Pearl: Coralbound Thralls haunt The Bleached Reef, and Reefguard Sentinels guard them. They carry Living Corals, and I need them.
+Pearl: Break six Coralbound Thralls and two Reefguard Sentinels, and bring me four Living Corals.
+* Consider it done. -> end {start_quest:coral_hunt}
+* Not today. -> end
+== hunt_waiting
+Pearl: Six Coralbound Thralls, two Reefguard Sentinels, four Living Corals. The Bleached Reef is east.
+== hunt_turn_in
+Pearl: Living Corals, and good ones. Hand them over.
+{complete_quest:coral_hunt}
+Pearl: That blade's the best I've made this season. Marin was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

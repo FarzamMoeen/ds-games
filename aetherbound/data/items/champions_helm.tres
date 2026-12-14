@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "champions_helm"
+display_name = "Champion's Helm"
+description = "Worn by the people of Gladius."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.9, 0.8, 0.65, 1)
+weight = 1.6
+value = 1154
+required_level = 39
+max_stack = 1
+defense = 30.2
+endurance = 7
+agility = 4

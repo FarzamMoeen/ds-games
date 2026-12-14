@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "vanguard_lore_4"
+title = "The Bargain"
+location = "The Hall of the Bargain"
+floor_number = 25
+text = "Varek's own words, carved by the throne in the Hall of the Bargain: OUR GUILD GOES FREE. THE REST STAY BELOW.
+
+The Undercurrent kept its side. His guild is gone. Nobody knows where."

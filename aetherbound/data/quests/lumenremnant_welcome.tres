@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 3
+target = "ada"
+count = 1
+text = "Meet Ada Byte"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Broken Render"
+count = 1
+text = "Look over The Broken Render"
+
+[resource]
+script = ExtResource("1_q")
+id = "lumenremnant_welcome"
+title = "Arrival: The Lumen Remnant"
+description = "Vesper Lane met you at the Lastlight Waystone. Meet Ada Byte, then look at The Broken Render for yourself."
+giver_npc = "vesper"
+giver_name = "Vesper Lane"
+turn_in_npc = "vesper"
+turn_in_text = "Return to Vesper in camp"
+prerequisite = ""
+min_level = 54
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 5900
+reward_gold = 878
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(3)
+reward_rarity = 0

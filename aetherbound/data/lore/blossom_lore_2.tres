@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "blossom_lore_2"
+title = "The Builders' Marker"
+location = "The Fallen Shrine"
+floor_number = 31
+text = "A brass marker half-buried at The Fallen Shrine: LUMEN FORGE · BIOME 31 · THE CHERRY-BLOSSOM VALLEY.
+
+Underneath, someone has carved a lantern."

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "furred_hood"
+display_name = "Furred Hood"
+description = "Worn by the people of Lightfall."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.6, 1.0, 0.8, 1)
+weight = 1.6
+value = 1120
+required_level = 38
+max_stack = 1
+defense = 29.6
+endurance = 6
+agility = 4

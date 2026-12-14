@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "marin"
+lines = "== start
+[quest_ready:coral_warden] -> warden_turn_in
+[quest_active:coral_warden] -> warden_waiting
+[quest_available:coral_warden] -> warden_offer
+[quest_ready:coral_survey] -> survey_turn_in
+[quest_active:coral_survey] -> survey_waiting
+[quest_available:coral_survey] -> survey_offer
+[quest_ready:coral_welcome] -> welcome_turn_in
+[quest_active:coral_welcome] -> welcome_waiting
+[quest_available:coral_welcome] -> welcome_offer
+[quest_done:coral_warden] -> after_warden
+Marin: The Waystone's lit and the walls are holding. That's a good day on The Coral Kingdom.
+-> menu
+== welcome_offer
+Marin: Another climber, still standing. I'm Marin Shoal, reef warden.
+Marin: This is The Coral Kingdom, $name. A kingdom of reefs and lagoons, half under the sea.
+Marin: Meet Pearl, shell trader, in camp. Then go and look at The Bleached Reef, east of here. Only look.
+* I'll do both. -> end {start_quest:coral_welcome}
+* Later. -> end
+== welcome_waiting
+Marin: Pearl is in camp, The Bleached Reef is east. Come back when you've seen both.
+== welcome_turn_in
+Marin: So you've seen The Bleached Reef. Now you know what we're up against.
+{complete_quest:coral_welcome}
+Marin: Take these. Pearl will want your help, and pays fairly.
+== survey_offer
+Marin: Now I want the whole floor mapped.
+Marin: West lies The Great Lagoon. Find it. Then climb The North Road north to The Coral Crown and look at The Thirty-Third Gate's seal.
+* I'll go. -> end {start_quest:coral_survey}
+* Not yet. -> end
+== survey_waiting
+Marin: The Great Lagoon to the west, then north to The Coral Crown. Look at the seal and come back.
+== survey_turn_in
+Marin: The seal is underwater, at the bottom of the lagoon. I thought so.
+{complete_quest:coral_survey}
+{set_flag:thirty_third_gate_unsealed}
+Marin: Living Coral planted around the seal. It grows up to the surface and brings the seal with it. Stand back.
+-> warden_offer
+== warden_offer
+Marin: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:coral_warden}
+* Give me a moment. -> end
+== warden_waiting
+Marin: The Thirty-Third Gate is open. The Coral Palace is beyond it. Come back.
+-> menu
+== warden_turn_in
+Marin: You came back. The whole floor felt Queen Nerissa fall.
+{complete_quest:coral_warden}
+Marin: Take the sigil. Floor Thirty-Four is open above The Coral Crown.
+== after_warden
+Marin: Floor Thirty-Four is open above The Coral Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Marin: The Spire's thirty-third floor. The Bleached Reef east, The Great Lagoon west, The Coral Crown north.
+Marin: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

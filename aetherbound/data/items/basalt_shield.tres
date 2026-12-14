@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "basalt_shield"
+display_name = "Basalt Shield"
+description = "A shield carried on The Lava Terraces."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(1.0, 0.45, 0.25, 1)
+weight = 6.5
+value = 1274
+required_level = 35
+max_stack = 1
+model_key = "spike"
+defense = 42.5
+vitality = 7

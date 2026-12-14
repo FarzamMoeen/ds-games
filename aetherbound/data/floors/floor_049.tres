@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 49
+display_name = "The Lumen Remnant"
+subtitle = "A floor where the old world shows through"
+scene_path = "res://scenes/world/floors/floor_049/floor_049.tscn"
+recommended_level = 54
+music_town = "lumen"
+music_wild = "lumen"
+ambience = "lumen"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 4, "mist": 4, "cloudy": 2}
+loading_tips = PackedStringArray("Glitched Thralls come in groups. Keep your back to something solid.", "Lumen Sentinels block often. Heavy blows and parries open them up.", "Ada buys Lumen Fragments. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Forty-Ninth Gate waits on The Seam, north of camp.")

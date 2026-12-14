@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "king_downfalls_sceptre_sword"
+display_name = "King Downfall's Sceptre-Sword"
+description = "King Downfall's own weapon, taken in The Throne on the Ceiling."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.75, 0.75, 1.0, 1)
+weight = 8.0
+value = 4314
+required_level = 45
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 145.5
+strength = 13
+agility = 8

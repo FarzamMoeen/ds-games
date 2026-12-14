@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "silver_letter_opener"
+display_name = "Silver Letter-Opener"
+description = "A sword from Gravesend, made for The Haunted Manor District."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.8, 0.8, 0.95, 1)
+weight = 2.9
+value = 1431
+required_level = 41
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 116.8
+strength = 8
+agility = 6

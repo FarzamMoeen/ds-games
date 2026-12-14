@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "oakhart"
+lines = "== start
+[quest_ready:eldergrove_warden] -> warden_turn_in
+[quest_active:eldergrove_warden] -> warden_waiting
+[quest_available:eldergrove_warden] -> warden_offer
+[quest_ready:eldergrove_survey] -> survey_turn_in
+[quest_active:eldergrove_survey] -> survey_waiting
+[quest_available:eldergrove_survey] -> survey_offer
+[quest_ready:eldergrove_welcome] -> welcome_turn_in
+[quest_active:eldergrove_welcome] -> welcome_waiting
+[quest_available:eldergrove_welcome] -> welcome_offer
+[quest_done:eldergrove_warden] -> after_warden
+Oakhart: The Waystone's lit and the walls are holding. That's a good day on The Elder Grove.
+-> menu
+== welcome_offer
+Oakhart: Another climber, still standing. I'm Oakhart Elm, tree speaker.
+Oakhart: This is The Elder Grove, $name. The oldest trees in the Spire, and they remember everything.
+Oakhart: Meet Fern, forager, in camp. Then go and look at The Felled Giant, east of here. Only look.
+* I'll do both. -> end {start_quest:eldergrove_welcome}
+* Later. -> end
+== welcome_waiting
+Oakhart: Fern is in camp, The Felled Giant is east. Come back when you've seen both.
+== welcome_turn_in
+Oakhart: So you've seen The Felled Giant. Now you know what we're up against.
+{complete_quest:eldergrove_welcome}
+Oakhart: Take these. Fern will want your help, and pays fairly.
+== survey_offer
+Oakhart: Now I want the whole floor mapped.
+Oakhart: West lies The Root Pool. Find it. Then climb The North Road north to The Crown of Leaves and look at The Forty-Sixth Gate's seal.
+* I'll go. -> end {start_quest:eldergrove_survey}
+* Not yet. -> end
+== survey_waiting
+Oakhart: The Root Pool to the west, then north to The Crown of Leaves. Look at the seal and come back.
+== survey_turn_in
+Oakhart: The seal is grown into the tree's bark, and the tree won't let go. I thought so.
+{complete_quest:eldergrove_survey}
+{set_flag:forty_sixth_gate_unsealed}
+Oakhart: Heartwood returned to the felled giant. The grove forgives, and the bark opens. Stand back.
+-> warden_offer
+== warden_offer
+Oakhart: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:eldergrove_warden}
+* Give me a moment. -> end
+== warden_waiting
+Oakhart: The Forty-Sixth Gate is open. The Heartwood Hall is beyond it. Come back.
+-> menu
+== warden_turn_in
+Oakhart: You came back. The whole floor felt The Eldest fall.
+{complete_quest:eldergrove_warden}
+Oakhart: Take the sigil. Floor Forty-Seven is open above The Crown of Leaves.
+== after_warden
+Oakhart: Floor Forty-Seven is open above The Crown of Leaves. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Oakhart: The Spire's forty-sixth floor. The Felled Giant east, The Root Pool west, The Crown of Leaves north.
+Oakhart: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

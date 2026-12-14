@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "badge_of_the_fiftieth"
+display_name = "Badge of the Fiftieth"
+description = "Taken from The Undertow, Voice of the Undercurrent."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.5, 0.45, 0.85, 1)
+weight = 3.0
+value = 5466
+required_level = 57
+max_stack = 1
+model_key = "spike"
+defense = 72.8
+vitality = 16
+max_health = 240

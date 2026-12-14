@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "idris"
+lines = "== start
+[quest_ready:buriedcity_warden] -> warden_turn_in
+[quest_active:buriedcity_warden] -> warden_waiting
+[quest_available:buriedcity_warden] -> warden_offer
+[quest_ready:buriedcity_survey] -> survey_turn_in
+[quest_active:buriedcity_survey] -> survey_waiting
+[quest_available:buriedcity_survey] -> survey_offer
+[quest_ready:buriedcity_welcome] -> welcome_turn_in
+[quest_active:buriedcity_welcome] -> welcome_waiting
+[quest_available:buriedcity_welcome] -> welcome_offer
+[quest_done:buriedcity_warden] -> after_warden
+Idris: The Waystone's lit and the walls are holding. That's a good day on The Sand-Buried Metropolis.
+-> menu
+== welcome_offer
+Idris: Another climber, still standing. I'm Idris Sandwell, delver of the deep city.
+Idris: This is The Sand-Buried Metropolis, $name. A city of millions, buried to its rooftops.
+Idris: Meet Yasmin, relic broker, in camp. Then go and look at The Avenue of Spires, east of here. Only look.
+* I'll do both. -> end {start_quest:buriedcity_welcome}
+* Later. -> end
+== welcome_waiting
+Idris: Yasmin is in camp, The Avenue of Spires is east. Come back when you've seen both.
+== welcome_turn_in
+Idris: So you've seen The Avenue of Spires. Now you know what we're up against.
+{complete_quest:buriedcity_welcome}
+Idris: Take these. Yasmin will want your help, and pays fairly.
+== survey_offer
+Idris: Now I want the whole floor mapped.
+Idris: West lies The Sinkhole Plaza. Find it. Then climb The North Road north to The Town Hall Dome and look at The Forty-Fourth Gate's seal.
+* I'll go. -> end {start_quest:buriedcity_survey}
+* Not yet. -> end
+== survey_waiting
+Idris: The Sinkhole Plaza to the west, then north to The Town Hall Dome. Look at the seal and come back.
+== survey_turn_in
+Idris: The seal is a city ordinance: no entry without the mayor's coin. I thought so.
+{complete_quest:buriedcity_survey}
+{set_flag:forty_fourth_gate_unsealed}
+Idris: Metropolis Coins paid into the slot. The city keeps its own laws, even now. Stand back.
+-> warden_offer
+== warden_offer
+Idris: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:buriedcity_warden}
+* Give me a moment. -> end
+== warden_waiting
+Idris: The Forty-Fourth Gate is open. The Council Chamber is beyond it. Come back.
+-> menu
+== warden_turn_in
+Idris: You came back. The whole floor felt The Mayor fall.
+{complete_quest:buriedcity_warden}
+Idris: Take the sigil. Floor Forty-Five is open above The Town Hall Dome.
+== after_warden
+Idris: Floor Forty-Five is open above The Town Hall Dome. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Idris: The Spire's forty-fourth floor. The Avenue of Spires east, The Sinkhole Plaza west, The Town Hall Dome north.
+Idris: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

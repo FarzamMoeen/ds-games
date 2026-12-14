@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "sigrun"
+lines = "== start
+[quest_ready:frozensea_warden] -> warden_turn_in
+[quest_active:frozensea_warden] -> warden_waiting
+[quest_available:frozensea_warden] -> warden_offer
+[quest_ready:frozensea_survey] -> survey_turn_in
+[quest_active:frozensea_survey] -> survey_waiting
+[quest_available:frozensea_survey] -> survey_offer
+[quest_ready:frozensea_welcome] -> welcome_turn_in
+[quest_active:frozensea_welcome] -> welcome_waiting
+[quest_available:frozensea_welcome] -> welcome_offer
+[quest_done:frozensea_warden] -> after_warden
+Sigrun: The Waystone's lit and the walls are holding. That's a good day on The Frozen Sea.
+-> menu
+== welcome_offer
+Sigrun: Another climber, still standing. I'm Sigrun Floe, icebreaker captain.
+Sigrun: This is The Frozen Sea, $name. An ocean frozen in the middle of a storm.
+Sigrun: Meet Nils, whaler, in camp. Then go and look at The Frozen Fleet, east of here. Only look.
+* I'll do both. -> end {start_quest:frozensea_welcome}
+* Later. -> end
+== welcome_waiting
+Sigrun: Nils is in camp, The Frozen Fleet is east. Come back when you've seen both.
+== welcome_turn_in
+Sigrun: So you've seen The Frozen Fleet. Now you know what we're up against.
+{complete_quest:frozensea_welcome}
+Sigrun: Take these. Nils will want your help, and pays fairly.
+== survey_offer
+Sigrun: Now I want the whole floor mapped.
+Sigrun: West lies The Breathing Hole. Find it. Then climb The North Road north to The Ice Wave and look at The Forty-Third Gate's seal.
+* I'll go. -> end {start_quest:frozensea_survey}
+* Not yet. -> end
+== survey_waiting
+Sigrun: The Breathing Hole to the west, then north to The Ice Wave. Look at the seal and come back.
+== survey_turn_in
+Sigrun: The seal is frozen inside a wave. I thought so.
+{complete_quest:frozensea_survey}
+{set_flag:forty_third_gate_unsealed}
+Sigrun: Blue Sea Ice set into the wave. Ice calls to ice, and the wave cracks open. Stand back.
+-> warden_offer
+== warden_offer
+Sigrun: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:frozensea_warden}
+* Give me a moment. -> end
+== warden_waiting
+Sigrun: The Forty-Third Gate is open. The Leviathan's Ribs is beyond it. Come back.
+-> menu
+== warden_turn_in
+Sigrun: You came back. The whole floor felt Leviathan's Bones fall.
+{complete_quest:frozensea_warden}
+Sigrun: Take the sigil. Floor Forty-Four is open above The Ice Wave.
+== after_warden
+Sigrun: Floor Forty-Four is open above The Ice Wave. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Sigrun: The Spire's forty-third floor. The Frozen Fleet east, The Breathing Hole west, The Ice Wave north.
+Sigrun: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

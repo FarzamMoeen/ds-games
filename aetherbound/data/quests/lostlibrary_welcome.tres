@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 3
+target = "peregrine"
+count = 1
+text = "Meet Peregrine Ink"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Fallen Stacks"
+count = 1
+text = "Look over The Fallen Stacks"
+
+[resource]
+script = ExtResource("1_q")
+id = "lostlibrary_welcome"
+title = "Arrival: The Library of Lost Names"
+description = "Aldous Quire met you at the Folio Waystone. Meet Peregrine Ink, then look at The Fallen Stacks for yourself."
+giver_npc = "aldous"
+giver_name = "Aldous Quire"
+turn_in_npc = "aldous"
+turn_in_text = "Return to Aldous in camp"
+prerequisite = ""
+min_level = 36
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 3192
+reward_gold = 583
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(3)
+reward_rarity = 0

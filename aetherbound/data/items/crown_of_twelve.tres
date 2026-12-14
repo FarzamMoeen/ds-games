@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "crown_of_twelve"
+display_name = "Crown of Twelve"
+description = "Taken from The Bell, Warden of the Forty-Fifth Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.95, 0.82, 0.5, 1)
+weight = 3.0
+value = 4913
+required_level = 53
+max_stack = 1
+defense = 45.1
+vitality = 15
+max_health = 221

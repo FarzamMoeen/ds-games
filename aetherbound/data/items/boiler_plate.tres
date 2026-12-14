@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "boiler_plate"
+display_name = "Boiler Plate"
+description = "Taken from The Engine, Warden of the Thirty-Second Gate."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.8, 0.5, 0.35, 1)
+weight = 3.0
+value = 3544
+required_level = 41
+max_stack = 1
+model_key = "spike"
+defense = 54.0
+vitality = 12
+max_health = 172

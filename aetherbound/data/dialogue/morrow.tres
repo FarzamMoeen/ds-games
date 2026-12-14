@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "morrow"
+lines = "== start
+[quest_ready:dreamorchard_warden] -> warden_turn_in
+[quest_active:dreamorchard_warden] -> warden_waiting
+[quest_available:dreamorchard_warden] -> warden_offer
+[quest_ready:dreamorchard_survey] -> survey_turn_in
+[quest_active:dreamorchard_survey] -> survey_waiting
+[quest_available:dreamorchard_survey] -> survey_offer
+[quest_ready:dreamorchard_welcome] -> welcome_turn_in
+[quest_active:dreamorchard_welcome] -> welcome_waiting
+[quest_available:dreamorchard_welcome] -> welcome_offer
+[quest_done:dreamorchard_warden] -> after_warden
+Morrow: The Waystone's lit and the walls are holding. That's a good day on The Dream Orchard.
+-> menu
+== welcome_offer
+Morrow: Another climber, still standing. I'm Morrow Nod, dreamkeeper.
+Morrow: This is The Dream Orchard, $name. An orchard where the fruit is other people's dreams.
+Morrow: Meet Poppy, dream picker, in camp. Then go and look at The Nightmare Rows, east of here. Only look.
+* I'll do both. -> end {start_quest:dreamorchard_welcome}
+* Later. -> end
+== welcome_waiting
+Morrow: Poppy is in camp, The Nightmare Rows is east. Come back when you've seen both.
+== welcome_turn_in
+Morrow: So you've seen The Nightmare Rows. Now you know what we're up against.
+{complete_quest:dreamorchard_welcome}
+Morrow: Take these. Poppy will want your help, and pays fairly.
+== survey_offer
+Morrow: Now I want the whole floor mapped.
+Morrow: West lies The Lake of Sleep. Find it. Then climb The North Road north to The Waking Hill and look at The Forty-Eighth Gate's seal.
+* I'll go. -> end {start_quest:dreamorchard_survey}
+* Not yet. -> end
+== survey_waiting
+Morrow: The Lake of Sleep to the west, then north to The Waking Hill. Look at the seal and come back.
+== survey_turn_in
+Morrow: The seal is asleep, and will not wake. I thought so.
+{complete_quest:dreamorchard_survey}
+{set_flag:forty_eighth_gate_unsealed}
+Morrow: Dream Fruit pressed to the seal. It dreams of opening, and does. Stand back.
+-> warden_offer
+== warden_offer
+Morrow: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:dreamorchard_warden}
+* Give me a moment. -> end
+== warden_waiting
+Morrow: The Forty-Eighth Gate is open. The Hall of Dreams is beyond it. Come back.
+-> menu
+== warden_turn_in
+Morrow: You came back. The whole floor felt The Sandman fall.
+{complete_quest:dreamorchard_warden}
+Morrow: Take the sigil. Floor Forty-Nine is open above The Waking Hill.
+== after_warden
+Morrow: Floor Forty-Nine is open above The Waking Hill. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Morrow: The Spire's forty-eighth floor. The Nightmare Rows east, The Lake of Sleep west, The Waking Hill north.
+Morrow: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

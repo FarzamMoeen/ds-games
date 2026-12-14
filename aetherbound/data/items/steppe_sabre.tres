@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "steppe_sabre"
+display_name = "Steppe Sabre"
+description = "A sword from Hoofbeat, made for The Thunder Steppes."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.7, 0.75, 0.9, 1)
+weight = 2.9
+value = 1960
+required_level = 52
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 145.3
+strength = 11
+agility = 8

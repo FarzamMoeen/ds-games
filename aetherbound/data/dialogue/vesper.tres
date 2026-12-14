@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "vesper"
+lines = "== start
+[quest_ready:lumenremnant_warden] -> warden_turn_in
+[quest_active:lumenremnant_warden] -> warden_waiting
+[quest_available:lumenremnant_warden] -> warden_offer
+[quest_ready:lumenremnant_survey] -> survey_turn_in
+[quest_active:lumenremnant_survey] -> survey_waiting
+[quest_available:lumenremnant_survey] -> survey_offer
+[quest_ready:lumenremnant_welcome] -> welcome_turn_in
+[quest_active:lumenremnant_welcome] -> welcome_waiting
+[quest_available:lumenremnant_welcome] -> welcome_offer
+[quest_done:lumenremnant_warden] -> after_warden
+Vesper: The Waystone's lit and the walls are holding. That's a good day on The Lumen Remnant.
+-> menu
+== welcome_offer
+Vesper: Another climber, still standing. I'm Vesper Lane, lanternbearer scout.
+Vesper: This is the Lumen Remnant, $name. You've heard of Lumen. The world before the Spire. Up here it's showing through the cracks.
+Vesper: Meet Ada, salvager of old things, in camp. Then go and look at The Broken Render, east of here. Only look.
+* I'll do both. -> end {start_quest:lumenremnant_welcome}
+* Later. -> end
+== welcome_waiting
+Vesper: Ada is in camp, The Broken Render is east. Come back when you've seen both.
+== welcome_turn_in
+Vesper: So you've seen The Broken Render. Now you know what we're up against.
+{complete_quest:lumenremnant_welcome}
+Vesper: Take these. Ada will want your help, and pays fairly.
+== survey_offer
+Vesper: Now I want the whole floor mapped.
+Vesper: West lies The Old Server Pool. Find it. Then climb The North Road north to The Seam and look at The Forty-Ninth Gate's seal.
+* I'll go. -> end {start_quest:lumenremnant_survey}
+* Not yet. -> end
+== survey_waiting
+Vesper: The Old Server Pool to the west, then north to The Seam. Look at the seal and come back.
+== survey_turn_in
+Vesper: The seal flickers. Some of the time, it isn't there at all. I thought so.
+{complete_quest:lumenremnant_survey}
+{set_flag:forty_ninth_gate_unsealed}
+Vesper: Lumen Fragments set in the seal, all flickering together. In the gap, it opens. Stand back.
+-> warden_offer
+== warden_offer
+Vesper: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:lumenremnant_warden}
+* Give me a moment. -> end
+== warden_waiting
+Vesper: The Forty-Ninth Gate is open. The Debug Room is beyond it. Come back.
+-> menu
+== warden_turn_in
+Vesper: You came back. The whole floor felt The Debugger fall.
+{complete_quest:lumenremnant_warden}
+Vesper: Take the sigil. Floor Fifty is open above The Seam.
+== after_warden
+Vesper: Floor Fifty is open above The Seam. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Vesper: The Spire's forty-ninth floor. The Broken Render east, The Old Server Pool west, The Seam north.
+Vesper: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

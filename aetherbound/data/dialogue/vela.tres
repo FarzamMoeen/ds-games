@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "vela"
+lines = "== start
+[quest_ready:glassforest_warden] -> warden_turn_in
+[quest_active:glassforest_warden] -> warden_waiting
+[quest_available:glassforest_warden] -> warden_offer
+[quest_ready:glassforest_survey] -> survey_turn_in
+[quest_active:glassforest_survey] -> survey_waiting
+[quest_available:glassforest_survey] -> survey_offer
+[quest_ready:glassforest_welcome] -> welcome_turn_in
+[quest_active:glassforest_welcome] -> welcome_waiting
+[quest_available:glassforest_welcome] -> welcome_offer
+[quest_done:glassforest_warden] -> after_warden
+Vela: The Waystone's lit and the walls are holding. That's a good day on The Glass Forest.
+-> menu
+== welcome_offer
+Vela: Another climber, still standing. I'm Vela Chime, glass warden.
+Vela: This is The Glass Forest, $name. A forest whose trees are glass, and sing when the wind blows.
+Vela: Meet Rook, glassblower, in camp. Then go and look at The Shattered Grove, east of here. Only look.
+* I'll do both. -> end {start_quest:glassforest_welcome}
+* Later. -> end
+== welcome_waiting
+Vela: Rook is in camp, The Shattered Grove is east. Come back when you've seen both.
+== welcome_turn_in
+Vela: So you've seen The Shattered Grove. Now you know what we're up against.
+{complete_quest:glassforest_welcome}
+Vela: Take these. Rook will want your help, and pays fairly.
+== survey_offer
+Vela: Now I want the whole floor mapped.
+Vela: West lies The Glass Mere. Find it. Then climb The North Road north to The Crystal Canopy and look at The Twenty-Sixth Gate's seal.
+* I'll go. -> end {start_quest:glassforest_survey}
+* Not yet. -> end
+== survey_waiting
+Vela: The Glass Mere to the west, then north to The Crystal Canopy. Look at the seal and come back.
+== survey_turn_in
+Vela: The seal is a single sheet of glass, harder than steel. I thought so.
+{complete_quest:glassforest_survey}
+{set_flag:twenty_sixth_gate_unsealed}
+Vela: Singing Glass struck at the right note. The seal sings back, and breaks. Stand back.
+-> warden_offer
+== warden_offer
+Vela: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:glassforest_warden}
+* Give me a moment. -> end
+== warden_waiting
+Vela: The Twenty-Sixth Gate is open. The Glasshouse is beyond it. Come back.
+-> menu
+== warden_turn_in
+Vela: You came back. The whole floor felt Vitrea fall.
+{complete_quest:glassforest_warden}
+Vela: Take the sigil. Floor Twenty-Seven is open above The Crystal Canopy.
+== after_warden
+Vela: Floor Twenty-Seven is open above The Crystal Canopy. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Vela: The Spire's twenty-sixth floor. The Shattered Grove east, The Glass Mere west, The Crystal Canopy north.
+Vela: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

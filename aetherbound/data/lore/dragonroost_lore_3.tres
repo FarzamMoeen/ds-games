@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "dragonroost_lore_3"
+title = "The Fortieth Seal"
+location = "The Dragon's Crest"
+floor_number = 40
+text = "Around the Fortieth Gate's arch: THE WARDEN SLEEPS UNTIL THE CLIMB REMEMBERS DRAGON ROOST.
+
+The letters are worn smooth where hands have touched them. Climbers touch the seal for luck before they go through."

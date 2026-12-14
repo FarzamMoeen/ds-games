@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "valka"
+lines = "== start
+[quest_ready:dragonroost_warden] -> warden_turn_in
+[quest_active:dragonroost_warden] -> warden_waiting
+[quest_available:dragonroost_warden] -> warden_offer
+[quest_ready:dragonroost_survey] -> survey_turn_in
+[quest_active:dragonroost_survey] -> survey_waiting
+[quest_available:dragonroost_survey] -> survey_offer
+[quest_ready:dragonroost_welcome] -> welcome_turn_in
+[quest_active:dragonroost_welcome] -> welcome_waiting
+[quest_available:dragonroost_welcome] -> welcome_offer
+[quest_done:dragonroost_warden] -> after_warden
+Valka: The Waystone's lit and the walls are holding. That's a good day on The Dragon Roost.
+-> menu
+== welcome_offer
+Valka: Another climber, still standing. I'm Valka Scaleguard, dragon watcher.
+Valka: This is The Dragon Roost, $name. Crags where the last dragon sleeps.
+Valka: Meet Emrys, dragon scholar, in camp. Then go and look at The Bone Shelf, east of here. Only look.
+* I'll do both. -> end {start_quest:dragonroost_welcome}
+* Later. -> end
+== welcome_waiting
+Valka: Emrys is in camp, The Bone Shelf is east. Come back when you've seen both.
+== welcome_turn_in
+Valka: So you've seen The Bone Shelf. Now you know what we're up against.
+{complete_quest:dragonroost_welcome}
+Valka: Take these. Emrys will want your help, and pays fairly.
+== survey_offer
+Valka: Now I want the whole floor mapped.
+Valka: West lies The Ember Nest. Find it. Then climb The North Road north to The Dragon's Crest and look at The Fortieth Gate's seal.
+* I'll go. -> end {start_quest:dragonroost_survey}
+* Not yet. -> end
+== survey_waiting
+Valka: The Ember Nest to the west, then north to The Dragon's Crest. Look at the seal and come back.
+== survey_turn_in
+Valka: The seal is under the dragon's tail. It is asleep. For now. I thought so.
+{complete_quest:dragonroost_survey}
+{set_flag:fortieth_gate_unsealed}
+Valka: Shed Scales laid around the seal. The dragon smells its own scent and shifts its tail in its sleep. Stand back.
+-> warden_offer
+== warden_offer
+Valka: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:dragonroost_warden}
+* Give me a moment. -> end
+== warden_waiting
+Valka: The Fortieth Gate is open. The Dragon's Lair is beyond it. Come back.
+-> menu
+== warden_turn_in
+Valka: You came back. The whole floor felt Ignatius fall.
+{complete_quest:dragonroost_warden}
+Valka: Take the sigil. Floor Forty-One is open above The Dragon's Crest.
+== after_warden
+Valka: Floor Forty-One is open above The Dragon's Crest. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Valka: The Spire's fortieth floor. The Bone Shelf east, The Ember Nest west, The Dragon's Crest north.
+Valka: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

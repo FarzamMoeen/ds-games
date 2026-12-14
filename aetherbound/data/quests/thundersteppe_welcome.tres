@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 3
+target = "aisha"
+count = 1
+text = "Meet Aisha Saddle"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Scorched Plain"
+count = 1
+text = "Look over The Scorched Plain"
+
+[resource]
+script = ExtResource("1_q")
+id = "thundersteppe_welcome"
+title = "Arrival: The Thunder Steppes"
+description = "Temur Galeson met you at the Hoofbeat Waystone. Meet Aisha Saddle, then look at The Scorched Plain for yourself."
+giver_npc = "temur"
+giver_name = "Temur Galeson"
+turn_in_npc = "temur"
+turn_in_text = "Return to Temur in camp"
+prerequisite = ""
+min_level = 52
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 5619
+reward_gold = 850
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(3)
+reward_rarity = 0

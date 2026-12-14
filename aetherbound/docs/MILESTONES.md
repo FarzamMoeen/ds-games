@@ -1769,12 +1769,115 @@ python3 tools/make_floors.py                                           # regener
 
 ---
 
-## ⏭ Milestone 15 – Floors 21 to 50 (next)
-- Three more bands of themes, including the Floor 25 betrayal (Varek Holt seals a gate) and the
-  Floor 50 landmark (Mira's revelation).
+## ✅ Milestone 15 – Floors 21 to 50 (complete)
+
+### Completed features
+- **Thirty new floors,** following the story bible's bands:
+  - **21–30:** the Autumn Vineyards, the Bone Deserts, the Floating Archipelago, the Mirror Maze,
+    the Vanguard's Wall, the Glass Forest, the Lava Terraces, the Library of Lost Names, the
+    Aurora Tundra and the Colosseum.
+  - **31–40:** the Cherry-Blossom Valley, the Rust Wastes, the Coral Kingdom, the Haunted Manor
+    District, the Giant's Garden, the Inverted Castle, the Starlit Plains, the Plague Village, the
+    Wind Temples and the Dragon Roost.
+  - **41–50:** the Obsidian Canyon, the Moth Forests, the Frozen Sea, the Sand-Buried Metropolis,
+    the Clocktower, the Elder Grove, the Thunder Steppes, the Dream Orchard, the Lumen Remnant and
+    the Revelation.
+- **Each new floor has its own:**
+  - look, props and weather
+  - camp, guide and merchant
+  - two enemy types and a boss
+  - quests, lore, cutscenes and gear
+- **Floor 25, the Vanguard's betrayal** (landmark, hand-written). Varek Holt, the hero of the
+  Vanguard of the Dawn, sealed the Twenty-Fifth Gate in a bargain with the Undercurrent so his
+  guild alone could go free. The camp is held by the Refusers who stayed behind. Burning his
+  banners breaks the bargain, and the boss is what the Undercurrent left of Varek.
+- **Floor 49, the Lumen Remnant:** the old world shows through the cracks, with flickering light,
+  "glitched" enemies and the Debugger's notes.
+- **Floor 50, Mira's revelation** (landmark, hand-written). Mira Solenne, the Waystone keeper
+  since Dawnhollow, admits she is an echo of a Lumen tester, number forty-two. She chooses the
+  climbers' side and opens the gate, and the boss is the Undertow, the Voice of the Undercurrent.
+- **More landmarks:** Floor 30 (the Colosseum) and Floor 40 (the Dragon Roost) also get stronger
+  bosses.
+- **Difficulty keeps rising.** Floor 50 is level 55. Every boss is tougher than the one below,
+  landmark bosses tougher still.
+- **New audio:** six music and ambience pairs (autumn, bloom, wastes, haunt, high wind and Lumen),
+  with Floors 21–50 also reusing the earlier tracks.
+- **Number words to 100** ("Forty-Second Gate") for gates, sigils and dialogue.
+- **The generator checks itself.** It refuses to write if an ID is used twice or a lore entry
+  breaks the game's format rule.
+- **Content now ends after Floor 50,** and its ending says the Spire is still being built.
+
+### Files
+- **New:**
+  - `tools/themes_21_50.py`
+  - Floors 21–50: 30 floor scenes and 30 arenas, plus their data (about 1,300 generated files)
+  - 12 audio files
+- **Changed:**
+  - `tools/make_floors.py` (`LAST = 50`, landmarks, number words, defaults for theme writing,
+    the self-check)
+  - `tools/make_audio.py` (`floors_21_50()`, appended)
+  - `tests/floors_test.gd` (plays 3–6, 10, 25 and 50; reads the guide's short name)
+  - `tests/ascent_test.gd`
+  - Floor 20 (no longer the last floor), the build label, README, ARCHITECTURE
+
+### How to run
+Climb on from Floor 20: the Chorus now opens Floor 21. The Waystone list scrolls to every floor
+you have opened.
+
+### How to test
+```bash
+godot --headless --path . res://tests/ascent_test.tscn                 # 154 checks: every floor, 1 to 50
+godot --headless --path . res://tests/floors_test.tscn                 # 578 checks: 3, 4, 5, 6, 10, 25, 50 in full
+godot --headless --path . res://tests/floors_test.tscn -- --floors=all # every floor from 3 in full
+python3 tools/make_floors.py                                           # regenerates Floors 3-50
+```
+
+### Test results (2026-12-14)
+- **Headless:** all 15 suites pass with no errors or leaks: **1,893 checks**.
+
+  | Suite | Checks |
+  |---|---|
+  | ascent | 154 |
+  | floors | 578 |
+  | polish | 54 |
+  | shared | 63 |
+  | forge | 68 |
+  | net | 107 |
+  | expansion | 99 |
+  | save | 91 |
+  | story | 56 |
+  | boss | 73 |
+  | world | 317 |
+  | rpg | 131 |
+  | combat | 65 |
+  | smoke | 28 |
+  | flow | 9 |
+
+- **The full climb:** `--floors=all` plays all 48 floors (3 to 50) end to end: **3,899 checks**,
+  all passing.
+- **Windowed:** ascent_test passes. I reviewed a camp and an arena screenshot of each of Floors
+  21–50.
+
+### Known issues / limitations
+- **The same limits as Milestone 14:**
+  - one overworld layout and one arena layout, in each floor's colours
+  - KayKit models only (tinted skeletons, repeating buildings)
+  - formula balance
+- **Writing:** only the landmark floors (10, 25, 50) and Floor 49 have fully hand-written lore and
+  scenes. The others' lore, arrival and boss lines come from each theme's names and places, and
+  read alike.
+- **Music:** thirteen tracks are shared among the forty-five floors from 6 to 50.
+- **Some themes are suggested rather than built.** The Coral Kingdom is lagoons, not underwater.
+  The Inverted Castle and the Clocktower are named and coloured that way, but use the shared
+  layout.
+
+---
+
+## ⏭ Milestone 16 – Floors 51 to 90 (next)
+- Four more bands: broken floors, gravity islands, the ruined Lumen Forge office, Corin found
+  (Floor 75), the Floor of the Fallen (Floor 80), the last town and the approach to the Keystone.
 
 ## Later
-- **Milestone 16:** Floors 51–90.
 - **Milestone 17:** Floors 91–100, the Keystone ending, and a balance pass from level 1 to 100.
 - Also possible: a dedicated server (enemies shared in every scene), unique boss attack sets, and
   accounts, guilds and trading.

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "imogens_mantle"
+display_name = "Imogen's Mantle"
+description = "Worn by the people of Dawnbreak Camp."
+kind = 0
+slot = 4
+icon = "cape"
+icon_colour = Color(0.7, 0.4, 0.45, 1)
+weight = 1.6
+value = 985
+required_level = 34
+max_stack = 1
+defense = 17.4
+endurance = 6
+agility = 4

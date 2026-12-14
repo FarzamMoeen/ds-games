@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "revelation_lore_1"
+title = "The Halfway Board"
+location = "Halfway House"
+floor_number = 50
+text = "A board in camp where climbers pin notes for those coming up behind: KEEP GOING. HALF WAY. YOU'RE NOT ALONE.
+
+At the bottom, an old note in neat handwriting: I'M SORRY I DIDN'T TELL YOU SOONER. M."

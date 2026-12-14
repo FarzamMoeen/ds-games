@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "tock"
+lines = "== start
+[quest_ready:clocktower_warden] -> warden_turn_in
+[quest_active:clocktower_warden] -> warden_waiting
+[quest_available:clocktower_warden] -> warden_offer
+[quest_ready:clocktower_survey] -> survey_turn_in
+[quest_active:clocktower_survey] -> survey_waiting
+[quest_available:clocktower_survey] -> survey_offer
+[quest_ready:clocktower_welcome] -> welcome_turn_in
+[quest_active:clocktower_welcome] -> welcome_waiting
+[quest_available:clocktower_welcome] -> welcome_offer
+[quest_done:clocktower_warden] -> after_warden
+Tock: The Waystone's lit and the walls are holding. That's a good day on The Clocktower.
+-> menu
+== welcome_offer
+Tock: Another climber, still standing. I'm Tock Ambry, bellringer.
+Tock: This is The Clocktower, $name. A floor built around one impossibly tall clocktower.
+Tock: Meet Winnie, watchmaker, in camp. Then go and look at The Fallen Hands, east of here. Only look.
+* I'll do both. -> end {start_quest:clocktower_welcome}
+* Later. -> end
+== welcome_waiting
+Tock: Winnie is in camp, The Fallen Hands is east. Come back when you've seen both.
+== welcome_turn_in
+Tock: So you've seen The Fallen Hands. Now you know what we're up against.
+{complete_quest:clocktower_welcome}
+Tock: Take these. Winnie will want your help, and pays fairly.
+== survey_offer
+Tock: Now I want the whole floor mapped.
+Tock: West lies The Counterweights. Find it. Then climb The North Road north to The Clock Face and look at The Forty-Fifth Gate's seal.
+* I'll go. -> end {start_quest:clocktower_survey}
+* Not yet. -> end
+== survey_waiting
+Tock: The Counterweights to the west, then north to The Clock Face. Look at the seal and come back.
+== survey_turn_in
+Tock: The seal opens on the hour, and the clock has stopped. I thought so.
+{complete_quest:clocktower_survey}
+{set_flag:forty_fifth_gate_unsealed}
+Tock: Mainsprings fitted to the works. The clock runs, and at the hour, the gate opens. Stand back.
+-> warden_offer
+== warden_offer
+Tock: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:clocktower_warden}
+* Give me a moment. -> end
+== warden_waiting
+Tock: The Forty-Fifth Gate is open. The Belfry is beyond it. Come back.
+-> menu
+== warden_turn_in
+Tock: You came back. The whole floor felt The Bell fall.
+{complete_quest:clocktower_warden}
+Tock: Take the sigil. Floor Forty-Six is open above The Clock Face.
+== after_warden
+Tock: Floor Forty-Six is open above The Clock Face. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Tock: The Spire's forty-fifth floor. The Fallen Hands east, The Counterweights west, The Clock Face north.
+Tock: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

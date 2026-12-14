@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "emrys"
+lines = "== start
+[quest_ready:dragonroost_hunt] -> hunt_turn_in
+[quest_active:dragonroost_hunt] -> hunt_waiting
+[quest_available:dragonroost_hunt] -> hunt_offer
+[quest_active:dragonroost_welcome, !flag:met_emrys] -> first_meet
+Emrys: Stores are open. Gold or Shed Scales, I take both.
+-> menu
+== first_meet
+{set_flag:met_emrys}
+Emrys: Valka sent you. Emrys Flame, dragon scholar. Whatever you need on The Dragon Roost, I've got it or I can get it.
+-> menu
+== hunt_offer
+Emrys: Wyrmcult Thralls haunt The Bone Shelf, and Drakeguard Sentinels guard them. They carry Shed Scales, and I need them.
+Emrys: Break six Wyrmcult Thralls and two Drakeguard Sentinels, and bring me four Shed Scales.
+* Consider it done. -> end {start_quest:dragonroost_hunt}
+* Not today. -> end
+== hunt_waiting
+Emrys: Six Wyrmcult Thralls, two Drakeguard Sentinels, four Shed Scales. The Bone Shelf is east.
+== hunt_turn_in
+Emrys: Shed Scales, and good ones. Hand them over.
+{complete_quest:dragonroost_hunt}
+Emrys: That blade's the best I've made this season. Valka was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

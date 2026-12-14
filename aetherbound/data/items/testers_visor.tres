@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "testers_visor"
+display_name = "Tester's Visor"
+description = "Worn by the people of Lastlight."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.4, 1.0, 0.95, 1)
+weight = 1.6
+value = 1849
+required_level = 55
+max_stack = 1
+defense = 41.9
+endurance = 10
+agility = 7

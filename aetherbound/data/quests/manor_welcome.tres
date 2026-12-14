@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 3
+target = "agatha"
+count = 1
+text = "Meet Agatha Wick"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "Ravenscroft Hall"
+count = 1
+text = "Look over Ravenscroft Hall"
+
+[resource]
+script = ExtResource("1_q")
+id = "manor_welcome"
+title = "Arrival: The Haunted Manor District"
+description = "Edmund Thorne met you at the Gravesend Waystone. Meet Agatha Wick, then look at Ravenscroft Hall for yourself."
+giver_npc = "edmund"
+giver_name = "Edmund Thorne"
+turn_in_npc = "edmund"
+turn_in_text = "Return to Edmund in camp"
+prerequisite = ""
+min_level = 41
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 3909
+reward_gold = 668
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(3)
+reward_rarity = 0

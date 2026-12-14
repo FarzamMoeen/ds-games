@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 3
+target = "wil"
+count = 1
+text = "Meet Wil Brightwater"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Testers' Camp"
+count = 1
+text = "Look over The Testers' Camp"
+
+[resource]
+script = ExtResource("1_q")
+id = "revelation_welcome"
+title = "Arrival: The Revelation"
+description = "Mira Solenne met you at the Halfway Waystone. Meet Wil Brightwater, then look at The Testers' Camp for yourself."
+giver_npc = "solenne"
+giver_name = "Mira Solenne"
+turn_in_npc = "solenne"
+turn_in_text = "Return to Mira in camp"
+prerequisite = ""
+min_level = 55
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 6042
+reward_gold = 893
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(3)
+reward_rarity = 0

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "tundra_shield"
+display_name = "Tundra Shield"
+description = "A shield carried on The Aurora Tundra."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.8, 0.9, 1.0, 1)
+weight = 6.5
+value = 1356
+required_level = 37
+max_stack = 1
+model_key = "badge"
+defense = 44.4
+vitality = 7

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "monks_greatsword"
+display_name = "Monk's Greatsword"
+description = "A two-handed blade forged on The Wind Temples. Heavy, and worth it."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(0.95, 0.8, 0.5, 1)
+weight = 7.8
+value = 2173
+required_level = 46
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 168.8
+strength = 10

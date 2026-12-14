@@ -123,7 +123,7 @@ func _chain_tests() -> void:
 		var l := GameState.floor_data(n).recommended_level
 		rising = rising and l >= lv
 		lv = l
-	check(rising and GameState.floor_data(_last).recommended_level <= 40, "recommended levels never fall (Floor %d: %d)" % [_last, lv])
+	check(rising and GameState.floor_data(_last).recommended_level <= 100, "recommended levels never fall (Floor %d: %d)" % [_last, lv])
 
 
 # --- Data, per generated floor ---------------------------------------------------------------

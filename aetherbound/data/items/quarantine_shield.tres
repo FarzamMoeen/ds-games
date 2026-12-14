@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "quarantine_shield"
+display_name = "Quarantine Shield"
+description = "A shield carried on The Plague Village."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.55, 0.6, 0.45, 1)
+weight = 6.5
+value = 1741
+required_level = 45
+max_stack = 1
+model_key = "rectangle"
+defense = 52.8
+vitality = 9

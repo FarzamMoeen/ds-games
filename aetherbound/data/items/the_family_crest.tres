@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "the_family_crest"
+display_name = "The Family Crest"
+description = "Taken from Lady Ravenscroft, Warden of the Thirty-Fourth Gate."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.75, 0.7, 0.95, 1)
+weight = 3.0
+value = 3748
+required_level = 43
+max_stack = 1
+model_key = "spike"
+defense = 56.1
+vitality = 12
+max_health = 180

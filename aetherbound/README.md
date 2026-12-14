@@ -4,7 +4,7 @@ A 3D fantasy MMORPG-inspired survival adventure, built with **Godot 4.7** and GD
 players are trapped inside a virtual world of one hundred floating floors, and the only way out is up.
 
 **Status:** Milestones 1 (Foundation), 2 (Combat), 3 (RPG systems), 4 (World), 5 (Boss),
-6 (Story), 7 (Save + death), 8 (Polish, audio and expansion), 9 (Multiplayer), 10 (the Second Gate), 11 (Floors 3–5), 12 (Shared enemies), 13 (Polish) and 14 (Floors 6–20) are complete.
+6 (Story), 7 (Save + death), 8 (Polish, audio and expansion), 9 (Multiplayer), 10 (the Second Gate), 11 (Floors 3–5), 12 (Shared enemies), 13 (Polish), 14 (Floors 6–20) and 15 (Floors 21–50) are complete.
 That covers the title screen, character creation, the Floor 1 world, third-person movement and
 camera, melee combat (combos, heavies, block/parry, dodge, stamina, lock-on), two skeleton enemy
 types with AI, XP and levels, attributes, a 40-slot pack with weight, equipment shown on the
@@ -28,7 +28,9 @@ the enemies in multiplayer: in the host's scene everyone fights the same skeleto
 everyone who fought earns the kill. Milestone 13 drew the button prompts as icons for keyboard,
 mouse and Xbox, PlayStation and Nintendo controllers, and added the Memorial of fallen hardcore
 climbers to the title screen. Milestone 14 took the climb to Floor 20, from Frosthold to the Hall of
-Echoes, with a landmark boss on Floor 10. Content currently ends when you clear Floor 20. There is also a character menu, HUD, pause menu, settings and automated tests.
+Echoes, with a landmark boss on Floor 10. Milestone 15 continued to Floor 50: thirty more floors, with
+the Vanguard's betrayal on Floor 25 and Mira's revelation on Floor 50. Content currently ends when you
+clear Floor 50. There is also a character menu, HUD, pause menu, settings and automated tests.
 See [docs/MILESTONES.md](docs/MILESTONES.md).
 
 ## Run
@@ -86,11 +88,11 @@ godot --path . res://tests/story_test.tscn   # story events, cutscenes, conversa
 godot --path . res://tests/save_test.tscn    # save slots, autosave, loading, death screen, hardcore
 godot --path . res://tests/expansion_test.tscn  # audio, effects, day/night, weather, prompts, Floor 2, travel
 godot --path . res://tests/forge_test.tscn   # the Second Gate, the Cinder Forge, Korrath
-godot --path . res://tests/floors_test.tscn  # floors played in full (3–6, 10, 20; -- --floors=all for every one)
+godot --path . res://tests/floors_test.tscn  # floors played in full (3–6, 10, 25, 50; -- --floors=all for every one)
 godot --path . res://tests/net_test.tscn     # multiplayer: hosting, joining, remote climbers, chat, parties
 godot --path . res://tests/shared_test.tscn  # shared enemies (starts a second game process as the client)
 godot --path . res://tests/polish_test.tscn  # button icons, the hardcore Memorial
-godot --path . res://tests/ascent_test.tscn  # every floor, 1 to 20, checked quickly
+godot --path . res://tests/ascent_test.tscn  # every floor, 1 to 50, checked quickly
 # add --headless before --path to run without a window
 # tests save to user://test_saves/, never to your real saves
 ```
@@ -112,8 +114,9 @@ godot --path . res://tests/ascent_test.tscn  # every floor, 1 to 20, checked qui
 - **Everything else** is original and generated in code: terrain, grass, water, clouds, weather,
   particles, waystones, islands, gates, levers, stair arches, the button icons and the UI. All dialogue, quests and
   lore are original writing.
-- **Floors 2–20** are written by `tools/make_floor2.py` and `tools/make_floors.py` (Floors 3–5 are
-  described in `tools/make_floors_3_5.py`, the rest as themes in `make_floors.py`, all built by the
+- **Floors 2–50** are written by `tools/make_floor2.py` and `tools/make_floors.py` (Floors 3–5 are
+  described in `tools/make_floors_3_5.py`, Floors 6–20 as themes in `make_floors.py` and Floors 21–50
+  in `tools/themes_21_50.py`, all built by the
   shared generator `tools/floorgen.py`). Re-run them to regenerate the floors' data and scenes.
 
 Aetherbound is an original work. Its world, characters and story are not based on any existing franchise.

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "the_physicians_scalpel"
+display_name = "The Physician's Scalpel"
+description = "The Physician's own weapon, taken in The Infirmary."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.6, 0.75, 0.45, 1)
+weight = 8.0
+value = 4542
+required_level = 47
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 150.8
+strength = 13
+agility = 8

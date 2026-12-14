@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "floor25_arrival"
+lines = "fade out 0.01
+shot 90,70,120 -> 30,40,70 8.0 look 0,20,-60 -> 0,22,0
+fade in 1.5
+title FLOOR 25 | The Vanguard's Wall
+say The Waystone lets go, and you hear arguing.
+say A camp of tents in Vanguard colours, half of them torn down. To the north, a wall of light across the Twenty-Fifth Gate.
+waitshot
+shot 30,40,70 -> @player+3,3,6 4.0 look 0,22,0 -> @player+0,1.4,0
+say Imogen: Another climber. Good. You've heard of Varek Holt, then. Everyone has. He's the reason nobody's gone higher in a month.
+waitshot
+"

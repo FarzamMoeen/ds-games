@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 22
+display_name = "The Bone Deserts"
+subtitle = "A desert of bones, bleached by a white sun"
+scene_path = "res://scenes/world/floors/floor_022/floor_022.tscn"
+recommended_level = 31
+music_town = "wastes"
+music_wild = "wastes"
+ambience = "wastes"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 7, "cloudy": 2}
+loading_tips = PackedStringArray("Ossuary Thralls come in groups. Keep your back to something solid.", "Marrow Sentinels block often. Heavy blows and parries open them up.", "Haskel buys Giant's Marrows. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Twenty-Second Gate waits on The Skull Crown, north of camp.")

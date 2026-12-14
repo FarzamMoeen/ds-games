@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "kesta"
+lines = "== start
+[quest_ready:bonedust_warden] -> warden_turn_in
+[quest_active:bonedust_warden] -> warden_waiting
+[quest_available:bonedust_warden] -> warden_offer
+[quest_ready:bonedust_survey] -> survey_turn_in
+[quest_active:bonedust_survey] -> survey_waiting
+[quest_available:bonedust_survey] -> survey_offer
+[quest_ready:bonedust_welcome] -> welcome_turn_in
+[quest_active:bonedust_welcome] -> welcome_waiting
+[quest_available:bonedust_welcome] -> welcome_offer
+[quest_done:bonedust_warden] -> after_warden
+Kesta: The Waystone's lit and the walls are holding. That's a good day on The Bone Deserts.
+-> menu
+== welcome_offer
+Kesta: Another climber, still standing. I'm Kesta Dunmore, bone reader.
+Kesta: This is The Bone Deserts, $name. A desert of bones, bleached by a white sun.
+Kesta: Meet Haskel, ivory trader, in camp. Then go and look at The Ribcage Dunes, east of here. Only look.
+* I'll do both. -> end {start_quest:bonedust_welcome}
+* Later. -> end
+== welcome_waiting
+Kesta: Haskel is in camp, The Ribcage Dunes is east. Come back when you've seen both.
+== welcome_turn_in
+Kesta: So you've seen The Ribcage Dunes. Now you know what we're up against.
+{complete_quest:bonedust_welcome}
+Kesta: Take these. Haskel will want your help, and pays fairly.
+== survey_offer
+Kesta: Now I want the whole floor mapped.
+Kesta: West lies The Ossuary Pit. Find it. Then climb The North Road north to The Skull Crown and look at The Twenty-Second Gate's seal.
+* I'll go. -> end {start_quest:bonedust_survey}
+* Not yet. -> end
+== survey_waiting
+Kesta: The Ossuary Pit to the west, then north to The Skull Crown. Look at the seal and come back.
+== survey_turn_in
+Kesta: The seal is set with teeth, and they bite. I thought so.
+{complete_quest:bonedust_survey}
+{set_flag:twenty_second_gate_unsealed}
+Kesta: Giant's Marrow in the seal's sockets. Bone answers to bone. Stand back.
+-> warden_offer
+== warden_offer
+Kesta: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:bonedust_warden}
+* Give me a moment. -> end
+== warden_waiting
+Kesta: The Twenty-Second Gate is open. The Bone Throne is beyond it. Come back.
+-> menu
+== warden_turn_in
+Kesta: You came back. The whole floor felt Osseus fall.
+{complete_quest:bonedust_warden}
+Kesta: Take the sigil. Floor Twenty-Three is open above The Skull Crown.
+== after_warden
+Kesta: Floor Twenty-Three is open above The Skull Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Kesta: The Spire's twenty-second floor. The Ribcage Dunes east, The Ossuary Pit west, The Skull Crown north.
+Kesta: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

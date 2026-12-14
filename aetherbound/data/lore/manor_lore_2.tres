@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "manor_lore_2"
+title = "The Builders' Marker"
+location = "Ravenscroft Hall"
+floor_number = 34
+text = "A brass marker half-buried at Ravenscroft Hall: LUMEN FORGE · BIOME 34 · THE HAUNTED MANOR DISTRICT.
+
+Underneath, someone has carved a lantern."

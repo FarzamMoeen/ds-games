@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 40
+display_name = "The Dragon Roost"
+subtitle = "Crags where the last dragon sleeps"
+scene_path = "res://scenes/world/floors/floor_040/floor_040.tscn"
+recommended_level = 46
+music_town = "ember"
+music_wild = "ember"
+ambience = "ember"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 4, "cloudy": 4, "rain": 2}
+loading_tips = PackedStringArray("Wyrmcult Thralls come in groups. Keep your back to something solid.", "Drakeguard Sentinels block often. Heavy blows and parries open them up.", "Emrys buys Shed Scales. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Fortieth Gate waits on The Dragon's Crest, north of camp.")

@@ -1,0 +1,15 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/characters/enemies/skeleton/skeleton_model.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/characters/kaykit_skeletons/Skeleton_Warrior.glb" id="2_model"]
+[ext_resource type="PackedScene" path="res://assets/characters/kaykit_skeletons/Skeleton_Blade.gltf" id="3_weapon"]
+[ext_resource type="PackedScene" path="res://assets/characters/kaykit_skeletons/Skeleton_Shield_Small_A.gltf" id="4_shield"]
+
+[node name="ChimeSentinelModel" type="Node3D"]
+script = ExtResource("1_script")
+weapon_scene = ExtResource("3_weapon")
+offhand_scene = ExtResource("4_shield")
+target_height = 2.2
+tint = Color(0.9, 0.8, 0.5, 1)
+
+[node name="Skeleton_Warrior" parent="." instance=ExtResource("2_model")]

@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "dusty"
+lines = "== start
+[quest_ready:mothwood_warden] -> warden_turn_in
+[quest_active:mothwood_warden] -> warden_waiting
+[quest_available:mothwood_warden] -> warden_offer
+[quest_ready:mothwood_survey] -> survey_turn_in
+[quest_active:mothwood_survey] -> survey_waiting
+[quest_available:mothwood_survey] -> survey_offer
+[quest_ready:mothwood_welcome] -> welcome_turn_in
+[quest_active:mothwood_welcome] -> welcome_waiting
+[quest_available:mothwood_welcome] -> welcome_offer
+[quest_done:mothwood_warden] -> after_warden
+Dusty: The Waystone's lit and the walls are holding. That's a good day on The Moth Forests.
+-> menu
+== welcome_offer
+Dusty: Another climber, still standing. I'm Dusty Wing, moth catcher.
+Dusty: This is The Moth Forests, $name. A forest of pale trees, drowned in moths.
+Dusty: Meet Moll, silk weaver, in camp. Then go and look at The Cocoon Grove, east of here. Only look.
+* I'll do both. -> end {start_quest:mothwood_welcome}
+* Later. -> end
+== welcome_waiting
+Dusty: Moll is in camp, The Cocoon Grove is east. Come back when you've seen both.
+== welcome_turn_in
+Dusty: So you've seen The Cocoon Grove. Now you know what we're up against.
+{complete_quest:mothwood_welcome}
+Dusty: Take these. Moll will want your help, and pays fairly.
+== survey_offer
+Dusty: Now I want the whole floor mapped.
+Dusty: West lies The Lamp Lake. Find it. Then climb The North Road north to The Pale Crown and look at The Forty-Second Gate's seal.
+* I'll go. -> end {start_quest:mothwood_survey}
+* Not yet. -> end
+== survey_waiting
+Dusty: The Lamp Lake to the west, then north to The Pale Crown. Look at the seal and come back.
+== survey_turn_in
+Dusty: The seal is wrapped in silk, layer on layer. I thought so.
+{complete_quest:mothwood_survey}
+{set_flag:forty_second_gate_unsealed}
+Dusty: Moth Silk, unpicked thread by thread. Moll knows the knot. Stand back.
+-> warden_offer
+== warden_offer
+Dusty: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:mothwood_warden}
+* Give me a moment. -> end
+== warden_waiting
+Dusty: The Forty-Second Gate is open. The Great Cocoon is beyond it. Come back.
+-> menu
+== warden_turn_in
+Dusty: You came back. The whole floor felt The Moth Queen fall.
+{complete_quest:mothwood_warden}
+Dusty: Take the sigil. Floor Forty-Three is open above The Pale Crown.
+== after_warden
+Dusty: Floor Forty-Three is open above The Pale Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Dusty: The Spire's forty-second floor. The Cocoon Grove east, The Lamp Lake west, The Pale Crown north.
+Dusty: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

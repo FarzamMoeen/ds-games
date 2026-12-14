@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "edmund"
+lines = "== start
+[quest_ready:manor_warden] -> warden_turn_in
+[quest_active:manor_warden] -> warden_waiting
+[quest_available:manor_warden] -> warden_offer
+[quest_ready:manor_survey] -> survey_turn_in
+[quest_active:manor_survey] -> survey_waiting
+[quest_available:manor_survey] -> survey_offer
+[quest_ready:manor_welcome] -> welcome_turn_in
+[quest_active:manor_welcome] -> welcome_waiting
+[quest_available:manor_welcome] -> welcome_offer
+[quest_done:manor_warden] -> after_warden
+Edmund: The Waystone's lit and the walls are holding. That's a good day on The Haunted Manor District.
+-> menu
+== welcome_offer
+Edmund: Another climber, still standing. I'm Edmund Thorne, last butler of the district.
+Edmund: This is The Haunted Manor District, $name. A district of grand houses where nobody lives, and nobody leaves.
+Edmund: Meet Agatha, spiritualist, in camp. Then go and look at Ravenscroft Hall, east of here. Only look.
+* I'll do both. -> end {start_quest:manor_welcome}
+* Later. -> end
+== welcome_waiting
+Edmund: Agatha is in camp, Ravenscroft Hall is east. Come back when you've seen both.
+== welcome_turn_in
+Edmund: So you've seen Ravenscroft Hall. Now you know what we're up against.
+{complete_quest:manor_welcome}
+Edmund: Take these. Agatha will want your help, and pays fairly.
+== survey_offer
+Edmund: Now I want the whole floor mapped.
+Edmund: West lies The Drowned Garden. Find it. Then climb The North Road north to The Widow's Walk and look at The Thirty-Fourth Gate's seal.
+* I'll go. -> end {start_quest:manor_survey}
+* Not yet. -> end
+== survey_waiting
+Edmund: The Drowned Garden to the west, then north to The Widow's Walk. Look at the seal and come back.
+== survey_turn_in
+Edmund: The seal is locked, and the key is in a ghost's pocket. I thought so.
+{complete_quest:manor_survey}
+{set_flag:thirty_fourth_gate_unsealed}
+Edmund: Ectoplasm on the lock. Agatha says the ghosts will hand the key over to a friend. Stand back.
+-> warden_offer
+== warden_offer
+Edmund: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:manor_warden}
+* Give me a moment. -> end
+== warden_waiting
+Edmund: The Thirty-Fourth Gate is open. The Ballroom is beyond it. Come back.
+-> menu
+== warden_turn_in
+Edmund: You came back. The whole floor felt Lady Ravenscroft fall.
+{complete_quest:manor_warden}
+Edmund: Take the sigil. Floor Thirty-Five is open above The Widow's Walk.
+== after_warden
+Edmund: Floor Thirty-Five is open above The Widow's Walk. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Edmund: The Spire's thirty-fourth floor. Ravenscroft Hall east, The Drowned Garden west, The Widow's Walk north.
+Edmund: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

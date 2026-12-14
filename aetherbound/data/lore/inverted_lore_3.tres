@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "inverted_lore_3"
+title = "The Thirty-Sixth Seal"
+location = "The Inverted Keep"
+floor_number = 36
+text = "Around the Thirty-Sixth Gate's arch: THE WARDEN SLEEPS UNTIL THE CLIMB REMEMBERS INVERTED CASTLE.
+
+The letters are worn smooth where hands have touched them. Climbers touch the seal for luck before they go through."

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 39
+display_name = "The Wind Temples"
+subtitle = "Temples on mountain tops, joined by the wind"
+scene_path = "res://scenes/world/floors/floor_039/floor_039.tscn"
+recommended_level = 45
+music_town = "wind_high"
+music_wild = "wind_high"
+ambience = "wind_high"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 5, "cloudy": 3, "mist": 2}
+loading_tips = PackedStringArray("Gustbound Thralls come in groups. Keep your back to something solid.", "Temple Sentinels block often. Heavy blows and parries open them up.", "Dawa buys Prayer Flags. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Thirty-Ninth Gate waits on The Temple of All Winds, north of camp.")

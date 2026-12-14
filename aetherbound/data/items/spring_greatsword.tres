@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "spring_greatsword"
+display_name = "Spring Greatsword"
+description = "A two-handed blade forged on The Cherry-Blossom Valley. Heavy, and worth it."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(1.0, 0.7, 0.82, 1)
+weight = 7.8
+value = 1753
+required_level = 39
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 145.4
+strength = 9
