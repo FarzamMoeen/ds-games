@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "rimehearts_black_axe"
+display_name = "Rimeheart's Black Axe"
+description = "Rimeheart's own weapon, taken in The Black Throne."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(0.45, 0.5, 0.75, 1)
+weight = 8.0
+value = 8381
+required_level = 73
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 299.6
+strength = 21
+agility = 13

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 89
+display_name = "The Storm of Memories"
+subtitle = "A storm made of everything the climbers remember"
+scene_path = "res://scenes/world/floors/floor_089/floor_089.tscn"
+recommended_level = 89
+music_town = "undercurrent"
+music_wild = "undercurrent"
+ambience = "undercurrent"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"rain": 5, "cloudy": 3, "mist": 2}
+loading_tips = PackedStringArray("Stormborn Memorys come in groups. Keep your back to something solid.", "Recollection Sentinels block often. Heavy blows and parries open them up.", "Nan buys Keepsakes. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Eighty-Ninth Gate waits on The Storm Crown, north of camp.")

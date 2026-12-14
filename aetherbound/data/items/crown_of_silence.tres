@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "crown_of_silence"
+display_name = "Crown of Silence"
+description = "Taken from The Hush, Warden of the Fifty-Sixth Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.78, 0.78, 0.9, 1)
+weight = 3.0
+value = 6147
+required_level = 62
+max_stack = 1
+defense = 52.7
+vitality = 18
+max_health = 263

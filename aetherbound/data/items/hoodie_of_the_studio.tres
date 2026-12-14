@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "hoodie_of_the_studio"
+display_name = "Hoodie of the Studio"
+description = "Worn by the people of Open Plan."
+kind = 0
+slot = 4
+icon = "cape"
+icon_colour = Color(0.75, 0.78, 0.85, 1)
+weight = 1.6
+value = 2529
+required_level = 70
+max_stack = 1
+defense = 33.4
+endurance = 13
+agility = 9

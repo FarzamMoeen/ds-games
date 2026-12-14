@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "remy"
+lines = "== start
+[quest_ready:memorystorm_warden] -> warden_turn_in
+[quest_active:memorystorm_warden] -> warden_waiting
+[quest_available:memorystorm_warden] -> warden_offer
+[quest_ready:memorystorm_survey] -> survey_turn_in
+[quest_active:memorystorm_survey] -> survey_waiting
+[quest_available:memorystorm_survey] -> survey_offer
+[quest_ready:memorystorm_welcome] -> welcome_turn_in
+[quest_active:memorystorm_welcome] -> welcome_waiting
+[quest_available:memorystorm_welcome] -> welcome_offer
+[quest_done:memorystorm_warden] -> after_warden
+Remy: The Waystone's lit and the walls are holding. That's a good day on The Storm of Memories.
+-> menu
+== welcome_offer
+Remy: Another climber, still standing. I'm Remy Recall, storm watcher.
+Remy: This is The Storm of Memories, $name. A storm made of everything the climbers remember.
+Remy: Meet Nan, keepsake seller, in camp. Then go and look at The Eye of the Storm, east of here. Only look.
+* I'll do both. -> end {start_quest:memorystorm_welcome}
+* Later. -> end
+== welcome_waiting
+Remy: Nan is in camp, The Eye of the Storm is east. Come back when you've seen both.
+== welcome_turn_in
+Remy: So you've seen The Eye of the Storm. Now you know what we're up against.
+{complete_quest:memorystorm_welcome}
+Remy: Take these. Nan will want your help, and pays fairly.
+== survey_offer
+Remy: Now I want the whole floor mapped.
+Remy: West lies The Rain of Faces. Find it. Then climb The North Road north to The Storm Crown and look at The Eighty-Ninth Gate's seal.
+* I'll go. -> end {start_quest:memorystorm_survey}
+* Not yet. -> end
+== survey_waiting
+Remy: The Rain of Faces to the west, then north to The Storm Crown. Look at the seal and come back.
+== survey_turn_in
+Remy: The seal is lost somewhere in the storm. I thought so.
+{complete_quest:memorystorm_survey}
+{set_flag:eighty_ninth_gate_unsealed}
+Remy: Keepsakes held up into the wind. The storm knows them, and lets us find our way. Stand back.
+-> warden_offer
+== warden_offer
+Remy: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:memorystorm_warden}
+* Give me a moment. -> end
+== warden_waiting
+Remy: The Eighty-Ninth Gate is open. The Hall of Memories is beyond it. Come back.
+-> menu
+== warden_turn_in
+Remy: You came back. The whole floor felt The Storm of Memories fall.
+{complete_quest:memorystorm_warden}
+Remy: Take the sigil. Floor Ninety is open above The Storm Crown.
+== after_warden
+Remy: Floor Ninety is open above The Storm Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Remy: The Spire's eighty-ninth floor. The Eye of the Storm east, The Rain of Faces west, The Storm Crown north.
+Remy: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "worldroots_lore_3"
+title = "The Seventy-Eighth Seal"
+location = "The Trunk"
+floor_number = 78
+text = "Around the Seventy-Eighth Gate's arch: THE WARDEN SLEEPS UNTIL THE CLIMB REMEMBERS WORLD-TREE ROOTS.
+
+The letters are worn smooth where hands have touched them. Climbers touch the seal for luck before they go through."

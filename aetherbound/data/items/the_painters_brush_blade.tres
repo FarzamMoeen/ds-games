@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "the_painters_brush_blade"
+display_name = "The Painter's Brush-Blade"
+description = "The Painter's own weapon, taken in The Gallery."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(1.0, 0.7, 0.6, 1)
+weight = 8.0
+value = 6456
+required_level = 60
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 192.4
+strength = 17
+agility = 11

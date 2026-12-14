@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "gemini_blade"
+display_name = "Gemini Blade"
+description = "A sword from Two Halls, made for The Twin Wardens."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.8, 0.75, 0.9, 1)
+weight = 2.9
+value = 2979
+required_level = 72
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 194.1
+strength = 16
+agility = 12

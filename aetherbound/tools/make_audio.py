@@ -779,6 +779,85 @@ def floors_21_50():
                  arp={"steps": 5, "pattern": [0, 3, 1, 4, 2], "level": 0.08, "octave": 24, "decay": 6.0})
 
 
+def floors_51_90():
+    """Milestone 16: five more pairs of music and ambience for Floors 51-90 (see make_floors.py).
+    Generated after everything else, so the earlier files stay identical."""
+    L = 24.0
+    n = int(SR * L)
+    t = np.arange(n) / SR
+
+    def scatter(count, make, level):
+        out = np.zeros(n - SR)
+        for k in range(count):
+            place_loop(out, make() * level, rng.uniform(0, L - 1.0))
+        return out
+
+    def mel(notes, inst):
+        line = [(b, m, l, inst) for b, m, l in notes]
+        return line + [(b + 32, m, l, i) for b, m, l, i in line]
+
+    # Undercurrent: a deep pull, like water under ice, with distant voices.
+    pull = filt(brown(L), "low", 90) * (0.6 + 0.4 * np.sin(2 * np.pi * t / 12.0))
+    def voice():
+        d = rng.uniform(1.0, 2.0)
+        tt = t_axis(d)
+        f = rng.uniform(180, 320)
+        v = np.sin(2 * np.pi * f * tt + 2 * np.sin(2 * np.pi * 5 * tt)) * np.sin(np.pi * tt / d) ** 2
+        return filt(v, "band", (150, 1200))
+    save("ambience", "undercurrent", norm(loop_smooth(pull) + scatter(6, voice, 0.08), 0.5), quality=3)
+    # Carnival: a far-off calliope and wind through canvas.
+    canvas = filt(noise(L), "band", (300, 1500)) * (0.3 + 0.7 * np.sin(2 * np.pi * t / L * 4) ** 2) * 0.3
+    save("ambience", "carnival", norm(loop_smooth(canvas) + scatter(5, lambda: bell(rng.uniform(500, 900), 1.2, decay=3.0, bright=1.0), 0.06), 0.5), quality=3)
+    # Heaven: a bright, high shimmer and soft wind.
+    shimmer = sum(np.sin(2 * np.pi * f * t) * (0.5 + 0.5 * np.sin(2 * np.pi * t / L * (k + 1))) for k, f in enumerate([880, 1320, 1760])) * 0.02
+    save("ambience", "heaven", norm(loop_smooth(filt(brown(L), "low", 600) * 0.4 + shimmer), 0.5), quality=3)
+    # Machine: ticking gears, hisses and a steady thrum.
+    thrum = 0.15 * np.sin(2 * np.pi * 60 * t) * (0.7 + 0.3 * np.sign(np.sin(2 * np.pi * 2 * t)))
+    def hiss():
+        d = rng.uniform(0.3, 0.7)
+        return filt(noise(d), "high", 3000) * env(int(SR * d), 0.01, 5)
+    ticks = np.zeros(n)
+    for k in range(int(L * 4)):
+        place_loop(ticks, filt(noise(0.01), "band", (2000, 6000)) * 0.3, k * 0.25)
+    save("ambience", "machine", norm(loop_smooth(thrum + ticks) + scatter(8, hiss, 0.15), 0.5), quality=3)
+    # Abyss: pressure, a slow heartbeat of the deep, and whale-like calls.
+    pressure = filt(brown(L), "low", 70) * 0.9
+    def call():
+        d = rng.uniform(1.5, 2.5)
+        return sine(glide(rng.uniform(120, 200), rng.uniform(60, 110), d), d) * np.sin(np.pi * t_axis(d) / d) ** 2
+    save("ambience", "abyss", norm(loop_smooth(pressure) + scatter(4, call, 0.2), 0.5), quality=3)
+
+    # Undercurrent: C-sharp minor, slow, heavy, a falling line.
+    render_track("undercurrent", 56, 16, [[37, 44, 49, 52], [33, 40, 45, 49], [35, 42, 47, 50], [32, 39, 44, 48]],
+                 mel([(0, 68, 4), (4, 66, 4), (8, 64, 4), (12, 61, 4), (16, 64, 3), (20, 63, 3), (24, 59, 8)], "bell"),
+                 pad_level=0.5, bell_level=0.22, bass_level=0.35, warmth=650,
+                 drums={"pattern": ["T", "", "", "", "", "", "", ""], "level": 0.45})
+    # Carnival: a crooked waltz feel in A minor.
+    render_track("carnival", 108, 16, [[45, 52, 57, 60], [44, 52, 56, 59], [45, 52, 57, 60], [40, 47, 52, 56]],
+                 mel([(0, 76, 1), (1, 72, 0.5), (1.5, 72, 0.5), (2, 75, 1), (3, 76, 1), (4, 81, 2), (6, 80, 2), (8, 76, 1), (9, 72, 1),
+                      (10, 69, 2), (12, 71, 1), (13, 68, 1), (14, 64, 2), (16, 76, 1), (17, 77, 1), (18, 76, 2), (20, 75, 2), (22, 76, 2),
+                      (24, 72, 4)], "bell"),
+                 pad_level=0.25, bell_level=0.32, bass_level=0.3, warmth=1500,
+                 drums={"pattern": ["K", "", "S", "", "S", "", "", ""], "level": 0.45})
+    # Heaven: E major, very slow and open.
+    render_track("heaven", 54, 16, [[40, 52, 56, 59], [45, 52, 57, 61], [47, 54, 59, 63], [40, 47, 56, 59]],
+                 mel([(0, 80, 4), (4, 83, 4), (8, 85, 4), (12, 88, 4), (16, 87, 4), (20, 83, 4), (24, 80, 8)], "bell"),
+                 pad_level=0.5, bell_level=0.26, bass_level=0.18, warmth=2200)
+    # Machine: D minor, mechanical sixteenths.
+    mm = []
+    for bar in range(16):
+        root = [62, 60, 58, 57][bar % 4]
+        for s, off in enumerate([0, 7, 12, 7, 3, 7, 12, 15]):
+            mm.append((bar * 4 + s * 0.5, root + off, 0.5, "pluck"))
+    render_track("machine", 112, 16, [[38, 45, 50, 53], [36, 43, 48, 51], [34, 41, 46, 50], [33, 40, 45, 49]], mm,
+                 pad_level=0.22, pluck_level=0.3, bass_level=0.35, warmth=1100,
+                 drums={"pattern": ["K", "S", "K", "S", "K", "S", "K", "S"], "level": 0.35})
+    # Abyss: B-flat minor, deep pads and very sparse bells.
+    render_track("abyss", 50, 16, [[34, 41, 46, 49], [30, 37, 42, 46], [32, 39, 44, 47], [29, 36, 41, 45]],
+                 mel([(4, 65, 6), (16, 61, 6), (28, 58, 4)], "bell"),
+                 pad_level=0.55, bell_level=0.2, bass_level=0.4, warmth=500)
+
+
 if __name__ == "__main__":
     try:
         sfx()
@@ -787,6 +866,7 @@ if __name__ == "__main__":
         floors_3_5()
         floors_6_20()
         floors_21_50()
+        floors_51_90()
     finally:
         shutil.rmtree(STAGE, ignore_errors=True)
     for w in written:

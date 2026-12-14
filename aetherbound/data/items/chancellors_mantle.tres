@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "chancellors_mantle"
+display_name = "Chancellor's Mantle"
+description = "Worn by the people of Argent."
+kind = 0
+slot = 4
+icon = "cape"
+icon_colour = Color(0.88, 0.9, 0.95, 1)
+weight = 1.6
+value = 3297
+required_level = 85
+max_stack = 1
+defense = 40.2
+endurance = 16
+agility = 11

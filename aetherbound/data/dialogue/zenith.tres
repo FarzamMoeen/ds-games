@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "zenith"
+lines = "== start
+[quest_ready:starfall_hunt] -> hunt_turn_in
+[quest_active:starfall_hunt] -> hunt_waiting
+[quest_available:starfall_hunt] -> hunt_offer
+[quest_active:starfall_welcome, !flag:met_zenith] -> first_meet
+Zenith: Stores are open. Gold or Starstones, I take both.
+-> menu
+== first_meet
+{set_flag:met_zenith}
+Zenith: Comet sent you. Zenith Vale, stargazer. Whatever you need on The Starfall Desert, I've got it or I can get it.
+-> menu
+== hunt_offer
+Zenith: Starscorched Thralls haunt The Crater Field, and Meteor Sentinels guard them. They carry Starstones, and I need them.
+Zenith: Break six Starscorched Thralls and two Meteor Sentinels, and bring me four Starstones.
+* Consider it done. -> end {start_quest:starfall_hunt}
+* Not today. -> end
+== hunt_waiting
+Zenith: Six Starscorched Thralls, two Meteor Sentinels, four Starstones. The Crater Field is east.
+== hunt_turn_in
+Zenith: Starstones, and good ones. Hand them over.
+{complete_quest:starfall_hunt}
+Zenith: That blade's the best I've made this season. Comet was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

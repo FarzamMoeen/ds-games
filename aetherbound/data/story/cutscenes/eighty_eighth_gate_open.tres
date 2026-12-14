@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "eighty_eighth_gate_open"
+lines = "shot @player+0,3,4 -> @player+0,24,26 7.0 look @player+0,1.5,0 -> 0,300,-420
+say In the Last Town, Bramwell sets another place at the inn's long table, for whoever is coming up next.
+say Overhead, the underside of Floor 89 catches the light.
+waitshot
+title FLOOR 89 UNLOCKED | The climb goes on
+wait 2.5
+say Ottoline: Back to the Waystone, climber. The way up is open.
+"

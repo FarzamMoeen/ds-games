@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/argent_blade.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 0
+target = "silvered_thrall"
+count = 6
+text = "Break Silvered Thralls"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "argent_sentinel"
+count = 2
+text = "Bring down Argent Sentinels"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 1
+target = "quicksilver"
+count = 4
+text = "Gather Quicksilvers"
+
+[resource]
+script = ExtResource("1_q")
+id = "silverkingdom_hunt"
+title = "Quicksilvers for Nickel"
+description = "Silvered Thralls haunt The Silver Mines, and Argent Sentinels guard them. They carry Quicksilvers, and I need them."
+giver_npc = "nickel"
+giver_name = "Nickel Bright"
+turn_in_npc = "nickel"
+turn_in_text = "Return to Nickel"
+prerequisite = "silverkingdom_welcome"
+min_level = 84
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 24203
+reward_gold = 2952
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 2

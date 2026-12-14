@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "lasttown_lore_3"
+title = "The Final Waystone"
+location = "The Final Waystone Hill"
+floor_number = 88
+text = "The Final Waystone is older than the others, and warmer. It hums a tune you almost remember from Dawnhollow.
+
+Mira says every Waystone sings the same song. You only notice when there are no more left above."

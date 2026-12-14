@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 79
+display_name = "The Frozen Time"
+subtitle = "A floor where time stopped, mid-moment"
+scene_path = "res://scenes/world/floors/floor_079/floor_079.tscn"
+recommended_level = 80
+music_town = "lumen"
+music_wild = "lumen"
+ambience = "lumen"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 10}
+loading_tips = PackedStringArray("Frozen Thralls come in groups. Keep your back to something solid.", "Stillwatch Sentinels block often. Heavy blows and parries open them up.", "Seconda buys Loose Seconds. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Seventy-Ninth Gate waits on The Clock Spire, north of camp.")

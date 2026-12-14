@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "whalers_harpoon_blade"
+display_name = "Whaler's Harpoon-Blade"
+description = "A sword from Whalesong Watch, made for The Sky Whale Migration."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.75, 0.8, 0.85, 1)
+weight = 2.9
+value = 2569
+required_level = 64
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 175.2
+strength = 14
+agility = 11

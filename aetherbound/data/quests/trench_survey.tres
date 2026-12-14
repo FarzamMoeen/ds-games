@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/divers_helm.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Lightless Pool"
+count = 1
+text = "Find The Lightless Pool"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Abyssal Lip"
+count = 1
+text = "Climb to The Abyssal Lip"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 4
+target = "fifty_third_gate_door"
+count = 1
+text = "Examine the gate's seal"
+
+[resource]
+script = ExtResource("1_q")
+id = "trench_survey"
+title = "The Fifty-Third Gate"
+description = "Delphine wants the floor mapped: The Lightless Pool to the west, then The Abyssal Lip and The Fifty-Third Gate to the north."
+giver_npc = "delphine"
+giver_name = "Delphine Deep"
+turn_in_npc = "delphine"
+turn_in_text = "Return to Delphine in camp"
+prerequisite = "trench_hunt"
+min_level = 59
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 8861
+reward_gold = 1510
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 1

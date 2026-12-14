@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 3
+target = "pollux"
+count = 1
+text = "Meet Pollux Gemell"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Split Field"
+count = 1
+text = "Look over The Split Field"
+
+[resource]
+script = ExtResource("1_q")
+id = "twinwardens_welcome"
+title = "Arrival: The Twin Wardens"
+description = "Castor Gemell met you at the Two Halls Waystone. Meet Pollux Gemell, then look at The Split Field for yourself."
+giver_npc = "castor"
+giver_name = "Castor Gemell"
+turn_in_npc = "castor"
+turn_in_text = "Return to Castor in camp"
+prerequisite = ""
+min_level = 72
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 9111
+reward_gold = 1174
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(3)
+reward_rarity = 0

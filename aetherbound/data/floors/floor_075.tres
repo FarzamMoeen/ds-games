@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 75
+display_name = "Corin's Workshop"
+subtitle = "Where the Architect has been hiding"
+scene_path = "res://scenes/world/floors/floor_075/floor_075.tscn"
+recommended_level = 77
+music_town = "lumen"
+music_wild = "lumen"
+ambience = "lumen"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 4, "mist": 4, "cloudy": 2}
+loading_tips = PackedStringArray("Unfinished Drafts come in groups. Keep your back to something solid.", "Blueprint Sentinels block often. Heavy blows and parries open them up.", "Pell buys Design Notes. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Seventy-Fifth Gate waits on The Drafting Tower, north of camp.")

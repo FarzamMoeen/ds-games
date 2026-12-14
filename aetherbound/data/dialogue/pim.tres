@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "pim"
+lines = "== start
+[quest_ready:collapsing_hunt] -> hunt_turn_in
+[quest_active:collapsing_hunt] -> hunt_waiting
+[quest_available:collapsing_hunt] -> hunt_offer
+[quest_active:collapsing_welcome, !flag:met_pim] -> first_meet
+Pim: Stores are open. Gold or Binding Mortars, I take both.
+-> menu
+== first_meet
+{set_flag:met_pim}
+Pim: Rafe sent you. Pim Mortar, mason. Whatever you need on The Collapsing Floors, I've got it or I can get it.
+-> menu
+== hunt_offer
+Pim: Crumbling Thralls haunt The Sinking Quarter, and Pillar Sentinels guard them. They carry Binding Mortars, and I need them.
+Pim: Break six Crumbling Thralls and two Pillar Sentinels, and bring me four Binding Mortars.
+* Consider it done. -> end {start_quest:collapsing_hunt}
+* Not today. -> end
+== hunt_waiting
+Pim: Six Crumbling Thralls, two Pillar Sentinels, four Binding Mortars. The Sinking Quarter is east.
+== hunt_turn_in
+Pim: Binding Mortars, and good ones. Hand them over.
+{complete_quest:collapsing_hunt}
+Pim: That blade's the best I've made this season. Rafe was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

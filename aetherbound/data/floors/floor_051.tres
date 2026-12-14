@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 51
+display_name = "The Stitched Floors"
+subtitle = "Pieces of broken floors, sewn together"
+scene_path = "res://scenes/world/floors/floor_051/floor_051.tscn"
+recommended_level = 56
+music_town = "lumen"
+music_wild = "lumen"
+ambience = "lumen"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 4, "mist": 4, "cloudy": 2}
+loading_tips = PackedStringArray("Seamstitched Thralls come in groups. Keep your back to something solid.", "Patchwork Sentinels block often. Heavy blows and parries open them up.", "Bodkin buys Floor Threads. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Fifty-First Gate waits on The Stitched Crown, north of camp.")

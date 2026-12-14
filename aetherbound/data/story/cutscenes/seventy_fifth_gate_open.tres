@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "seventy_fifth_gate_open"
+lines = "shot @player+0,3,4 -> @player+0,24,26 7.0 look @player+0,1.5,0 -> 0,300,-420
+say In the Drafting Camp, Corin rolls up the last blueprint and, for the first time in years, sleeps.
+say Overhead, the underside of Floor 76 catches the light.
+waitshot
+title FLOOR 76 UNLOCKED | The climb goes on
+wait 2.5
+say Corin: Back to the Waystone, climber. The way up is open.
+"

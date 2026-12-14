@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "pilots_hood"
+display_name = "Pilot's Hood"
+description = "Worn by the people of Prismport."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.7, 0.9, 1.0, 1)
+weight = 1.6
+value = 2163
+required_level = 62
+max_stack = 1
+defense = 46.7
+endurance = 11
+agility = 8

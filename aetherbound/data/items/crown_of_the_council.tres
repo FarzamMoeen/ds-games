@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "crown_of_the_council"
+display_name = "Crown of the Council"
+description = "Taken from The Guildmaster General, Warden of the Seventy-Seventh Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.9, 0.8, 0.55, 1)
+weight = 3.0
+value = 8665
+required_level = 80
+max_stack = 1
+defense = 66.8
+vitality = 23
+max_health = 342

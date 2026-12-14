@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "floor60_arrival"
+lines = "fade out 0.01
+shot 90,70,120 -> 30,40,70 8.0 look 0,20,-60 -> 0,22,0
+fade in 1.5
+title FLOOR 60 | The Undercurrent Breach
+say The Waystone lets go, and the ground is humming.
+say A fort of Lanternbearers, every lantern lit. To the north, a crack of cold light in the floor: the Breach.
+waitshot
+shot 30,40,70 -> @player+3,3,6 4.0 look 0,22,0 -> @player+0,1.4,0
+say Ewan: You're the one Mira talks about. Good. We need someone who doesn't stop.
+waitshot
+"

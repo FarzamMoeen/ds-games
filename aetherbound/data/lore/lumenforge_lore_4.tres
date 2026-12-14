@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "lumenforge_lore_4"
+title = "The Release Notes"
+location = "The Server Room"
+floor_number = 66
+text = "Release notes for the Spire, printed and pinned to the rack: KEYSTONE ON FLOOR 100 OVERRIDES LOGIN LOCK. REQUIRES AUTHORITY OF ALL FLOORS.
+
+Someone has circled it twice and written: THE CLIMB IS THE WAY OUT."

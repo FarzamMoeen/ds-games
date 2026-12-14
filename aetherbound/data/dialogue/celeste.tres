@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "celeste"
+lines = "== start
+[quest_ready:heavengate_warden] -> warden_turn_in
+[quest_active:heavengate_warden] -> warden_waiting
+[quest_available:heavengate_warden] -> warden_offer
+[quest_ready:heavengate_survey] -> survey_turn_in
+[quest_active:heavengate_survey] -> survey_waiting
+[quest_available:heavengate_survey] -> survey_offer
+[quest_ready:heavengate_welcome] -> welcome_turn_in
+[quest_active:heavengate_welcome] -> welcome_waiting
+[quest_available:heavengate_welcome] -> welcome_offer
+[quest_done:heavengate_warden] -> after_warden
+Celeste: The Waystone's lit and the walls are holding. That's a good day on The Heaven's Gate Meadows.
+-> menu
+== welcome_offer
+Celeste: Another climber, still standing. I'm Celeste Morning, keeper of the meadow.
+Celeste: This is The Heaven's Gate Meadows, $name. Meadows so bright they hurt to look at.
+Celeste: Meet Benedict, honey seller, in camp. Then go and look at The Shining Field, east of here. Only look.
+* I'll do both. -> end {start_quest:heavengate_welcome}
+* Later. -> end
+== welcome_waiting
+Celeste: Benedict is in camp, The Shining Field is east. Come back when you've seen both.
+== welcome_turn_in
+Celeste: So you've seen The Shining Field. Now you know what we're up against.
+{complete_quest:heavengate_welcome}
+Celeste: Take these. Benedict will want your help, and pays fairly.
+== survey_offer
+Celeste: Now I want the whole floor mapped.
+Celeste: West lies The Clear Spring. Find it. Then climb The North Road north to The Pearly Arch and look at The Eighty-First Gate's seal.
+* I'll go. -> end {start_quest:heavengate_survey}
+* Not yet. -> end
+== survey_waiting
+Celeste: The Clear Spring to the west, then north to The Pearly Arch. Look at the seal and come back.
+== survey_turn_in
+Celeste: The gate is so bright nobody can look at it long enough to find the seal. I thought so.
+{complete_quest:heavengate_survey}
+{set_flag:eighty_first_gate_unsealed}
+Celeste: Golden Honey on the seal. Its warmth dims the glare enough to see. Stand back.
+-> warden_offer
+== warden_offer
+Celeste: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:heavengate_warden}
+* Give me a moment. -> end
+== warden_waiting
+Celeste: The Eighty-First Gate is open. The Radiant Hall is beyond it. Come back.
+-> menu
+== warden_turn_in
+Celeste: You came back. The whole floor felt The Bright One fall.
+{complete_quest:heavengate_warden}
+Celeste: Take the sigil. Floor Eighty-Two is open above The Pearly Arch.
+== after_warden
+Celeste: Floor Eighty-Two is open above The Pearly Arch. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Celeste: The Spire's eighty-first floor. The Shining Field east, The Clear Spring west, The Pearly Arch north.
+Celeste: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

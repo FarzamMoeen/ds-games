@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "fallen_name"
+display_name = "Fallen Name"
+description = "A name, written on light. Ansel makes a lantern for every one, so they can find their way back."
+kind = 2
+slot = 0
+icon = "dust"
+icon_colour = Color(0.85, 0.88, 1.0, 1)
+weight = 0.4
+value = 80
+required_level = 1
+max_stack = 30
+can_roll_rarity = false

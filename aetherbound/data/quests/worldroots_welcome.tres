@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 3
+target = "burl"
+count = 1
+text = "Meet Burl Knotwood"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Rotting Root"
+count = 1
+text = "Look over The Rotting Root"
+
+[resource]
+script = ExtResource("1_q")
+id = "worldroots_welcome"
+title = "Arrival: The World-Tree Roots"
+description = "Yggra Barkskin met you at the Rootmeet Waystone. Meet Burl Knotwood, then look at The Rotting Root for yourself."
+giver_npc = "yggra"
+giver_name = "Yggra Barkskin"
+turn_in_npc = "yggra"
+turn_in_text = "Return to Yggra in camp"
+prerequisite = ""
+min_level = 79
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 10452
+reward_gold = 1286
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(3)
+reward_rarity = 0

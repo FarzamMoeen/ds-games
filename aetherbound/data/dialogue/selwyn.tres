@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "selwyn"
+lines = "== start
+[quest_ready:monastery_warden] -> warden_turn_in
+[quest_active:monastery_warden] -> warden_waiting
+[quest_available:monastery_warden] -> warden_offer
+[quest_ready:monastery_survey] -> survey_turn_in
+[quest_active:monastery_survey] -> survey_waiting
+[quest_available:monastery_survey] -> survey_offer
+[quest_ready:monastery_welcome] -> welcome_turn_in
+[quest_active:monastery_welcome] -> welcome_waiting
+[quest_available:monastery_welcome] -> welcome_offer
+[quest_done:monastery_warden] -> after_warden
+Selwyn: The Waystone's lit and the walls are holding. That's a good day on The Moonlit Monastery.
+-> menu
+== welcome_offer
+Selwyn: Another climber, still standing. I'm Brother Selwyn, moon monk.
+Selwyn: This is The Moonlit Monastery, $name. A monastery that only exists by moonlight.
+Selwyn: Meet Elsa, incense seller, in camp. Then go and look at The Cloisters, east of here. Only look.
+* I'll do both. -> end {start_quest:monastery_welcome}
+* Later. -> end
+== welcome_waiting
+Selwyn: Elsa is in camp, The Cloisters is east. Come back when you've seen both.
+== welcome_turn_in
+Selwyn: So you've seen The Cloisters. Now you know what we're up against.
+{complete_quest:monastery_welcome}
+Selwyn: Take these. Elsa will want your help, and pays fairly.
+== survey_offer
+Selwyn: Now I want the whole floor mapped.
+Selwyn: West lies The Moon Pool. Find it. Then climb The North Road north to The Bell Tower and look at The Sixty-Fifth Gate's seal.
+* I'll go. -> end {start_quest:monastery_survey}
+* Not yet. -> end
+== survey_waiting
+Selwyn: The Moon Pool to the west, then north to The Bell Tower. Look at the seal and come back.
+== survey_turn_in
+Selwyn: The monastery's gate only exists while the moon is up, and the moon is always setting. I thought so.
+{complete_quest:monastery_survey}
+{set_flag:sixty_fifth_gate_unsealed}
+Selwyn: Moon Incense burned at the gate. In its smoke the moon stays up long enough. Stand back.
+-> warden_offer
+== warden_offer
+Selwyn: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:monastery_warden}
+* Give me a moment. -> end
+== warden_waiting
+Selwyn: The Sixty-Fifth Gate is open. The Moon Chapel is beyond it. Come back.
+-> menu
+== warden_turn_in
+Selwyn: You came back. The whole floor felt The Moon Abbot fall.
+{complete_quest:monastery_warden}
+Selwyn: Take the sigil. Floor Sixty-Six is open above The Bell Tower.
+== after_warden
+Selwyn: Floor Sixty-Six is open above The Bell Tower. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Selwyn: The Spire's sixty-fifth floor. The Cloisters east, The Moon Pool west, The Bell Tower north.
+Selwyn: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

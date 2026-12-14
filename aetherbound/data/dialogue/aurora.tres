@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "aurora"
+lines = "== start
+[quest_ready:keystoneapproach_warden] -> warden_turn_in
+[quest_active:keystoneapproach_warden] -> warden_waiting
+[quest_available:keystoneapproach_warden] -> warden_offer
+[quest_ready:keystoneapproach_survey] -> survey_turn_in
+[quest_active:keystoneapproach_survey] -> survey_waiting
+[quest_available:keystoneapproach_survey] -> survey_offer
+[quest_ready:keystoneapproach_welcome] -> welcome_turn_in
+[quest_active:keystoneapproach_welcome] -> welcome_waiting
+[quest_available:keystoneapproach_welcome] -> welcome_offer
+[quest_done:keystoneapproach_warden] -> after_warden
+Aurora: The Waystone's lit and the walls are holding. That's a good day on The Keystone Approach.
+-> menu
+== welcome_offer
+Aurora: Another climber, still standing. I'm Aurora Vey, keystone herald.
+Aurora: This is The Keystone Approach, $name. The last road to the top of the Spire.
+Aurora: Meet Garrick, quartermaster of the summit, in camp. Then go and look at The Last Ruins, east of here. Only look.
+* I'll do both. -> end {start_quest:keystoneapproach_welcome}
+* Later. -> end
+== welcome_waiting
+Aurora: Garrick is in camp, The Last Ruins is east. Come back when you've seen both.
+== welcome_turn_in
+Aurora: So you've seen The Last Ruins. Now you know what we're up against.
+{complete_quest:keystoneapproach_welcome}
+Aurora: Take these. Garrick will want your help, and pays fairly.
+== survey_offer
+Aurora: Now I want the whole floor mapped.
+Aurora: West lies The Summit Tarn. Find it. Then climb The North Road north to The Approach Gate and look at The Ninetieth Gate's seal.
+* I'll go. -> end {start_quest:keystoneapproach_survey}
+* Not yet. -> end
+== survey_waiting
+Aurora: The Summit Tarn to the west, then north to The Approach Gate. Look at the seal and come back.
+== survey_turn_in
+Aurora: The seal is the Keystone's own: it opens only for climbers who have earned every floor below. I thought so.
+{complete_quest:keystoneapproach_survey}
+{set_flag:ninetieth_gate_unsealed}
+Aurora: Summit Stones from the climb, one for every floor. The seal counts them, and is satisfied. Stand back.
+-> warden_offer
+== warden_offer
+Aurora: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:keystoneapproach_warden}
+* Give me a moment. -> end
+== warden_waiting
+Aurora: The Ninetieth Gate is open. The Threshold of the Keystone is beyond it. Come back.
+-> menu
+== warden_turn_in
+Aurora: You came back. The whole floor felt The Gatekeeper of the Summit fall.
+{complete_quest:keystoneapproach_warden}
+Aurora: Take the sigil. Above us there's nothing yet but scaffolding and light.
+== after_warden
+Aurora: Nothing above us but scaffolding and light. Rest. Whatever comes next, you'll be the first to see it.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Aurora: The Spire's ninetieth floor. The Last Ruins east, The Summit Tarn west, The Approach Gate north.
+Aurora: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

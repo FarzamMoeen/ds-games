@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 87
+display_name = "The Ocean of Glass"
+subtitle = "A sea of glass that reflects the whole Spire"
+scene_path = "res://scenes/world/floors/floor_087/floor_087.tscn"
+recommended_level = 87
+music_town = "abyss"
+music_wild = "abyss"
+ambience = "abyss"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 8, "mist": 2}
+loading_tips = PackedStringArray("Glass Sailors come in groups. Keep your back to something solid.", "Lens Sentinels block often. Heavy blows and parries open them up.", "Vitrio buys Ocean Lenss. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Eighty-Seventh Gate waits on The Glass Spire, north of camp.")

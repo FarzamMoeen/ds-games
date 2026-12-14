@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "rafe"
+lines = "== start
+[quest_ready:collapsing_warden] -> warden_turn_in
+[quest_active:collapsing_warden] -> warden_waiting
+[quest_available:collapsing_warden] -> warden_offer
+[quest_ready:collapsing_survey] -> survey_turn_in
+[quest_active:collapsing_survey] -> survey_waiting
+[quest_available:collapsing_survey] -> survey_offer
+[quest_ready:collapsing_welcome] -> welcome_turn_in
+[quest_active:collapsing_welcome] -> welcome_waiting
+[quest_available:collapsing_welcome] -> welcome_offer
+[quest_done:collapsing_warden] -> after_warden
+Rafe: The Waystone's lit and the walls are holding. That's a good day on The Collapsing Floors.
+-> menu
+== welcome_offer
+Rafe: Another climber, still standing. I'm Rafe Brace, shorer.
+Rafe: This is The Collapsing Floors, $name. A floor falling apart, slowly, beneath your feet.
+Rafe: Meet Pim, mason, in camp. Then go and look at The Sinking Quarter, east of here. Only look.
+* I'll do both. -> end {start_quest:collapsing_welcome}
+* Later. -> end
+== welcome_waiting
+Rafe: Pim is in camp, The Sinking Quarter is east. Come back when you've seen both.
+== welcome_turn_in
+Rafe: So you've seen The Sinking Quarter. Now you know what we're up against.
+{complete_quest:collapsing_welcome}
+Rafe: Take these. Pim will want your help, and pays fairly.
+== survey_offer
+Rafe: Now I want the whole floor mapped.
+Rafe: West lies The Last Cistern. Find it. Then climb The North Road north to The Last Pillar and look at The Eighty-Second Gate's seal.
+* I'll go. -> end {start_quest:collapsing_survey}
+* Not yet. -> end
+== survey_waiting
+Rafe: The Last Cistern to the west, then north to The Last Pillar. Look at the seal and come back.
+== survey_turn_in
+Rafe: The gate is on a piece of floor that's already falling. I thought so.
+{complete_quest:collapsing_survey}
+{set_flag:eighty_second_gate_unsealed}
+Rafe: Binding Mortar along the cracks. The floor holds, just long enough to cross. Stand back.
+-> warden_offer
+== warden_offer
+Rafe: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:collapsing_warden}
+* Give me a moment. -> end
+== warden_waiting
+Rafe: The Eighty-Second Gate is open. The Falling Hall is beyond it. Come back.
+-> menu
+== warden_turn_in
+Rafe: You came back. The whole floor felt The Crumbler fall.
+{complete_quest:collapsing_warden}
+Rafe: Take the sigil. Floor Eighty-Three is open above The Last Pillar.
+== after_warden
+Rafe: Floor Eighty-Three is open above The Last Pillar. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Rafe: The Spire's eighty-second floor. The Sinking Quarter east, The Last Cistern west, The Last Pillar north.
+Rafe: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

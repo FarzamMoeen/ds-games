@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "dorian"
+lines = "== start
+[quest_ready:lumenforge_warden] -> warden_turn_in
+[quest_active:lumenforge_warden] -> warden_waiting
+[quest_available:lumenforge_warden] -> warden_offer
+[quest_ready:lumenforge_survey] -> survey_turn_in
+[quest_active:lumenforge_survey] -> survey_waiting
+[quest_available:lumenforge_survey] -> survey_offer
+[quest_ready:lumenforge_welcome] -> welcome_turn_in
+[quest_active:lumenforge_welcome] -> welcome_waiting
+[quest_available:lumenforge_welcome] -> welcome_offer
+[quest_done:lumenforge_warden] -> after_warden
+Dorian: The Waystone's lit and the walls are holding. That's a good day on The Lumen Forge Office.
+-> menu
+== welcome_offer
+Dorian: Another climber, still standing. I'm Dorian Keys, former tester.
+Dorian: This is the Lumen Forge, $name. The studio. Desks, whiteboards, a coffee machine. Whoever made the Spire made it here. They all left one evening and never came back.
+Dorian: Meet Marisol, vending machine keeper, in camp. Then go and look at The Empty Desks, east of here. Only look.
+* I'll do both. -> end {start_quest:lumenforge_welcome}
+* Later. -> end
+== welcome_waiting
+Dorian: Marisol is in camp, The Empty Desks is east. Come back when you've seen both.
+== welcome_turn_in
+Dorian: So you've seen The Empty Desks. Now you know what we're up against.
+{complete_quest:lumenforge_welcome}
+Dorian: Take these. Marisol will want your help, and pays fairly.
+== survey_offer
+Dorian: Now I want the whole floor mapped.
+Dorian: West lies The Break Room. Find it. Then climb The North Road north to The Server Room and look at The Sixty-Sixth Gate's seal.
+* I'll go. -> end {start_quest:lumenforge_survey}
+* Not yet. -> end
+== survey_waiting
+Dorian: The Break Room to the west, then north to The Server Room. Look at the seal and come back.
+== survey_turn_in
+Dorian: The server room is locked, and the badge reader wants a tester's report. I thought so.
+{complete_quest:lumenforge_survey}
+{set_flag:sixty_sixth_gate_unsealed}
+Dorian: Bug Reports fed into the reader. The system logs them, and a door opens for whoever filed them. Stand back.
+-> warden_offer
+== warden_offer
+Dorian: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:lumenforge_warden}
+* Give me a moment. -> end
+== warden_waiting
+Dorian: The Sixty-Sixth Gate is open. The Server Room is beyond it. Come back.
+-> menu
+== warden_turn_in
+Dorian: You came back. The whole floor felt The Last Build fall.
+{complete_quest:lumenforge_warden}
+Dorian: Take the sigil. Floor Sixty-Seven is open above The Server Room.
+== after_warden
+Dorian: Floor Sixty-Seven is open above the Server Room. Dorian says Corin's notes point further up. Much further. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Dorian: The Spire's sixty-sixth floor. The Empty Desks east, The Break Room west, The Server Room north.
+Dorian: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

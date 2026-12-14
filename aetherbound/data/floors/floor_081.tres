@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 81
+display_name = "The Heaven's Gate Meadows"
+subtitle = "Meadows so bright they hurt to look at"
+scene_path = "res://scenes/world/floors/floor_081/floor_081.tscn"
+recommended_level = 82
+music_town = "heaven"
+music_wild = "heaven"
+ambience = "heaven"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 9, "cloudy": 1}
+loading_tips = PackedStringArray("Radiant Thralls come in groups. Keep your back to something solid.", "Halo Sentinels block often. Heavy blows and parries open them up.", "Benedict buys Golden Honeys. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Eighty-First Gate waits on The Pearly Arch, north of camp.")

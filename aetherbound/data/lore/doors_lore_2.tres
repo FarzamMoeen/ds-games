@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "doors_lore_2"
+title = "The Builders' Marker"
+location = "The Hall of a Thousand Doors"
+floor_number = 63
+text = "A brass marker half-buried at The Hall of a Thousand Doors: LUMEN FORGE · BIOME 63 · THE LABYRINTH OF DOORS.
+
+Underneath, someone has carved a lantern."

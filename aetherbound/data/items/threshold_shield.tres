@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "threshold_shield"
+display_name = "Threshold Shield"
+description = "A shield carried on The Keystone Approach."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.95, 0.9, 0.75, 1)
+weight = 6.5
+value = 4314
+required_level = 90
+max_stack = 1
+model_key = "rectangle"
+defense = 98.9
+vitality = 20

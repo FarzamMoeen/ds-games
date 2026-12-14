@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "fallen_lore_2"
+title = "The Field of Names"
+location = "The Field of Names"
+floor_number = 80
+text = "Rows of light stand in the Field of Names, each one a fallen climber, each one flickering a little.
+
+Some flicker in patterns. Sister Maud thinks they are trying to say thank you."

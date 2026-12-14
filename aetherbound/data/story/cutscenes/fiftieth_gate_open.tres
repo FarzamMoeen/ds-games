@@ -7,9 +7,9 @@ script = ExtResource("1_c")
 id = "fiftieth_gate_open"
 lines = "shot @player+0,3,4 -> @player+0,24,26 7.0 look @player+0,1.5,0 -> 0,300,-420
 say In the Halfway House, Mira laughs for the first time anyone can remember. Her outline is a little clearer than it was.
-say Overhead there is no new floor yet. Only scaffolding, and light, and the sound of something being built.
+say Overhead, the underside of Floor 51 catches the light.
 waitshot
-title FLOOR 50 CLEARED | The Spire is still being built
+title FLOOR 51 UNLOCKED | The climb goes on
 wait 2.5
-say Mira: That's as high as anyone's been, climber. Rest.
+say Mira: Back to the Waystone, climber. The way up is open.
 "

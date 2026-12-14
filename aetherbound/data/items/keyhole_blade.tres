@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "keyhole_blade"
+display_name = "Keyhole Blade"
+description = "A sword from Threshold, made for The Labyrinth of Doors."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.8, 0.75, 0.7, 1)
+weight = 2.9
+value = 2659
+required_level = 66
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 179.4
+strength = 14
+agility = 11

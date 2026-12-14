@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "silentcity_lore_3"
+title = "The Fifty-Sixth Seal"
+location = "The Bell Without a Clapper"
+floor_number = 56
+text = "Around the Fifty-Sixth Gate's arch: THE WARDEN SLEEPS UNTIL THE CLIMB REMEMBERS SILENT CITY OF ECHOES.
+
+The letters are worn smooth where hands have touched them. Climbers touch the seal for luck before they go through."

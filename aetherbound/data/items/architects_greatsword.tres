@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "architects_greatsword"
+display_name = "Architect's Greatsword"
+description = "A two-handed blade forged on Corin's Workshop. Heavy, and worth it."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(0.6, 0.75, 1.0, 1)
+weight = 7.8
+value = 4285
+required_level = 78
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 270.0
+strength = 18

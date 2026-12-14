@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "the_matrons_fire_axe"
+display_name = "The Matron's Fire-Axe"
+description = "The Magma Matron's own weapon, taken in The Magma Chamber."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(1.0, 0.5, 0.35, 1)
+weight = 8.0
+value = 7727
+required_level = 69
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 283.2
+strength = 20
+agility = 12

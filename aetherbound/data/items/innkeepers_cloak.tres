@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "innkeepers_cloak"
+display_name = "Innkeeper's Cloak"
+description = "Worn by the people of Lastlight Hollow."
+kind = 0
+slot = 4
+icon = "cape"
+icon_colour = Color(0.8, 0.78, 0.72, 1)
+weight = 1.6
+value = 3474
+required_level = 89
+max_stack = 1
+defense = 41.7
+endurance = 16
+agility = 12

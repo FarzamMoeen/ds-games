@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/sigil_of_the_fifty_first_gate.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Seam Hall"
+count = 1
+text = "Pass through the gate"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "seam_warden"
+count = 1
+text = "Defeat The Tailor, Warden of the Fifty-First Gate"
+
+[resource]
+script = ExtResource("1_q")
+id = "stitched_warden"
+title = "The Seam Hall"
+description = "The Fifty-First Gate is open. Beyond it waits The Tailor, Warden of the Fifty-First Gate. Go through and end it."
+giver_npc = "tamsk"
+giver_name = "Tamsk Needle"
+turn_in_npc = "tamsk"
+turn_in_text = "Report to Tamsk in camp"
+prerequisite = "stitched_survey"
+min_level = 57
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 20836
+reward_gold = 4184
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 3

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "blueprint_shield"
+display_name = "Blueprint Shield"
+description = "A shield carried on Corin's Workshop."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.6, 0.75, 1.0, 1)
+weight = 6.5
+value = 3519
+required_level = 77
+max_stack = 1
+model_key = "spike"
+defense = 85.9
+vitality = 17

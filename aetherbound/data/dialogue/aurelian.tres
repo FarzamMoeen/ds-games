@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "aurelian"
+lines = "== start
+[quest_ready:ashcathedral_warden] -> warden_turn_in
+[quest_active:ashcathedral_warden] -> warden_waiting
+[quest_available:ashcathedral_warden] -> warden_offer
+[quest_ready:ashcathedral_survey] -> survey_turn_in
+[quest_active:ashcathedral_survey] -> survey_waiting
+[quest_available:ashcathedral_survey] -> survey_offer
+[quest_ready:ashcathedral_welcome] -> welcome_turn_in
+[quest_active:ashcathedral_welcome] -> welcome_waiting
+[quest_available:ashcathedral_welcome] -> welcome_offer
+[quest_done:ashcathedral_warden] -> after_warden
+Aurelian: The Waystone's lit and the walls are holding. That's a good day on The Ash Cathedral.
+-> menu
+== welcome_offer
+Aurelian: Another climber, still standing. I'm Brother Aurelian, ash priest.
+Aurelian: This is The Ash Cathedral, $name. A cathedral that burned, and keeps burning.
+Aurelian: Meet Lisette, candle seller, in camp. Then go and look at The Burning Nave, east of here. Only look.
+* I'll do both. -> end {start_quest:ashcathedral_welcome}
+* Later. -> end
+== welcome_waiting
+Aurelian: Lisette is in camp, The Burning Nave is east. Come back when you've seen both.
+== welcome_turn_in
+Aurelian: So you've seen The Burning Nave. Now you know what we're up against.
+{complete_quest:ashcathedral_welcome}
+Aurelian: Take these. Lisette will want your help, and pays fairly.
+== survey_offer
+Aurelian: Now I want the whole floor mapped.
+Aurelian: West lies The Font of Ash. Find it. Then climb The North Road north to The Charred Spire and look at The Fifty-Ninth Gate's seal.
+* I'll go. -> end {start_quest:ashcathedral_survey}
+* Not yet. -> end
+== survey_waiting
+Aurelian: The Font of Ash to the west, then north to The Charred Spire. Look at the seal and come back.
+== survey_turn_in
+Aurelian: The seal is buried in burning ash. I thought so.
+{complete_quest:ashcathedral_survey}
+{set_flag:fifty_ninth_gate_unsealed}
+Aurelian: Holy Ash scattered on the fire. It knows its own, and lets the flames sink. Stand back.
+-> warden_offer
+== warden_offer
+Aurelian: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:ashcathedral_warden}
+* Give me a moment. -> end
+== warden_waiting
+Aurelian: The Fifty-Ninth Gate is open. The Ash Choir is beyond it. Come back.
+-> menu
+== warden_turn_in
+Aurelian: You came back. The whole floor felt The Bishop of Cinders fall.
+{complete_quest:ashcathedral_warden}
+Aurelian: Take the sigil. Floor Sixty is open above The Charred Spire.
+== after_warden
+Aurelian: Floor Sixty is open above The Charred Spire. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Aurelian: The Spire's fifty-ninth floor. The Burning Nave east, The Font of Ash west, The Charred Spire north.
+Aurelian: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

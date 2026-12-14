@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "ewan"
+lines = "== start
+[quest_ready:breach_warden] -> warden_turn_in
+[quest_active:breach_warden] -> warden_waiting
+[quest_available:breach_warden] -> warden_offer
+[quest_ready:breach_survey] -> survey_turn_in
+[quest_active:breach_survey] -> survey_waiting
+[quest_available:breach_survey] -> survey_offer
+[quest_ready:breach_welcome] -> welcome_turn_in
+[quest_active:breach_welcome] -> welcome_waiting
+[quest_available:breach_welcome] -> welcome_offer
+[quest_done:breach_warden] -> after_warden
+Ewan: The Waystone's lit and the walls are holding. That's a good day on The Undercurrent Breach.
+-> menu
+== welcome_offer
+Ewan: Another climber, still standing. I'm Captain Ewan Sorrel, lanternbearer captain.
+Ewan: This is the Breach, $name. The Undercurrent came up through the floor here. We hold the line. That's all we can do, until someone goes through and closes it.
+Ewan: Meet Hettie, breach quartermaster, in camp. Then go and look at The Fault, east of here. Only look.
+* I'll do both. -> end {start_quest:breach_welcome}
+* Later. -> end
+== welcome_waiting
+Ewan: Hettie is in camp, The Fault is east. Come back when you've seen both.
+== welcome_turn_in
+Ewan: So you've seen The Fault. Now you know what we're up against.
+{complete_quest:breach_welcome}
+Ewan: Take these. Hettie will want your help, and pays fairly.
+== survey_offer
+Ewan: Now I want the whole floor mapped.
+Ewan: West lies The Drowned Watch. Find it. Then climb The North Road north to The Wound and look at The Sixtieth Gate's seal.
+* I'll go. -> end {start_quest:breach_survey}
+* Not yet. -> end
+== survey_waiting
+Ewan: The Drowned Watch to the west, then north to The Wound. Look at the seal and come back.
+== survey_turn_in
+Ewan: The seal is the only thing holding the breach shut, and the Undercurrent is pushing from the other side. I thought so.
+{complete_quest:breach_survey}
+{set_flag:sixtieth_gate_unsealed}
+Ewan: Breach Shards turned against it. Its own cold seals the crack while we go through to close it properly. Stand back.
+-> warden_offer
+== warden_offer
+Ewan: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:breach_warden}
+* Give me a moment. -> end
+== warden_waiting
+Ewan: The Sixtieth Gate is open. The Breach is beyond it. Come back.
+-> menu
+== warden_turn_in
+Ewan: You came back. The whole floor felt The Breach fall.
+{complete_quest:breach_warden}
+Ewan: Take the sigil. Floor Sixty-One is open above The Wound.
+== after_warden
+Ewan: Floor Sixty-One is open above the Wound. The breach is closed. For now. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Ewan: The Spire's sixtieth floor. The Fault east, The Drowned Watch west, The Wound north.
+Ewan: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

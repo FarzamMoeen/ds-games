@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "gem"
+lines = "== start
+[quest_ready:crystalsea_hunt] -> hunt_turn_in
+[quest_active:crystalsea_hunt] -> hunt_waiting
+[quest_available:crystalsea_hunt] -> hunt_offer
+[quest_active:crystalsea_welcome, !flag:met_gem] -> first_meet
+Gem: Stores are open. Gold or Sea Crystals, I take both.
+-> menu
+== first_meet
+{set_flag:met_gem}
+Gem: Coralie sent you. Gem Hollis, crystal cutter. Whatever you need on The Crystal Sea, I've got it or I can get it.
+-> menu
+== hunt_offer
+Gem: Crystalline Sailors haunt The Frozen Breakers, and Frozen Wave Sentinels guard them. They carry Sea Crystals, and I need them.
+Gem: Break six Crystalline Sailors and two Frozen Wave Sentinels, and bring me four Sea Crystals.
+* Consider it done. -> end {start_quest:crystalsea_hunt}
+* Not today. -> end
+== hunt_waiting
+Gem: Six Crystalline Sailors, two Frozen Wave Sentinels, four Sea Crystals. The Frozen Breakers is east.
+== hunt_turn_in
+Gem: Sea Crystals, and good ones. Hand them over.
+{complete_quest:crystalsea_hunt}
+Gem: That blade's the best I've made this season. Coralie was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "release_candidate"
+display_name = "Release Candidate"
+description = "Taken from The Last Build, Warden of the Sixty-Sixth Gate."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.75, 0.85, 1.0, 1)
+weight = 3.0
+value = 7321
+required_level = 71
+max_stack = 1
+model_key = "spike"
+defense = 89.2
+vitality = 20
+max_health = 301

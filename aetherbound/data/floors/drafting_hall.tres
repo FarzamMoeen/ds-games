@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 75
+display_name = "The Drafting Hall"
+subtitle = "Beyond the Seventy-Fifth Gate"
+scene_path = "res://scenes/world/dungeon/drafting_hall.tscn"
+recommended_level = 80
+music_town = "dungeon"
+music_wild = "dungeon"
+ambience = "dungeon"
+footsteps = "stone"
+outdoors = false
+weather_weights = {"clear": 1}
+loading_tips = PackedStringArray("The False Architect grows stronger as the fight goes on: three phases, faster each time.", "Rings on the floor mean a ground attack. Roll out of the red.", "The False Architect calls Unfinished Drafts in every phase. Clear them or keep moving.", "Stepping back onto the threshold makes the warden reset. Use it to catch your breath, at the cost of the fight.")

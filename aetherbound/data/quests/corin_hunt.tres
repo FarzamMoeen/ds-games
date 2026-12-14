@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/draftsmans_blade.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 0
+target = "draft_thrall"
+count = 6
+text = "Break Unfinished Drafts"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "blueprint_sentinel"
+count = 2
+text = "Bring down Blueprint Sentinels"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 1
+target = "design_note"
+count = 4
+text = "Gather Design Notes"
+
+[resource]
+script = ExtResource("1_q")
+id = "corin_hunt"
+title = "Design Notes for Pell"
+description = "Corin's notes are everywhere: the Unfinished Drafts carry them, and the Blueprint Sentinels guard them. He needs them back. Bring me four."
+giver_npc = "hollis2"
+giver_name = "Pell Ashby"
+turn_in_npc = "hollis2"
+turn_in_text = "Return to Pell"
+prerequisite = "corin_welcome"
+min_level = 77
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 20930
+reward_gold = 2679
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 2

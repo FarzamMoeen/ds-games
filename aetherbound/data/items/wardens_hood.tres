@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "wardens_hood"
+display_name = "Warden's Hood"
+description = "Worn by the people of Gaolwatch."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.6, 0.5, 0.85, 1)
+weight = 1.6
+value = 3341
+required_level = 86
+max_stack = 1
+defense = 63.1
+endurance = 16
+agility = 11

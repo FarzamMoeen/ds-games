@@ -134,14 +134,14 @@ aetherbound/
 │       │                      cinder_forge.tscn (Korrath's arena, beyond the Second Gate),
 │       │                      and one boss arena per floor from Floor 3 (briar_throne … echo_hall)
 │       └── floors/            floor_001/floor_001.tscn, floor_002/floor_002.tscn (the Ironvein Highlands),
-│                              floor_003 … floor_050 (generated; see tools/make_floors.py)
+│                              floor_003 … floor_090 (generated; see tools/make_floors.py)
 ├── tests/                     smoke_test (movement/world), flow_test (menu→floor→title), combat_test, rpg_test, world_test, boss_test, story_test, save_test, expansion_test, net_test, forge_test, floors_test,
 │                              shared_test (+ shared_client, run as a second process), polish_test, ascent_test;
 │                              floor_manifest.json (written by make_floors.py: the ids the floor tests need)
 ├── tools/                     make_audio.py (synthesises every sound), make_floor2.py (writes Floor 2's scene and data),
 │                              floorgen.py (writes a whole floor from one description), make_floors.py (every floor from 3:
 │                              Floors 3–5 from make_floors_3_5.py, Floors 6 up from themes),
-│                              themes_21_50.py (the themes for Floors 21–50)
+│                              themes_21_50.py, themes_51_90.py (the themes for Floors 21–90)
 └── docs/                      this file, MILESTONES.md
 ```
 
@@ -697,7 +697,7 @@ The `SaveManager` autoload owns three slots: `user://saves/slot_1.json` … `slo
 | 13 | Polish | ✅ Button prompts drawn as icons for keyboard, mouse, Xbox, PlayStation and Nintendo (HUD, dialogue, cutscenes, character menu, shop), and the hardcore Memorial on the title screen |
 | 14 | Floors 6–20 | ✅ Themed floor generator, Floors 6–20 from the story bible (landmark boss on Floor 10), snow, seven new music and ambience pairs, a scrolling Waystone list, every floor tested |
 | 15 | Floors 21–50 | ✅ Three more bands of themes, the Floor 25 betrayal (Varek Holt) and the Floor 50 revelation (Mira), six new music and ambience pairs |
-| 16 | Floors 51–90 | Four more bands |
+| 16 | Floors 51–90 | ✅ Four more bands; landmarks 60 (the breach), 66 (the Lumen Forge office), 75 (Corin found), 80 (the Floor of the Fallen), 88 (the Last Town); five new music and ambience pairs |
 | 17 | Floors 91–100 | The trial floors, the Keystone ending, and a balance pass from level 1 to 100 |
 
 ---

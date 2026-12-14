@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 77
+display_name = "The Citadel of Guilds"
+subtitle = "Where every guild in the Spire keeps a hall"
+scene_path = "res://scenes/world/floors/floor_077/floor_077.tscn"
+recommended_level = 78
+music_town = "kingdom"
+music_wild = "kingdom"
+ambience = "kingdom"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 5, "cloudy": 3, "rain": 2}
+loading_tips = PackedStringArray("Guildless Thralls come in groups. Keep your back to something solid.", "Charter Sentinels block often. Heavy blows and parries open them up.", "Aldo buys Guild Charters. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Seventy-Seventh Gate waits on The Council Tower, north of camp.")

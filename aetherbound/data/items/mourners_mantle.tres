@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "mourners_mantle"
+display_name = "Mourner's Mantle"
+description = "Worn by the people of The Vigil."
+kind = 0
+slot = 4
+icon = "cape"
+icon_colour = Color(0.8, 0.82, 1.0, 1)
+weight = 1.6
+value = 3123
+required_level = 82
+max_stack = 1
+defense = 38.7
+endurance = 15
+agility = 11

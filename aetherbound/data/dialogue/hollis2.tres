@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "hollis2"
+lines = "== start
+[quest_ready:corin_hunt] -> hunt_turn_in
+[quest_active:corin_hunt] -> hunt_waiting
+[quest_available:corin_hunt] -> hunt_offer
+[quest_active:corin_welcome, !flag:met_hollis2] -> first_meet
+Pell: Stores are open. Gold or Design Notes, I take both.
+-> menu
+== first_meet
+{set_flag:met_hollis2}
+Pell: Corin sent you. Pell Ashby, lanternbearer scout. Whatever you need on Corin's Workshop, I've got it or I can get it.
+-> menu
+== hunt_offer
+Pell: Corin's notes are everywhere: the Unfinished Drafts carry them, and the Blueprint Sentinels guard them. He needs them back. Bring me four.
+Pell: Break six Unfinished Drafts and two Blueprint Sentinels, and bring me four Design Notes.
+* Consider it done. -> end {start_quest:corin_hunt}
+* Not today. -> end
+== hunt_waiting
+Pell: Six Unfinished Drafts, two Blueprint Sentinels, four Design Notes. The Blueprint Fields is east.
+== hunt_turn_in
+Pell: Design Notes, and good ones. Hand them over.
+{complete_quest:corin_hunt}
+Pell: That blade's the best I've made this season. Corin was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

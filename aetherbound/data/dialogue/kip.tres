@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "kip"
+lines = "== start
+[quest_ready:gravity_warden] -> warden_turn_in
+[quest_active:gravity_warden] -> warden_waiting
+[quest_available:gravity_warden] -> warden_offer
+[quest_ready:gravity_survey] -> survey_turn_in
+[quest_active:gravity_survey] -> survey_waiting
+[quest_available:gravity_survey] -> survey_offer
+[quest_ready:gravity_welcome] -> welcome_turn_in
+[quest_active:gravity_welcome] -> welcome_waiting
+[quest_available:gravity_welcome] -> welcome_offer
+[quest_done:gravity_warden] -> after_warden
+Kip: The Waystone's lit and the walls are holding. That's a good day on The Gravity Islands.
+-> menu
+== welcome_offer
+Kip: Another climber, still standing. I'm Kip Tether, anchor keeper.
+Kip: This is The Gravity Islands, $name. Islands that fall upwards.
+Kip: Meet Magnus, ballast seller, in camp. Then go and look at The Drifting Rocks, east of here. Only look.
+* I'll do both. -> end {start_quest:gravity_welcome}
+* Later. -> end
+== welcome_waiting
+Kip: Magnus is in camp, The Drifting Rocks is east. Come back when you've seen both.
+== welcome_turn_in
+Kip: So you've seen The Drifting Rocks. Now you know what we're up against.
+{complete_quest:gravity_welcome}
+Kip: Take these. Magnus will want your help, and pays fairly.
+== survey_offer
+Kip: Now I want the whole floor mapped.
+Kip: West lies The Upfall. Find it. Then climb The North Road north to The Pinned Crown and look at The Fifty-Second Gate's seal.
+* I'll go. -> end {start_quest:gravity_survey}
+* Not yet. -> end
+== survey_waiting
+Kip: The Upfall to the west, then north to The Pinned Crown. Look at the seal and come back.
+== survey_turn_in
+Kip: The seal floats up out of reach every time anyone comes near. I thought so.
+{complete_quest:gravity_survey}
+{set_flag:fifty_second_gate_unsealed}
+Kip: Lodestones chained to the seal. Heavy enough, it stays down. Stand back.
+-> warden_offer
+== warden_offer
+Kip: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:gravity_warden}
+* Give me a moment. -> end
+== warden_waiting
+Kip: The Fifty-Second Gate is open. The Weightless Hall is beyond it. Come back.
+-> menu
+== warden_turn_in
+Kip: You came back. The whole floor felt Graviton fall.
+{complete_quest:gravity_warden}
+Kip: Take the sigil. Floor Fifty-Three is open above The Pinned Crown.
+== after_warden
+Kip: Floor Fifty-Three is open above The Pinned Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Kip: The Spire's fifty-second floor. The Drifting Rocks east, The Upfall west, The Pinned Crown north.
+Kip: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "the_tidelords_trident_axe"
+display_name = "The Tidelord's Trident-Axe"
+description = "The Tidelord's own weapon, taken in The Flooded Hall."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(0.6, 0.8, 0.9, 1)
+weight = 8.0
+value = 8118
+required_level = 72
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 293.0
+strength = 20
+agility = 13

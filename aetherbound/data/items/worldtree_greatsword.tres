@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "worldtree_greatsword"
+display_name = "Worldtree Greatsword"
+description = "A two-handed blade forged on The World-Tree Roots. Heavy, and worth it."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(0.55, 0.65, 0.4, 1)
+weight = 7.8
+value = 4474
+required_level = 80
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 278.2
+strength = 18

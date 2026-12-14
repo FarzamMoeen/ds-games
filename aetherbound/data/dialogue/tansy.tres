@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "tansy"
+lines = "== start
+[quest_ready:beastkingdom_hunt] -> hunt_turn_in
+[quest_active:beastkingdom_hunt] -> hunt_waiting
+[quest_available:beastkingdom_hunt] -> hunt_offer
+[quest_active:beastkingdom_welcome, !flag:met_tansy] -> first_meet
+Tansy: Stores are open. Gold or Royal Pelts, I take both.
+-> menu
+== first_meet
+{set_flag:met_tansy}
+Tansy: Brock sent you. Tansy Hare, hare merchant. Whatever you need on The Beast Kingdom, I've got it or I can get it.
+-> menu
+== hunt_offer
+Tansy: Wolfguard Thralls haunt The Den Woods, and Bearguard Sentinels guard them. They carry Royal Pelts, and I need them.
+Tansy: Break six Wolfguard Thralls and two Bearguard Sentinels, and bring me four Royal Pelts.
+* Consider it done. -> end {start_quest:beastkingdom_hunt}
+* Not today. -> end
+== hunt_waiting
+Tansy: Six Wolfguard Thralls, two Bearguard Sentinels, four Royal Pelts. The Den Woods is east.
+== hunt_turn_in
+Tansy: Royal Pelts, and good ones. Hand them over.
+{complete_quest:beastkingdom_hunt}
+Tansy: That blade's the best I've made this season. Brock was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

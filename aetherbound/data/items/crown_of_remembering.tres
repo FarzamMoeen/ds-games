@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "crown_of_remembering"
+display_name = "Crown of Remembering"
+description = "Taken from The Storm of Memories, Warden of the Eighty-Ninth Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.78, 0.82, 1.0, 1)
+weight = 3.0
+value = 10187
+required_level = 91
+max_stack = 1
+defense = 74.7
+vitality = 26
+max_health = 388

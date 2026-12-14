@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 66
+display_name = "The Lumen Forge Office"
+subtitle = "The studio that built the Spire, or what's left of it"
+scene_path = "res://scenes/world/floors/floor_066/floor_066.tscn"
+recommended_level = 69
+music_town = "machine"
+music_wild = "machine"
+ambience = "machine"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 4, "cloudy": 4, "mist": 2}
+loading_tips = PackedStringArray("Crunch Thralls come in groups. Keep your back to something solid.", "Deadline Sentinels block often. Heavy blows and parries open them up.", "Marisol buys Bug Reports. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Sixty-Sixth Gate waits on The Server Room, north of camp.")

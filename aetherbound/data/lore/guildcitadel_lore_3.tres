@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "guildcitadel_lore_3"
+title = "The Seventy-Seventh Seal"
+location = "The Council Tower"
+floor_number = 77
+text = "Around the Seventy-Seventh Gate's arch: THE WARDEN SLEEPS UNTIL THE CLIMB REMEMBERS CITADEL OF GUILDS.
+
+The letters are worn smooth where hands have touched them. Climbers touch the seal for luck before they go through."

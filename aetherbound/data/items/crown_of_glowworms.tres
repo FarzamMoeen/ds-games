@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "crown_of_glowworms"
+display_name = "Crown of Glowworms"
+description = "Taken from The Pale One, Warden of the Seventy-Fourth Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.8, 0.95, 0.85, 1)
+weight = 3.0
+value = 8293
+required_level = 78
+max_stack = 1
+defense = 64.8
+vitality = 22
+max_health = 331

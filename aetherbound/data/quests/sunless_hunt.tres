@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/glowfang.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 0
+target = "pale_thrall"
+count = 6
+text = "Break Pale Thralls"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "vine_horror_sentinel"
+count = 2
+text = "Bring down Vine Horrors"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 1
+target = "glow_worm"
+count = 4
+text = "Gather Glowworm Jars"
+
+[resource]
+script = ExtResource("1_q")
+id = "sunless_hunt"
+title = "Glowworm Jars for Lumi"
+description = "Pale Thralls haunt The Pale Groves, and Vine Horrors guard them. They carry Glowworm Jars, and I need them."
+giver_npc = "lumi"
+giver_name = "Lumi Spark"
+turn_in_npc = "lumi"
+turn_in_text = "Return to Lumi"
+prerequisite = "sunless_welcome"
+min_level = 76
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 20576
+reward_gold = 2649
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 2

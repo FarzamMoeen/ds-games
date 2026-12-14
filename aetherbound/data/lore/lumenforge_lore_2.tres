@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "lumenforge_lore_2"
+title = "Corin's Desk"
+location = "The Empty Desks"
+floor_number = 66
+text = "A desk with a name plate, CORIN ASHVALE · LEAD DESIGN, and a coffee cup gone to dust. A sticky note on the monitor: IF THE TESTERS DON'T WAKE, IT'S NOT A BUG. IT'S THE THING UNDER LUMEN.
+
+The note is dated a year before the Spire opened."

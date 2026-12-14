@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "coralie"
+lines = "== start
+[quest_ready:crystalsea_warden] -> warden_turn_in
+[quest_active:crystalsea_warden] -> warden_waiting
+[quest_available:crystalsea_warden] -> warden_offer
+[quest_ready:crystalsea_survey] -> survey_turn_in
+[quest_active:crystalsea_survey] -> survey_waiting
+[quest_available:crystalsea_survey] -> survey_offer
+[quest_ready:crystalsea_welcome] -> welcome_turn_in
+[quest_active:crystalsea_welcome] -> welcome_waiting
+[quest_available:crystalsea_welcome] -> welcome_offer
+[quest_done:crystalsea_warden] -> after_warden
+Coralie: The Waystone's lit and the walls are holding. That's a good day on The Crystal Sea.
+-> menu
+== welcome_offer
+Coralie: Another climber, still standing. I'm Coralie Wake, crystal pilot.
+Coralie: This is The Crystal Sea, $name. A sea frozen into crystal mid-wave.
+Coralie: Meet Gem, crystal cutter, in camp. Then go and look at The Frozen Breakers, east of here. Only look.
+* I'll do both. -> end {start_quest:crystalsea_welcome}
+* Later. -> end
+== welcome_waiting
+Coralie: Gem is in camp, The Frozen Breakers is east. Come back when you've seen both.
+== welcome_turn_in
+Coralie: So you've seen The Frozen Breakers. Now you know what we're up against.
+{complete_quest:crystalsea_welcome}
+Coralie: Take these. Gem will want your help, and pays fairly.
+== survey_offer
+Coralie: Now I want the whole floor mapped.
+Coralie: West lies The Living Pool. Find it. Then climb The North Road north to The Crest and look at The Fifty-Seventh Gate's seal.
+* I'll go. -> end {start_quest:crystalsea_survey}
+* Not yet. -> end
+== survey_waiting
+Coralie: The Living Pool to the west, then north to The Crest. Look at the seal and come back.
+== survey_turn_in
+Coralie: The seal is inside the frozen wave. I thought so.
+{complete_quest:crystalsea_survey}
+{set_flag:fifty_seventh_gate_unsealed}
+Coralie: Sea Crystals set ringing. The wave remembers being water, for a moment. Stand back.
+-> warden_offer
+== warden_offer
+Coralie: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:crystalsea_warden}
+* Give me a moment. -> end
+== warden_waiting
+Coralie: The Fifty-Seventh Gate is open. The Crystal Deep is beyond it. Come back.
+-> menu
+== warden_turn_in
+Coralie: You came back. The whole floor felt Tidecrystal fall.
+{complete_quest:crystalsea_warden}
+Coralie: Take the sigil. Floor Fifty-Eight is open above The Crest.
+== after_warden
+Coralie: Floor Fifty-Eight is open above The Crest. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Coralie: The Spire's fifty-seventh floor. The Frozen Breakers east, The Living Pool west, The Crest north.
+Coralie: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

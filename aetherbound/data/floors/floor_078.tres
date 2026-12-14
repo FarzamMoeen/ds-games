@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 78
+display_name = "The World-Tree Roots"
+subtitle = "The roots of a tree that holds up every floor"
+scene_path = "res://scenes/world/floors/floor_078/floor_078.tscn"
+recommended_level = 79
+music_town = "thornwild"
+music_wild = "thornwild"
+ambience = "thornwild"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 3, "mist": 4, "rain": 3}
+loading_tips = PackedStringArray("Rootborn Thralls come in groups. Keep your back to something solid.", "Root Sentinels block often. Heavy blows and parries open them up.", "Burl buys World Saps. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Seventy-Eighth Gate waits on The Trunk, north of camp.")

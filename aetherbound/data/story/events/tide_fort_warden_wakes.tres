@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StoryEvent" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/story_event.gd" id="1_e"]
+[ext_resource type="Resource" path="res://data/story/cutscenes/tide_fort_warden_wakes.tres" id="2_c"]
+
+[resource]
+script = ExtResource("1_e")
+id = "tide_fort_warden_wakes"
+scene_key = "flood_hall"
+requires_flags = PackedStringArray()
+blocks_flags = PackedStringArray("boss:tide_fort_warden")
+priority = 30
+delay = 0.6
+cutscene = ExtResource("2_c")

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "bram"
+lines = "== start
+[quest_ready:silentcity_hunt] -> hunt_turn_in
+[quest_active:silentcity_hunt] -> hunt_waiting
+[quest_available:silentcity_hunt] -> hunt_offer
+[quest_active:silentcity_welcome, !flag:met_bram] -> first_meet
+Bram: Stores are open. Gold or Caught Words, I take both.
+-> menu
+== first_meet
+{set_flag:met_bram}
+Bram: Quill sent you. Bram Whisper, sign-seller. Whatever you need on The Silent City of Echoes, I've got it or I can get it.
+-> menu
+== hunt_offer
+Bram: Hushed Thralls haunt The Avenue of Whispers, and Echoguard Sentinels guard them. They carry Caught Words, and I need them.
+Bram: Break six Hushed Thralls and two Echoguard Sentinels, and bring me four Caught Words.
+* Consider it done. -> end {start_quest:silentcity_hunt}
+* Not today. -> end
+== hunt_waiting
+Bram: Six Hushed Thralls, two Echoguard Sentinels, four Caught Words. The Avenue of Whispers is east.
+== hunt_turn_in
+Bram: Caught Words, and good ones. Hand them over.
+{complete_quest:silentcity_hunt}
+Bram: That blade's the best I've made this season. Quill was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "marina"
+lines = "== start
+[quest_ready:glassocean_warden] -> warden_turn_in
+[quest_active:glassocean_warden] -> warden_waiting
+[quest_available:glassocean_warden] -> warden_offer
+[quest_ready:glassocean_survey] -> survey_turn_in
+[quest_active:glassocean_survey] -> survey_waiting
+[quest_available:glassocean_survey] -> survey_offer
+[quest_ready:glassocean_welcome] -> welcome_turn_in
+[quest_active:glassocean_welcome] -> welcome_waiting
+[quest_available:glassocean_welcome] -> welcome_offer
+[quest_done:glassocean_warden] -> after_warden
+Marina: The Waystone's lit and the walls are holding. That's a good day on The Ocean of Glass.
+-> menu
+== welcome_offer
+Marina: Another climber, still standing. I'm Marina Clearwater, glass pilot.
+Marina: This is The Ocean of Glass, $name. A sea of glass that reflects the whole Spire.
+Marina: Meet Vitrio, glass diver, in camp. Then go and look at The Shard Reef, east of here. Only look.
+* I'll do both. -> end {start_quest:glassocean_welcome}
+* Later. -> end
+== welcome_waiting
+Marina: Vitrio is in camp, The Shard Reef is east. Come back when you've seen both.
+== welcome_turn_in
+Marina: So you've seen The Shard Reef. Now you know what we're up against.
+{complete_quest:glassocean_welcome}
+Marina: Take these. Vitrio will want your help, and pays fairly.
+== survey_offer
+Marina: Now I want the whole floor mapped.
+Marina: West lies The Clear Deep. Find it. Then climb The North Road north to The Glass Spire and look at The Eighty-Seventh Gate's seal.
+* I'll go. -> end {start_quest:glassocean_survey}
+* Not yet. -> end
+== survey_waiting
+Marina: The Clear Deep to the west, then north to The Glass Spire. Look at the seal and come back.
+== survey_turn_in
+Marina: The seal is reflected in the glass, and the reflection is the one that's locked. I thought so.
+{complete_quest:glassocean_survey}
+{set_flag:eighty_seventh_gate_unsealed}
+Marina: Ocean Lenses held over the reflection. Through them, the real seal can be found. Stand back.
+-> warden_offer
+== warden_offer
+Marina: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:glassocean_warden}
+* Give me a moment. -> end
+== warden_waiting
+Marina: The Eighty-Seventh Gate is open. The Glass Deep is beyond it. Come back.
+-> menu
+== warden_turn_in
+Marina: You came back. The whole floor felt The Reflection of the Spire fall.
+{complete_quest:glassocean_warden}
+Marina: Take the sigil. Floor Eighty-Eight is open above The Glass Spire.
+== after_warden
+Marina: Floor Eighty-Eight is open above The Glass Spire. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Marina: The Spire's eighty-seventh floor. The Shard Reef east, The Clear Deep west, The Glass Spire north.
+Marina: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

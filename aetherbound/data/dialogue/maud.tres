@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "maud"
+lines = "== start
+[quest_ready:fallen_warden] -> warden_turn_in
+[quest_active:fallen_warden] -> warden_waiting
+[quest_available:fallen_warden] -> warden_offer
+[quest_ready:fallen_survey] -> survey_turn_in
+[quest_active:fallen_survey] -> survey_waiting
+[quest_available:fallen_survey] -> survey_offer
+[quest_ready:fallen_welcome] -> welcome_turn_in
+[quest_active:fallen_welcome] -> welcome_waiting
+[quest_available:fallen_welcome] -> welcome_offer
+[quest_done:fallen_warden] -> after_warden
+Maud: The Waystone's lit and the walls are holding. That's a good day on The Floor of the Fallen.
+-> menu
+== welcome_offer
+Maud: Another climber, still standing. I'm Sister Maud, keeper of the vigil.
+Maud: This is the Floor of the Fallen, $name. Every climber who fell, anywhere in the Spire, comes here as an echo. We keep the vigil. Brother Hale's book ends here; the names don't.
+Maud: Meet Ansel, lantern maker, in camp. Then go and look at The Field of Names, east of here. Only look.
+* I'll do both. -> end {start_quest:fallen_welcome}
+* Later. -> end
+== welcome_waiting
+Maud: Ansel is in camp, The Field of Names is east. Come back when you've seen both.
+== welcome_turn_in
+Maud: So you've seen The Field of Names. Now you know what we're up against.
+{complete_quest:fallen_welcome}
+Maud: Take these. Ansel will want your help, and pays fairly.
+== survey_offer
+Maud: Now I want the whole floor mapped.
+Maud: West lies The Lantern Mere. Find it. Then climb The North Road north to The Vigil Crown and look at The Eightieth Gate's seal.
+* I'll go. -> end {start_quest:fallen_survey}
+* Not yet. -> end
+== survey_waiting
+Maud: The Lantern Mere to the west, then north to The Vigil Crown. Look at the seal and come back.
+== survey_turn_in
+Maud: The seal is made of names, and it won't open while any of them are forgotten. I thought so.
+{complete_quest:fallen_survey}
+{set_flag:eightieth_gate_unsealed}
+Maud: Every Fallen Name read aloud and lit. When none are forgotten, the gate remembers how to open. Stand back.
+-> warden_offer
+== warden_offer
+Maud: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:fallen_warden}
+* Give me a moment. -> end
+== warden_waiting
+Maud: The Eightieth Gate is open. The Hall of the Fallen is beyond it. Come back.
+-> menu
+== warden_turn_in
+Maud: You came back. The whole floor felt The Fallen fall.
+{complete_quest:fallen_warden}
+Maud: Take the sigil. Floor Eighty-One is open above The Vigil Crown.
+== after_warden
+Maud: Floor Eighty-One is open above the Vigil. The fallen are behind you now. All of them. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Maud: The Spire's eightieth floor. The Field of Names east, The Lantern Mere west, The Vigil Crown north.
+Maud: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

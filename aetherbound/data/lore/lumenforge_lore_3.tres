@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "lumenforge_lore_3"
+title = "The Last Ticket"
+location = "The Server Room"
+floor_number = 66
+text = "A bug report on the server room door, never closed: TESTERS IN LUMEN NOT WAKING UP. SEVERITY: CRITICAL. ASSIGNED TO: CORIN.
+
+Status, written by hand underneath: GOING IN AFTER THEM."

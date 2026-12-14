@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "delphine"
+lines = "== start
+[quest_ready:trench_warden] -> warden_turn_in
+[quest_active:trench_warden] -> warden_waiting
+[quest_available:trench_warden] -> warden_offer
+[quest_ready:trench_survey] -> survey_turn_in
+[quest_active:trench_survey] -> survey_waiting
+[quest_available:trench_survey] -> survey_offer
+[quest_ready:trench_welcome] -> welcome_turn_in
+[quest_active:trench_welcome] -> welcome_waiting
+[quest_available:trench_welcome] -> welcome_offer
+[quest_done:trench_warden] -> after_warden
+Delphine: The Waystone's lit and the walls are holding. That's a good day on The Abyssal Trench.
+-> menu
+== welcome_offer
+Delphine: Another climber, still standing. I'm Delphine Deep, diver.
+Delphine: This is The Abyssal Trench, $name. A trench so deep the light gives up.
+Delphine: Meet Murk, lamp fisher, in camp. Then go and look at The Pressure Ledge, east of here. Only look.
+* I'll do both. -> end {start_quest:trench_welcome}
+* Later. -> end
+== welcome_waiting
+Delphine: Murk is in camp, The Pressure Ledge is east. Come back when you've seen both.
+== welcome_turn_in
+Delphine: So you've seen The Pressure Ledge. Now you know what we're up against.
+{complete_quest:trench_welcome}
+Delphine: Take these. Murk will want your help, and pays fairly.
+== survey_offer
+Delphine: Now I want the whole floor mapped.
+Delphine: West lies The Lightless Pool. Find it. Then climb The North Road north to The Abyssal Lip and look at The Fifty-Third Gate's seal.
+* I'll go. -> end {start_quest:trench_survey}
+* Not yet. -> end
+== survey_waiting
+Delphine: The Lightless Pool to the west, then north to The Abyssal Lip. Look at the seal and come back.
+== survey_turn_in
+Delphine: The seal is down in the dark where no light reaches. I thought so.
+{complete_quest:trench_survey}
+{set_flag:fifty_third_gate_unsealed}
+Delphine: Glow Pearls dropped down the trench. By their light, the seal can be found, and opened. Stand back.
+-> warden_offer
+== warden_offer
+Delphine: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:trench_warden}
+* Give me a moment. -> end
+== warden_waiting
+Delphine: The Fifty-Third Gate is open. The Lightless Deep is beyond it. Come back.
+-> menu
+== warden_turn_in
+Delphine: You came back. The whole floor felt The Angler fall.
+{complete_quest:trench_warden}
+Delphine: Take the sigil. Floor Fifty-Four is open above The Abyssal Lip.
+== after_warden
+Delphine: Floor Fifty-Four is open above The Abyssal Lip. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Delphine: The Spire's fifty-third floor. The Pressure Ledge east, The Lightless Pool west, The Abyssal Lip north.
+Delphine: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

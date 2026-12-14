@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "sigil_of_the_seventy_eighth_gate"
+display_name = "Sigil of the Seventy-Eighth Gate"
+description = "The seventy-eighth gate opened for you; the seventy-ninth is listening."
+kind = 0
+slot = 5
+icon = "charm"
+icon_colour = Color(0.6, 0.75, 0.45, 1)
+weight = 0.3
+value = 9589
+required_level = 81
+max_stack = 1
+strength = 22
+vitality = 22
+endurance = 18
+agility = 14
+max_health = 346

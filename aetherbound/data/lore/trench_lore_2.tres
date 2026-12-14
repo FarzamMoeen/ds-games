@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trench_lore_2"
+title = "The Builders' Marker"
+location = "The Pressure Ledge"
+floor_number = 53
+text = "A brass marker half-buried at The Pressure Ledge: LUMEN FORGE · BIOME 53 · THE ABYSSAL TRENCH.
+
+Underneath, someone has carved a lantern."

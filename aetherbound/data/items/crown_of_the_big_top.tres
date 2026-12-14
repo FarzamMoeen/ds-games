@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "crown_of_the_big_top"
+display_name = "Crown of the Big Top"
+description = "Taken from The Grand Ringmaster, Warden of the Seventy-Second Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(1.0, 0.6, 0.7, 1)
+weight = 3.0
+value = 8048
+required_level = 76
+max_stack = 1
+defense = 63.5
+vitality = 22
+max_health = 324

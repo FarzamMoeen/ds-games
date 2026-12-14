@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "ash_warden_wakes"
+lines = "cut @player+0,2.4,-2 look @player+0,1.5,8
+shot @player+0,2.4,-2 -> @boss+5,4,-11 5.5 look @player+0,1.5,8 -> @boss+0,2.9,0
+say The Ash Choir is very still.
+waitshot
+title THE BISHOP OF CINDERS | Warden of the Fifty-Ninth Gate
+shot @boss+5,4,-11 -> @boss+2,3.2,-7 3.5 look @boss+0,2.9,0
+say The Bishop of Cinders rises to meet you.
+waitshot
+"

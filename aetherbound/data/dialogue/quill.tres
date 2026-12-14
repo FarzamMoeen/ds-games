@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "quill"
+lines = "== start
+[quest_ready:silentcity_warden] -> warden_turn_in
+[quest_active:silentcity_warden] -> warden_waiting
+[quest_available:silentcity_warden] -> warden_offer
+[quest_ready:silentcity_survey] -> survey_turn_in
+[quest_active:silentcity_survey] -> survey_waiting
+[quest_available:silentcity_survey] -> survey_offer
+[quest_ready:silentcity_welcome] -> welcome_turn_in
+[quest_active:silentcity_welcome] -> welcome_waiting
+[quest_available:silentcity_welcome] -> welcome_offer
+[quest_done:silentcity_warden] -> after_warden
+Quill: The Waystone's lit and the walls are holding. That's a good day on The Silent City of Echoes.
+-> menu
+== welcome_offer
+Quill: Another climber, still standing. I'm Quill Mumford, speaker for the silent.
+Quill: This is The Silent City of Echoes, $name. A city where every sound comes back changed.
+Quill: Meet Bram, sign-seller, in camp. Then go and look at The Avenue of Whispers, east of here. Only look.
+* I'll do both. -> end {start_quest:silentcity_welcome}
+* Later. -> end
+== welcome_waiting
+Quill: Bram is in camp, The Avenue of Whispers is east. Come back when you've seen both.
+== welcome_turn_in
+Quill: So you've seen The Avenue of Whispers. Now you know what we're up against.
+{complete_quest:silentcity_welcome}
+Quill: Take these. Bram will want your help, and pays fairly.
+== survey_offer
+Quill: Now I want the whole floor mapped.
+Quill: West lies The Mute Square. Find it. Then climb The North Road north to The Bell Without a Clapper and look at The Fifty-Sixth Gate's seal.
+* I'll go. -> end {start_quest:silentcity_survey}
+* Not yet. -> end
+== survey_waiting
+Quill: The Mute Square to the west, then north to The Bell Without a Clapper. Look at the seal and come back.
+== survey_turn_in
+Quill: The seal opens to a spoken word, and nothing can be heard here. I thought so.
+{complete_quest:silentcity_survey}
+{set_flag:fifty_sixth_gate_unsealed}
+Quill: Caught Words, broken against the seal. For a heartbeat, the city hears. Stand back.
+-> warden_offer
+== warden_offer
+Quill: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:silentcity_warden}
+* Give me a moment. -> end
+== warden_waiting
+Quill: The Fifty-Sixth Gate is open. The Silent Hall is beyond it. Come back.
+-> menu
+== warden_turn_in
+Quill: You came back. The whole floor felt The Hush fall.
+{complete_quest:silentcity_warden}
+Quill: Take the sigil. Floor Fifty-Seven is open above The Bell Without a Clapper.
+== after_warden
+Quill: Floor Fifty-Seven is open above The Bell Without a Clapper. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Quill: The Spire's fifty-sixth floor. The Avenue of Whispers east, The Mute Square west, The Bell Without a Clapper north.
+Quill: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

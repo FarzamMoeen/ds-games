@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/sigil_of_the_eighty_seventh_gate.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Glass Deep"
+count = 1
+text = "Pass through the gate"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "glass_ocean_warden"
+count = 1
+text = "Defeat The Reflection of the Spire, Warden of the Eighty-Seventh Gate"
+
+[resource]
+script = ExtResource("1_q")
+id = "glassocean_warden"
+title = "The Glass Deep"
+description = "The Eighty-Seventh Gate is open. Beyond it waits The Reflection of the Spire, Warden of the Eighty-Seventh Gate. Go through and end it."
+giver_npc = "marina"
+giver_name = "Marina Clearwater"
+turn_in_npc = "marina"
+turn_in_text = "Report to Marina in camp"
+prerequisite = "glassocean_survey"
+min_level = 88
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 40525
+reward_gold = 6520
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 3

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 90
+display_name = "The Keystone Approach"
+subtitle = "The last road to the top of the Spire"
+scene_path = "res://scenes/world/floors/floor_090/floor_090.tscn"
+recommended_level = 90
+music_town = "bastion"
+music_wild = "bastion"
+ambience = "bastion"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 6, "cloudy": 3, "snow": 1}
+loading_tips = PackedStringArray("Keystone Thralls come in groups. Keep your back to something solid.", "Summit Sentinels block often. Heavy blows and parries open them up.", "Garrick buys Summit Stones. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Ninetieth Gate waits on The Approach Gate, north of camp.")

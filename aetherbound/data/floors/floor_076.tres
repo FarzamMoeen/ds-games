@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 76
+display_name = "The Dragon Graveyard"
+subtitle = "Where the dragons went to die"
+scene_path = "res://scenes/world/floors/floor_076/floor_076.tscn"
+recommended_level = 77
+music_town = "wastes"
+music_wild = "wastes"
+ambience = "wastes"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 4, "cloudy": 4, "mist": 2}
+loading_tips = PackedStringArray("Dragonkin Thralls come in groups. Keep your back to something solid.", "Bonewyrm Sentinels block often. Heavy blows and parries open them up.", "Ozzie buys Dragon Tooths. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Seventy-Sixth Gate waits on The Great Skeleton, north of camp.")

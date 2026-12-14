@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "muffled_shield"
+display_name = "Muffled Shield"
+description = "A shield carried on The Silent City of Echoes."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.7, 0.72, 0.85, 1)
+weight = 6.5
+value = 2570
+required_level = 60
+max_stack = 1
+model_key = "round"
+defense = 69.1
+vitality = 13

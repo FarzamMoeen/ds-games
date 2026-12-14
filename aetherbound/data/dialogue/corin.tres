@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "corin"
+lines = "== start
+[quest_ready:corin_warden] -> warden_turn_in
+[quest_active:corin_warden] -> warden_waiting
+[quest_available:corin_warden] -> warden_offer
+[quest_ready:corin_survey] -> survey_turn_in
+[quest_active:corin_survey] -> survey_waiting
+[quest_available:corin_survey] -> survey_offer
+[quest_ready:corin_welcome] -> welcome_turn_in
+[quest_active:corin_welcome] -> welcome_waiting
+[quest_available:corin_welcome] -> welcome_offer
+[quest_done:corin_warden] -> after_warden
+Corin: The Waystone's lit and the walls are holding. That's a good day on Corin's Workshop.
+-> menu
+== welcome_offer
+Corin: Another climber, still standing. I'm Corin Ashvale, the architect.
+Corin: So you're the one who's been climbing. I'm Corin Ashvale. I designed the Spire. And yes, I'm the one they call the Architect. Sit down. This will take a while.
+Corin: Meet Pell, lanternbearer scout, in camp. Then go and look at The Blueprint Fields, east of here. Only look.
+* I'll do both. -> end {start_quest:corin_welcome}
+* Later. -> end
+== welcome_waiting
+Corin: Pell is in camp, The Blueprint Fields is east. Come back when you've seen both.
+== welcome_turn_in
+Corin: So you've seen The Blueprint Fields. Now you know what we're up against.
+{complete_quest:corin_welcome}
+Corin: Take these. Pell will want your help, and pays fairly.
+== survey_offer
+Corin: Now I want the whole floor mapped.
+Corin: West lies The Inkwell. Find it. Then climb The North Road north to The Drafting Tower and look at The Seventy-Fifth Gate's seal.
+* I'll go. -> end {start_quest:corin_survey}
+* Not yet. -> end
+== survey_waiting
+Corin: The Inkwell to the west, then north to The Drafting Tower. Look at the seal and come back.
+== survey_turn_in
+Corin: The tower is sealed by Corin himself, to keep the Undercurrent's copy of him inside. I thought so.
+{complete_quest:corin_survey}
+{set_flag:seventy_fifth_gate_unsealed}
+Corin: Every Design Note returned to Corin. He knows which one is the key, and he's ready to let us in. Stand back.
+-> warden_offer
+== warden_offer
+Corin: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:corin_warden}
+* Give me a moment. -> end
+== warden_waiting
+Corin: The Seventy-Fifth Gate is open. The Drafting Hall is beyond it. Come back.
+-> menu
+== warden_turn_in
+Corin: You came back. The whole floor felt The False Architect fall.
+{complete_quest:corin_warden}
+Corin: Take the sigil. Floor Seventy-Six is open above The Drafting Tower.
+== after_warden
+Corin: Floor Seventy-Six is open above the Tower. Corin's coming with us. He says he wants to see how it ends. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Corin: The Spire's seventy-fifth floor. My workshop. The Blueprint Fields east, the Inkwell west, the Drafting Tower north, where the other me is.
+Corin: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

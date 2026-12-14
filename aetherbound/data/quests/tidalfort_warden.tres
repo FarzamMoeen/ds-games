@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/sigil_of_the_sixty_seventh_gate.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Flooded Hall"
+count = 1
+text = "Pass through the gate"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "tide_fort_warden"
+count = 1
+text = "Defeat The Tidelord, Warden of the Sixty-Seventh Gate"
+
+[resource]
+script = ExtResource("1_q")
+id = "tidalfort_warden"
+title = "The Flooded Hall"
+description = "The Sixty-Seventh Gate is open. Beyond it waits The Tidelord, Warden of the Sixty-Seventh Gate. Go through and end it."
+giver_npc = "morgan"
+giver_name = "Morgan Tide"
+turn_in_npc = "morgan"
+turn_in_text = "Report to Morgan in camp"
+prerequisite = "tidalfort_survey"
+min_level = 71
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 29051
+reward_gold = 5222
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 3

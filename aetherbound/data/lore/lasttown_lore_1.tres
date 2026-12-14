@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "lasttown_lore_1"
+title = "The Inn's Ledger"
+location = "Lastlight Hollow"
+floor_number = 88
+text = "Every climber who reached the Last Town signed the inn's ledger. The first page is very old.
+
+The newest signature is yours. Bramwell wrote it in for you, before you even arrived. He always does."

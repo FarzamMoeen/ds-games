@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 3
+target = "sprocket"
+count = 1
+text = "Meet Sprocket Fenn"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Rusted Grove"
+count = 1
+text = "Look over The Rusted Grove"
+
+[resource]
+script = ExtResource("1_q")
+id = "mechforest_welcome"
+title = "Arrival: The Mechanical Forest"
+description = "Rivet Ash met you at the Cogwood Waystone. Meet Sprocket Fenn, then look at The Rusted Grove for yourself."
+giver_npc = "rivet"
+giver_name = "Rivet Ash"
+turn_in_npc = "rivet"
+turn_in_text = "Return to Rivet in camp"
+prerequisite = ""
+min_level = 65
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 7834
+reward_gold = 1061
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(3)
+reward_rarity = 0

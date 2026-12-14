@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "crown_of_two"
+display_name = "Crown of Two"
+description = "Taken from The Twin Wardens, Wardens of the Seventieth Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.9, 0.85, 0.65, 1)
+weight = 3.0
+value = 7804
+required_level = 74
+max_stack = 1
+defense = 62.1
+vitality = 21
+max_health = 316

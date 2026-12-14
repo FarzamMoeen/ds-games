@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "marisol"
+lines = "== start
+[quest_ready:lumenforge_hunt] -> hunt_turn_in
+[quest_active:lumenforge_hunt] -> hunt_waiting
+[quest_available:lumenforge_hunt] -> hunt_offer
+[quest_active:lumenforge_welcome, !flag:met_marisol] -> first_meet
+Marisol: Stores are open. Gold or Bug Reports, I take both.
+-> menu
+== first_meet
+{set_flag:met_marisol}
+Marisol: Dorian sent you. Marisol Vend, vending machine keeper. Whatever you need on The Lumen Forge Office, I've got it or I can get it.
+-> menu
+== hunt_offer
+Marisol: Crunch Thralls haunt The Empty Desks, and Deadline Sentinels guard them. They carry Bug Reports, and I need them.
+Marisol: Break six Crunch Thralls and two Deadline Sentinels, and bring me four Bug Reports.
+* Consider it done. -> end {start_quest:lumenforge_hunt}
+* Not today. -> end
+== hunt_waiting
+Marisol: Six Crunch Thralls, two Deadline Sentinels, four Bug Reports. The Empty Desks is east.
+== hunt_turn_in
+Marisol: Bug Reports, and good ones. Hand them over.
+{complete_quest:lumenforge_hunt}
+Marisol: That blade's the best I've made this season. Dorian was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

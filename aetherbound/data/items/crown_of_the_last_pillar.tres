@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "crown_of_the_last_pillar"
+display_name = "Crown of the Last Pillar"
+description = "Taken from The Crumbler, Warden of the Eighty-Second Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.7, 0.62, 0.55, 1)
+weight = 3.0
+value = 9292
+required_level = 85
+max_stack = 1
+defense = 70.1
+vitality = 24
+max_health = 361

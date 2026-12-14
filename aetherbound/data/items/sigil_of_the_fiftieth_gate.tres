@@ -6,7 +6,7 @@
 script = ExtResource("1_item")
 id = "sigil_of_the_fiftieth_gate"
 display_name = "Sigil of the Fiftieth Gate"
-description = "The fiftieth gate opened for you; the climb above is still being built."
+description = "The fiftieth gate opened for you; the fifty-first is listening."
 kind = 0
 slot = 5
 icon = "charm"

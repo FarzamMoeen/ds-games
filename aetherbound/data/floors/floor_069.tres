@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 69
+display_name = "The Black-Ice Peaks"
+subtitle = "Mountains of black ice under a white sun"
+scene_path = "res://scenes/world/floors/floor_069/floor_069.tscn"
+recommended_level = 71
+music_town = "frost"
+music_wild = "frost"
+ambience = "frost"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 4, "snow": 5, "cloudy": 1}
+loading_tips = PackedStringArray("Black Ice Thralls come in groups. Keep your back to something solid.", "Glacial Knights block often. Heavy blows and parries open them up.", "Varn buys Black Ices. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Sixty-Ninth Gate waits on The Black Summit, north of camp.")

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "halo_of_the_moon"
+display_name = "Halo of the Moon"
+description = "Taken from The Moon Abbot, Warden of the Sixty-Fifth Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.8, 0.85, 1.0, 1)
+weight = 3.0
+value = 7202
+required_level = 70
+max_stack = 1
+defense = 58.8
+vitality = 20
+max_health = 297

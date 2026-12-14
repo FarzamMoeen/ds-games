@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "fen"
+lines = "== start
+[quest_ready:sunless_warden] -> warden_turn_in
+[quest_active:sunless_warden] -> warden_waiting
+[quest_available:sunless_warden] -> warden_offer
+[quest_ready:sunless_survey] -> survey_turn_in
+[quest_active:sunless_survey] -> survey_waiting
+[quest_available:sunless_survey] -> survey_offer
+[quest_ready:sunless_welcome] -> welcome_turn_in
+[quest_active:sunless_welcome] -> welcome_waiting
+[quest_available:sunless_welcome] -> welcome_offer
+[quest_done:sunless_warden] -> after_warden
+Fen: The Waystone's lit and the walls are holding. That's a good day on The Sunless Jungle.
+-> menu
+== welcome_offer
+Fen: Another climber, still standing. I'm Fen Darkleaf, blind tracker.
+Fen: This is The Sunless Jungle, $name. A jungle that grew without ever seeing the sun.
+Fen: Meet Lumi, glowworm keeper, in camp. Then go and look at The Pale Groves, east of here. Only look.
+* I'll do both. -> end {start_quest:sunless_welcome}
+* Later. -> end
+== welcome_waiting
+Fen: Lumi is in camp, The Pale Groves is east. Come back when you've seen both.
+== welcome_turn_in
+Fen: So you've seen The Pale Groves. Now you know what we're up against.
+{complete_quest:sunless_welcome}
+Fen: Take these. Lumi will want your help, and pays fairly.
+== survey_offer
+Fen: Now I want the whole floor mapped.
+Fen: West lies The Black Pool. Find it. Then climb The North Road north to The Canopy's End and look at The Seventy-Fourth Gate's seal.
+* I'll go. -> end {start_quest:sunless_survey}
+* Not yet. -> end
+== survey_waiting
+Fen: The Black Pool to the west, then north to The Canopy's End. Look at the seal and come back.
+== survey_turn_in
+Fen: The seal is in the dark, and nothing finds it in the dark. I thought so.
+{complete_quest:sunless_survey}
+{set_flag:seventy_fourth_gate_unsealed}
+Fen: Glowworm Jars hung along the path. In their light, the seal is just a door. Stand back.
+-> warden_offer
+== warden_offer
+Fen: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:sunless_warden}
+* Give me a moment. -> end
+== warden_waiting
+Fen: The Seventy-Fourth Gate is open. The Dark Heart is beyond it. Come back.
+-> menu
+== warden_turn_in
+Fen: You came back. The whole floor felt The Pale One fall.
+{complete_quest:sunless_warden}
+Fen: Take the sigil. Floor Seventy-Five is open above The Canopy's End.
+== after_warden
+Fen: Floor Seventy-Five is open above The Canopy's End. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Fen: The Spire's seventy-fourth floor. The Pale Groves east, The Black Pool west, The Canopy's End north.
+Fen: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

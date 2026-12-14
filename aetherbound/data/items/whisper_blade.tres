@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "whisper_blade"
+display_name = "Whisper Blade"
+description = "A sword from Hush, made for The Silent City of Echoes."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.75, 0.75, 0.8, 1)
+weight = 2.9
+value = 2347
+required_level = 60
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 164.6
+strength = 13
+agility = 10

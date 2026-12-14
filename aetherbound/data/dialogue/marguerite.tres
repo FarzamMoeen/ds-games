@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "marguerite"
+lines = "== start
+[quest_ready:guildcitadel_warden] -> warden_turn_in
+[quest_active:guildcitadel_warden] -> warden_waiting
+[quest_available:guildcitadel_warden] -> warden_offer
+[quest_ready:guildcitadel_survey] -> survey_turn_in
+[quest_active:guildcitadel_survey] -> survey_waiting
+[quest_available:guildcitadel_survey] -> survey_offer
+[quest_ready:guildcitadel_welcome] -> welcome_turn_in
+[quest_active:guildcitadel_welcome] -> welcome_waiting
+[quest_available:guildcitadel_welcome] -> welcome_offer
+[quest_done:guildcitadel_warden] -> after_warden
+Marguerite: The Waystone's lit and the walls are holding. That's a good day on The Citadel of Guilds.
+-> menu
+== welcome_offer
+Marguerite: Another climber, still standing. I'm Marguerite Seal, speaker of the guilds.
+Marguerite: This is The Citadel of Guilds, $name. Where every guild in the Spire keeps a hall.
+Marguerite: Meet Aldo, factor of the gilded ledger, in camp. Then go and look at The Hall of Banners, east of here. Only look.
+* I'll do both. -> end {start_quest:guildcitadel_welcome}
+* Later. -> end
+== welcome_waiting
+Marguerite: Aldo is in camp, The Hall of Banners is east. Come back when you've seen both.
+== welcome_turn_in
+Marguerite: So you've seen The Hall of Banners. Now you know what we're up against.
+{complete_quest:guildcitadel_welcome}
+Marguerite: Take these. Aldo will want your help, and pays fairly.
+== survey_offer
+Marguerite: Now I want the whole floor mapped.
+Marguerite: West lies The Treaty Pool. Find it. Then climb The North Road north to The Council Tower and look at The Seventy-Seventh Gate's seal.
+* I'll go. -> end {start_quest:guildcitadel_survey}
+* Not yet. -> end
+== survey_waiting
+Marguerite: The Treaty Pool to the west, then north to The Council Tower. Look at the seal and come back.
+== survey_turn_in
+Marguerite: The gate opens only by vote of every guild. I thought so.
+{complete_quest:guildcitadel_survey}
+{set_flag:seventy_seventh_gate_unsealed}
+Marguerite: Guild Charters, every one signed. For once, the guilds agree. Stand back.
+-> warden_offer
+== warden_offer
+Marguerite: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:guildcitadel_warden}
+* Give me a moment. -> end
+== warden_waiting
+Marguerite: The Seventy-Seventh Gate is open. The Grand Council is beyond it. Come back.
+-> menu
+== warden_turn_in
+Marguerite: You came back. The whole floor felt The Guildmaster General fall.
+{complete_quest:guildcitadel_warden}
+Marguerite: Take the sigil. Floor Seventy-Eight is open above The Council Tower.
+== after_warden
+Marguerite: Floor Seventy-Eight is open above The Council Tower. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Marguerite: The Spire's seventy-seventh floor. The Hall of Banners east, The Treaty Pool west, The Council Tower north.
+Marguerite: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

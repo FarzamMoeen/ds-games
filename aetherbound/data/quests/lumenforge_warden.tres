@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/sigil_of_the_sixty_sixth_gate.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Server Room"
+count = 1
+text = "Pass through the gate"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "forge_warden"
+count = 1
+text = "Defeat The Last Build, Warden of the Sixty-Sixth Gate"
+
+[resource]
+script = ExtResource("1_q")
+id = "lumenforge_warden"
+title = "The Server Room"
+description = "The Sixty-Sixth Gate is open. Beyond it waits The Last Build, Warden of the Sixty-Sixth Gate. Go through and end it."
+giver_npc = "dorian"
+giver_name = "Dorian Keys"
+turn_in_npc = "dorian"
+turn_in_text = "Report to Dorian in camp"
+prerequisite = "lumenforge_survey"
+min_level = 70
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 28512
+reward_gold = 5157
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 3

@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "seraphine"
+lines = "== start
+[quest_ready:cloudcitadel_warden] -> warden_turn_in
+[quest_active:cloudcitadel_warden] -> warden_waiting
+[quest_available:cloudcitadel_warden] -> warden_offer
+[quest_ready:cloudcitadel_survey] -> survey_turn_in
+[quest_active:cloudcitadel_survey] -> survey_waiting
+[quest_available:cloudcitadel_survey] -> survey_offer
+[quest_ready:cloudcitadel_welcome] -> welcome_turn_in
+[quest_active:cloudcitadel_welcome] -> welcome_waiting
+[quest_available:cloudcitadel_welcome] -> welcome_offer
+[quest_done:cloudcitadel_warden] -> after_warden
+Seraphine: The Waystone's lit and the walls are holding. That's a good day on The Cloud Citadel.
+-> menu
+== welcome_offer
+Seraphine: Another climber, still standing. I'm Seraphine Nimbus, cloud steward.
+Seraphine: This is The Cloud Citadel, $name. A city built on the clouds themselves.
+Seraphine: Meet Stratus, cloud merchant, in camp. Then go and look at The Fallen Spires, east of here. Only look.
+* I'll do both. -> end {start_quest:cloudcitadel_welcome}
+* Later. -> end
+== welcome_waiting
+Seraphine: Stratus is in camp, The Fallen Spires is east. Come back when you've seen both.
+== welcome_turn_in
+Seraphine: So you've seen The Fallen Spires. Now you know what we're up against.
+{complete_quest:cloudcitadel_welcome}
+Seraphine: Take these. Stratus will want your help, and pays fairly.
+== survey_offer
+Seraphine: Now I want the whole floor mapped.
+Seraphine: West lies The Rain Pool. Find it. Then climb The North Road north to The Citadel Crown and look at The Seventy-Third Gate's seal.
+* I'll go. -> end {start_quest:cloudcitadel_survey}
+* Not yet. -> end
+== survey_waiting
+Seraphine: The Rain Pool to the west, then north to The Citadel Crown. Look at the seal and come back.
+== survey_turn_in
+Seraphine: The gate is made of cloud, and your hand goes straight through it. I thought so.
+{complete_quest:cloudcitadel_survey}
+{set_flag:seventy_third_gate_unsealed}
+Seraphine: Silver Linings stitched across it. They give the cloud something to hold on to. Stand back.
+-> warden_offer
+== warden_offer
+Seraphine: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:cloudcitadel_warden}
+* Give me a moment. -> end
+== warden_waiting
+Seraphine: The Seventy-Third Gate is open. The Cloud Throne is beyond it. Come back.
+-> menu
+== warden_turn_in
+Seraphine: You came back. The whole floor felt The Cloud Lord fall.
+{complete_quest:cloudcitadel_warden}
+Seraphine: Take the sigil. Floor Seventy-Four is open above The Citadel Crown.
+== after_warden
+Seraphine: Floor Seventy-Four is open above The Citadel Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Seraphine: The Spire's seventy-third floor. The Fallen Spires east, The Rain Pool west, The Citadel Crown north.
+Seraphine: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

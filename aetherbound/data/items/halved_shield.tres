@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "halved_shield"
+display_name = "Halved Shield"
+description = "A shield carried on The Twin Wardens."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.85, 0.8, 0.6, 1)
+weight = 6.5
+value = 3263
+required_level = 72
+max_stack = 1
+model_key = "rectangle"
+defense = 81.5
+vitality = 16

@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/second_hand.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 0
+target = "frozen_thrall"
+count = 6
+text = "Break Frozen Thralls"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "still_sentinel"
+count = 2
+text = "Bring down Stillwatch Sentinels"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 1
+target = "loose_second"
+count = 4
+text = "Gather Loose Seconds"
+
+[resource]
+script = ExtResource("1_q")
+id = "frozentime_hunt"
+title = "Loose Seconds for Seconda"
+description = "Frozen Thralls haunt The Frozen Battle, and Stillwatch Sentinels guard them. They carry Loose Seconds, and I need them."
+giver_npc = "seconda"
+giver_name = "Seconda Tick"
+turn_in_npc = "seconda"
+turn_in_text = "Return to Seconda"
+prerequisite = "frozentime_welcome"
+min_level = 80
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 22365
+reward_gold = 2800
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 2

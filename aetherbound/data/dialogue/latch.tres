@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "latch"
+lines = "== start
+[quest_ready:doors_hunt] -> hunt_turn_in
+[quest_active:doors_hunt] -> hunt_waiting
+[quest_available:doors_hunt] -> hunt_offer
+[quest_active:doors_welcome, !flag:met_latch] -> first_meet
+Latch: Stores are open. Gold or Skeleton Keys, I take both.
+-> menu
+== first_meet
+{set_flag:met_latch}
+Latch: Janus sent you. Latch Hollow, locksmith. Whatever you need on The Labyrinth of Doors, I've got it or I can get it.
+-> menu
+== hunt_offer
+Latch: Lost Thralls haunt The Hall of a Thousand Doors, and Doorman Sentinels guard them. They carry Skeleton Keys, and I need them.
+Latch: Break six Lost Thralls and two Doorman Sentinels, and bring me four Skeleton Keys.
+* Consider it done. -> end {start_quest:doors_hunt}
+* Not today. -> end
+== hunt_waiting
+Latch: Six Lost Thralls, two Doorman Sentinels, four Skeleton Keys. The Hall of a Thousand Doors is east.
+== hunt_turn_in
+Latch: Skeleton Keys, and good ones. Hand them over.
+{complete_quest:doors_hunt}
+Latch: That blade's the best I've made this season. Janus was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

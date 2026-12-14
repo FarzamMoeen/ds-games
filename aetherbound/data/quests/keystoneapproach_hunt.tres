@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/summit_blade.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 0
+target = "keystone_thrall"
+count = 6
+text = "Break Keystone Thralls"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "summit_sentinel"
+count = 2
+text = "Bring down Summit Sentinels"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 1
+target = "summit_stone"
+count = 4
+text = "Gather Summit Stones"
+
+[resource]
+script = ExtResource("1_q")
+id = "keystoneapproach_hunt"
+title = "Summit Stones for Garrick"
+description = "Keystone Thralls haunt The Last Ruins, and Summit Sentinels guard them. They carry Summit Stones, and I need them."
+giver_npc = "garrick"
+giver_name = "Garrick Last"
+turn_in_npc = "garrick"
+turn_in_text = "Return to Garrick"
+prerequisite = "keystoneapproach_welcome"
+min_level = 90
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 26471
+reward_gold = 3133
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 2

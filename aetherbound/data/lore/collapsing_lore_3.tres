@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "collapsing_lore_3"
+title = "The Eighty-Second Seal"
+location = "The Last Pillar"
+floor_number = 82
+text = "Around the Eighty-Second Gate's arch: THE WARDEN SLEEPS UNTIL THE CLIMB REMEMBERS COLLAPSING FLOORS.
+
+The letters are worn smooth where hands have touched them. Climbers touch the seal for luck before they go through."

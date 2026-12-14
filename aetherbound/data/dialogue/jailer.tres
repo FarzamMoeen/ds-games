@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "jailer"
+lines = "== start
+[quest_ready:prison_warden] -> warden_turn_in
+[quest_active:prison_warden] -> warden_waiting
+[quest_available:prison_warden] -> warden_offer
+[quest_ready:prison_survey] -> survey_turn_in
+[quest_active:prison_survey] -> survey_waiting
+[quest_available:prison_survey] -> survey_offer
+[quest_ready:prison_welcome] -> welcome_turn_in
+[quest_active:prison_welcome] -> welcome_waiting
+[quest_available:prison_welcome] -> welcome_offer
+[quest_done:prison_warden] -> after_warden
+Hask: The Waystone's lit and the walls are holding. That's a good day on The Prison of the Undercurrent.
+-> menu
+== welcome_offer
+Hask: Another climber, still standing. I'm Jailer Hask, last warden of the prison.
+Hask: This is The Prison of the Undercurrent, $name. Where the Spire's makers tried to cage the Undercurrent.
+Hask: Meet Lockett, keysmith, in camp. Then go and look at The Cell Blocks, east of here. Only look.
+* I'll do both. -> end {start_quest:prison_welcome}
+* Later. -> end
+== welcome_waiting
+Hask: Lockett is in camp, The Cell Blocks is east. Come back when you've seen both.
+== welcome_turn_in
+Hask: So you've seen The Cell Blocks. Now you know what we're up against.
+{complete_quest:prison_welcome}
+Hask: Take these. Lockett will want your help, and pays fairly.
+== survey_offer
+Hask: Now I want the whole floor mapped.
+Hask: West lies The Moat. Find it. Then climb The North Road north to The Gaol Tower and look at The Eighty-Fifth Gate's seal.
+* I'll go. -> end {start_quest:prison_survey}
+* Not yet. -> end
+== survey_waiting
+Hask: The Moat to the west, then north to The Gaol Tower. Look at the seal and come back.
+== survey_turn_in
+Hask: The tower is locked from the inside. I thought so.
+{complete_quest:prison_survey}
+{set_flag:eighty_fifth_gate_unsealed}
+Hask: Every Cell Key, turned the wrong way. The locks open outwards, and so does the tower. Stand back.
+-> warden_offer
+== warden_offer
+Hask: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:prison_warden}
+* Give me a moment. -> end
+== warden_waiting
+Hask: The Eighty-Fifth Gate is open. The Deepest Cell is beyond it. Come back.
+-> menu
+== warden_turn_in
+Hask: You came back. The whole floor felt The Prisoner fall.
+{complete_quest:prison_warden}
+Hask: Take the sigil. Floor Eighty-Six is open above The Gaol Tower.
+== after_warden
+Hask: Floor Eighty-Six is open above The Gaol Tower. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Hask: The Spire's eighty-fifth floor. The Cell Blocks east, The Moat west, The Gaol Tower north.
+Hask: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

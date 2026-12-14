@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "astrid"
+lines = "== start
+[quest_ready:blackice_warden] -> warden_turn_in
+[quest_active:blackice_warden] -> warden_waiting
+[quest_available:blackice_warden] -> warden_offer
+[quest_ready:blackice_survey] -> survey_turn_in
+[quest_active:blackice_survey] -> survey_waiting
+[quest_available:blackice_survey] -> survey_offer
+[quest_ready:blackice_welcome] -> welcome_turn_in
+[quest_active:blackice_welcome] -> welcome_waiting
+[quest_available:blackice_welcome] -> welcome_offer
+[quest_done:blackice_warden] -> after_warden
+Astrid: The Waystone's lit and the walls are holding. That's a good day on The Black-Ice Peaks.
+-> menu
+== welcome_offer
+Astrid: Another climber, still standing. I'm Astrid Crag, peak guide.
+Astrid: This is The Black-Ice Peaks, $name. Mountains of black ice under a white sun.
+Astrid: Meet Varn, ice miner, in camp. Then go and look at The Frozen Pass, east of here. Only look.
+* I'll do both. -> end {start_quest:blackice_welcome}
+* Later. -> end
+== welcome_waiting
+Astrid: Varn is in camp, The Frozen Pass is east. Come back when you've seen both.
+== welcome_turn_in
+Astrid: So you've seen The Frozen Pass. Now you know what we're up against.
+{complete_quest:blackice_welcome}
+Astrid: Take these. Varn will want your help, and pays fairly.
+== survey_offer
+Astrid: Now I want the whole floor mapped.
+Astrid: West lies The Black Mere. Find it. Then climb The North Road north to The Black Summit and look at The Sixty-Ninth Gate's seal.
+* I'll go. -> end {start_quest:blackice_survey}
+* Not yet. -> end
+== survey_waiting
+Astrid: The Black Mere to the west, then north to The Black Summit. Look at the seal and come back.
+== survey_turn_in
+Astrid: The seal is frozen solid in black ice. I thought so.
+{complete_quest:blackice_survey}
+{set_flag:sixty_ninth_gate_unsealed}
+Astrid: Black Ice cut into a wedge. Only black ice is cold enough to crack black ice. Stand back.
+-> warden_offer
+== warden_offer
+Astrid: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:blackice_warden}
+* Give me a moment. -> end
+== warden_waiting
+Astrid: The Sixty-Ninth Gate is open. The Black Throne is beyond it. Come back.
+-> menu
+== warden_turn_in
+Astrid: You came back. The whole floor felt Rimeheart fall.
+{complete_quest:blackice_warden}
+Astrid: Take the sigil. Floor Seventy is open above The Black Summit.
+== after_warden
+Astrid: Floor Seventy is open above The Black Summit. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Astrid: The Spire's sixty-ninth floor. The Frozen Pass east, The Black Mere west, The Black Summit north.
+Astrid: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "dragon_tooth"
+display_name = "Dragon Tooth"
+description = "A tooth as long as your arm. Ozzie carves them into swords."
+kind = 2
+slot = 0
+icon = "dust"
+icon_colour = Color(0.95, 0.92, 0.8, 1)
+weight = 0.4
+value = 77
+required_level = 1
+max_stack = 30
+can_roll_rarity = false

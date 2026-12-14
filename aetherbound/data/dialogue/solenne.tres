@@ -53,9 +53,9 @@ Mira: The Fiftieth Gate is open. The Undertow is beyond it. Come back.
 == warden_turn_in
 Mira: You came back. The whole floor felt The Undertow fall.
 {complete_quest:revelation_warden}
-Mira: Take the sigil. Above us there's nothing yet but scaffolding and light.
+Mira: Take the sigil. Floor Fifty-One is open above The Midpoint.
 == after_warden
-Mira: Nothing above us but scaffolding and light. Rest. Whatever comes next, you'll be the first to see it.
+Mira: Floor Fifty-One is open above the Midpoint. Mira says she's coming with us, as far as she can. The Waystone will take you when you're ready.
 -> menu
 == menu
 * What is this place? -> place

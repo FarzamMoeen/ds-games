@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "gravitons_fall"
+display_name = "Graviton's Fall"
+description = "Graviton's own weapon, taken in The Weightless Hall."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(0.8, 0.85, 1.0, 1)
+weight = 8.0
+value = 6209
+required_level = 59
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 243.4
+strength = 17
+agility = 10

@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "rivet"
+lines = "== start
+[quest_ready:mechforest_warden] -> warden_turn_in
+[quest_active:mechforest_warden] -> warden_waiting
+[quest_available:mechforest_warden] -> warden_offer
+[quest_ready:mechforest_survey] -> survey_turn_in
+[quest_active:mechforest_survey] -> survey_waiting
+[quest_available:mechforest_survey] -> survey_offer
+[quest_ready:mechforest_welcome] -> welcome_turn_in
+[quest_active:mechforest_welcome] -> welcome_waiting
+[quest_available:mechforest_welcome] -> welcome_offer
+[quest_done:mechforest_warden] -> after_warden
+Rivet: The Waystone's lit and the walls are holding. That's a good day on The Mechanical Forest.
+-> menu
+== welcome_offer
+Rivet: Another climber, still standing. I'm Rivet Ash, forest mechanic.
+Rivet: This is The Mechanical Forest, $name. Trees of brass and copper, still growing.
+Rivet: Meet Sprocket, brass seller, in camp. Then go and look at The Rusted Grove, east of here. Only look.
+* I'll do both. -> end {start_quest:mechforest_welcome}
+* Later. -> end
+== welcome_waiting
+Rivet: Sprocket is in camp, The Rusted Grove is east. Come back when you've seen both.
+== welcome_turn_in
+Rivet: So you've seen The Rusted Grove. Now you know what we're up against.
+{complete_quest:mechforest_welcome}
+Rivet: Take these. Sprocket will want your help, and pays fairly.
+== survey_offer
+Rivet: Now I want the whole floor mapped.
+Rivet: West lies The Oil Spring. Find it. Then climb The North Road north to The Mainspring Crown and look at The Sixty-Second Gate's seal.
+* I'll go. -> end {start_quest:mechforest_survey}
+* Not yet. -> end
+== survey_waiting
+Rivet: The Oil Spring to the west, then north to The Mainspring Crown. Look at the seal and come back.
+== survey_turn_in
+Rivet: The seal is a lock in a brass tree, and the tree has stopped. I thought so.
+{complete_quest:mechforest_survey}
+{set_flag:sixty_second_gate_unsealed}
+Rivet: Brass Acorns planted and wound. The forest ticks again, and the lock turns. Stand back.
+-> warden_offer
+== warden_offer
+Rivet: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:mechforest_warden}
+* Give me a moment. -> end
+== warden_waiting
+Rivet: The Sixty-Second Gate is open. The Gear Heart is beyond it. Come back.
+-> menu
+== warden_turn_in
+Rivet: You came back. The whole floor felt The Automaton Oak fall.
+{complete_quest:mechforest_warden}
+Rivet: Take the sigil. Floor Sixty-Three is open above The Mainspring Crown.
+== after_warden
+Rivet: Floor Sixty-Three is open above The Mainspring Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Rivet: The Spire's sixty-second floor. The Rusted Grove east, The Oil Spring west, The Mainspring Crown north.
+Rivet: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

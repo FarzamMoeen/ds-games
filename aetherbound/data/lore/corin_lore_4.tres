@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "corin_lore_4"
+title = "The Master Plan"
+location = "The Drafting Hall"
+floor_number = 75
+text = "The last page of the Master Plan: THE KEYSTONE. TURNED ONLY BY CLIMBERS WITH AUTHORITY OVER EVERY FLOOR. THEN EVERYONE WAKES.
+
+Below it, smaller: INCLUDING THE ECHOES, IF I'VE DONE THIS RIGHT."

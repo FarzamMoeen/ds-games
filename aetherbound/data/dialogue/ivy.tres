@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "ivy"
+lines = "== start
+[quest_ready:wreckage_warden] -> warden_turn_in
+[quest_active:wreckage_warden] -> warden_waiting
+[quest_available:wreckage_warden] -> warden_offer
+[quest_ready:wreckage_survey] -> survey_turn_in
+[quest_active:wreckage_survey] -> survey_waiting
+[quest_available:wreckage_survey] -> survey_offer
+[quest_ready:wreckage_welcome] -> welcome_turn_in
+[quest_active:wreckage_welcome] -> welcome_waiting
+[quest_available:wreckage_welcome] -> welcome_offer
+[quest_done:wreckage_warden] -> after_warden
+Ivy: The Waystone's lit and the walls are holding. That's a good day on The Overgrown Wreckage.
+-> menu
+== welcome_offer
+Ivy: Another climber, still standing. I'm Ivy Rubble, wreck ranger.
+Ivy: This is The Overgrown Wreckage, $name. The ruins of a floor that fell, grown over.
+Ivy: Meet Crag, scrapper, in camp. Then go and look at The Fallen Towers, east of here. Only look.
+* I'll do both. -> end {start_quest:wreckage_welcome}
+* Later. -> end
+== welcome_waiting
+Ivy: Crag is in camp, The Fallen Towers is east. Come back when you've seen both.
+== welcome_turn_in
+Ivy: So you've seen The Fallen Towers. Now you know what we're up against.
+{complete_quest:wreckage_welcome}
+Ivy: Take these. Crag will want your help, and pays fairly.
+== survey_offer
+Ivy: Now I want the whole floor mapped.
+Ivy: West lies The Crater Lake. Find it. Then climb The North Road north to The Broken Crown and look at The Seventy-First Gate's seal.
+* I'll go. -> end {start_quest:wreckage_survey}
+* Not yet. -> end
+== survey_waiting
+Ivy: The Crater Lake to the west, then north to The Broken Crown. Look at the seal and come back.
+== survey_turn_in
+Ivy: The seal is buried under the floor that fell on it. I thought so.
+{complete_quest:wreckage_survey}
+{set_flag:seventy_first_gate_unsealed}
+Ivy: Fallen Keystones stacked into a lever. The wreck shifts, just enough. Stand back.
+-> warden_offer
+== warden_offer
+Ivy: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:wreckage_warden}
+* Give me a moment. -> end
+== warden_waiting
+Ivy: The Seventy-First Gate is open. The Root Hall is beyond it. Come back.
+-> menu
+== warden_turn_in
+Ivy: You came back. The whole floor felt The Overgrowth fall.
+{complete_quest:wreckage_warden}
+Ivy: Take the sigil. Floor Seventy-Two is open above The Broken Crown.
+== after_warden
+Ivy: Floor Seventy-Two is open above The Broken Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Ivy: The Spire's seventy-first floor. The Fallen Towers east, The Crater Lake west, The Broken Crown north.
+Ivy: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

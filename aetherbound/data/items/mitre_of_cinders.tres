@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "mitre_of_cinders"
+display_name = "Mitre of Cinders"
+description = "Taken from The Bishop of Cinders, Warden of the Fifty-Ninth Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.8, 0.5, 0.35, 1)
+weight = 3.0
+value = 6494
+required_level = 65
+max_stack = 1
+defense = 54.7
+vitality = 18
+max_health = 274

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "volcanoisles_lore_2"
+title = "The Builders' Marker"
+location = "The Steaming Shoals"
+floor_number = 64
+text = "A brass marker half-buried at The Steaming Shoals: LUMEN FORGE · BIOME 64 · THE VOLCANIC ARCHIPELAGO.
+
+Underneath, someone has carved a lantern."

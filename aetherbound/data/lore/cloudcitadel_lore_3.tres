@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "cloudcitadel_lore_3"
+title = "The Seventy-Third Seal"
+location = "The Citadel Crown"
+floor_number = 73
+text = "Around the Seventy-Third Gate's arch: THE WARDEN SLEEPS UNTIL THE CLIMB REMEMBERS CLOUD CITADEL.
+
+The letters are worn smooth where hands have touched them. Climbers touch the seal for luck before they go through."

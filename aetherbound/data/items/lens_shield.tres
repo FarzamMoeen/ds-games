@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "lens_shield"
+display_name = "Lens Shield"
+description = "A shield carried on The Ocean of Glass."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.7, 0.85, 1.0, 1)
+weight = 6.5
+value = 4152
+required_level = 87
+max_stack = 1
+model_key = "spike"
+defense = 96.3
+vitality = 19

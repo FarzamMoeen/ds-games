@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "timekeepers_hood"
+display_name = "Timekeeper's Hood"
+description = "Worn by the people of Stillmoment."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.8, 0.82, 0.88, 1)
+weight = 1.6
+value = 3079
+required_level = 81
+max_stack = 1
+defense = 59.6
+endurance = 15
+agility = 10

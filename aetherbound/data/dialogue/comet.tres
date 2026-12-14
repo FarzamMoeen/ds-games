@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "comet"
+lines = "== start
+[quest_ready:starfall_warden] -> warden_turn_in
+[quest_active:starfall_warden] -> warden_waiting
+[quest_available:starfall_warden] -> warden_offer
+[quest_ready:starfall_survey] -> survey_turn_in
+[quest_active:starfall_survey] -> survey_waiting
+[quest_available:starfall_survey] -> survey_offer
+[quest_ready:starfall_welcome] -> welcome_turn_in
+[quest_active:starfall_welcome] -> welcome_waiting
+[quest_available:starfall_welcome] -> welcome_offer
+[quest_done:starfall_warden] -> after_warden
+Comet: The Waystone's lit and the walls are holding. That's a good day on The Starfall Desert.
+-> menu
+== welcome_offer
+Comet: Another climber, still standing. I'm Comet Ashby, star hunter.
+Comet: This is The Starfall Desert, $name. A desert where stars fall like rain.
+Comet: Meet Zenith, stargazer, in camp. Then go and look at The Crater Field, east of here. Only look.
+* I'll do both. -> end {start_quest:starfall_welcome}
+* Later. -> end
+== welcome_waiting
+Comet: Zenith is in camp, The Crater Field is east. Come back when you've seen both.
+== welcome_turn_in
+Comet: So you've seen The Crater Field. Now you know what we're up against.
+{complete_quest:starfall_welcome}
+Comet: Take these. Zenith will want your help, and pays fairly.
+== survey_offer
+Comet: Now I want the whole floor mapped.
+Comet: West lies The Glass Lake. Find it. Then climb The North Road north to The Star Mound and look at The Eighty-Third Gate's seal.
+* I'll go. -> end {start_quest:starfall_survey}
+* Not yet. -> end
+== survey_waiting
+Comet: The Glass Lake to the west, then north to The Star Mound. Look at the seal and come back.
+== survey_turn_in
+Comet: The seal is under a star that hasn't stopped burning. I thought so.
+{complete_quest:starfall_survey}
+{set_flag:eighty_third_gate_unsealed}
+Comet: Starstones set in a ring around it. They draw off the heat, star to star. Stand back.
+-> warden_offer
+== warden_offer
+Comet: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:starfall_warden}
+* Give me a moment. -> end
+== warden_waiting
+Comet: The Eighty-Third Gate is open. The Great Crater is beyond it. Come back.
+-> menu
+== warden_turn_in
+Comet: You came back. The whole floor felt The Falling Star fall.
+{complete_quest:starfall_warden}
+Comet: Take the sigil. Floor Eighty-Four is open above The Star Mound.
+== after_warden
+Comet: Floor Eighty-Four is open above The Star Mound. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Comet: The Spire's eighty-third floor. The Crater Field east, The Glass Lake west, The Star Mound north.
+Comet: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "morgan"
+lines = "== start
+[quest_ready:tidalfort_warden] -> warden_turn_in
+[quest_active:tidalfort_warden] -> warden_waiting
+[quest_available:tidalfort_warden] -> warden_offer
+[quest_ready:tidalfort_survey] -> survey_turn_in
+[quest_active:tidalfort_survey] -> survey_waiting
+[quest_available:tidalfort_survey] -> survey_offer
+[quest_ready:tidalfort_welcome] -> welcome_turn_in
+[quest_active:tidalfort_welcome] -> welcome_waiting
+[quest_available:tidalfort_welcome] -> welcome_offer
+[quest_done:tidalfort_warden] -> after_warden
+Morgan: The Waystone's lit and the walls are holding. That's a good day on The Tidal Fortress.
+-> menu
+== welcome_offer
+Morgan: Another climber, still standing. I'm Morgan Tide, tidewarden.
+Morgan: This is The Tidal Fortress, $name. A fortress the sea swallows twice a day.
+Morgan: Meet Finn, salvage diver, in camp. Then go and look at The Drowned Ramparts, east of here. Only look.
+* I'll do both. -> end {start_quest:tidalfort_welcome}
+* Later. -> end
+== welcome_waiting
+Morgan: Finn is in camp, The Drowned Ramparts is east. Come back when you've seen both.
+== welcome_turn_in
+Morgan: So you've seen The Drowned Ramparts. Now you know what we're up against.
+{complete_quest:tidalfort_welcome}
+Morgan: Take these. Finn will want your help, and pays fairly.
+== survey_offer
+Morgan: Now I want the whole floor mapped.
+Morgan: West lies The Tide Pools. Find it. Then climb The North Road north to The High Keep and look at The Sixty-Seventh Gate's seal.
+* I'll go. -> end {start_quest:tidalfort_survey}
+* Not yet. -> end
+== survey_waiting
+Morgan: The Tide Pools to the west, then north to The High Keep. Look at the seal and come back.
+== survey_turn_in
+Morgan: The gate is under water at high tide and buried in sand at low. I thought so.
+{complete_quest:tidalfort_survey}
+{set_flag:sixty_seventh_gate_unsealed}
+Morgan: Tide Stones laid on the steps. They tell us the one hour when the gate is clear. Stand back.
+-> warden_offer
+== warden_offer
+Morgan: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:tidalfort_warden}
+* Give me a moment. -> end
+== warden_waiting
+Morgan: The Sixty-Seventh Gate is open. The Flooded Hall is beyond it. Come back.
+-> menu
+== warden_turn_in
+Morgan: You came back. The whole floor felt The Tidelord fall.
+{complete_quest:tidalfort_warden}
+Morgan: Take the sigil. Floor Sixty-Eight is open above The High Keep.
+== after_warden
+Morgan: Floor Sixty-Eight is open above The High Keep. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Morgan: The Spire's sixty-seventh floor. The Drowned Ramparts east, The Tide Pools west, The High Keep north.
+Morgan: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

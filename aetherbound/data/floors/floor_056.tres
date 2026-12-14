@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 56
+display_name = "The Silent City of Echoes"
+subtitle = "A city where every sound comes back changed"
+scene_path = "res://scenes/world/floors/floor_056/floor_056.tscn"
+recommended_level = 60
+music_town = "haunt"
+music_wild = "haunt"
+ambience = "haunt"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 3, "mist": 5, "cloudy": 2}
+loading_tips = PackedStringArray("Hushed Thralls come in groups. Keep your back to something solid.", "Echoguard Sentinels block often. Heavy blows and parries open them up.", "Bram buys Caught Words. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Fifty-Sixth Gate waits on The Bell Without a Clapper, north of camp.")

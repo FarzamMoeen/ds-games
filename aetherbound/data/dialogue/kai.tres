@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "kai"
+lines = "== start
+[quest_ready:volcanoisles_warden] -> warden_turn_in
+[quest_active:volcanoisles_warden] -> warden_waiting
+[quest_available:volcanoisles_warden] -> warden_offer
+[quest_ready:volcanoisles_survey] -> survey_turn_in
+[quest_active:volcanoisles_survey] -> survey_waiting
+[quest_available:volcanoisles_survey] -> survey_offer
+[quest_ready:volcanoisles_welcome] -> welcome_turn_in
+[quest_active:volcanoisles_welcome] -> welcome_waiting
+[quest_available:volcanoisles_welcome] -> welcome_offer
+[quest_done:volcanoisles_warden] -> after_warden
+Kai: The Waystone's lit and the walls are holding. That's a good day on The Volcanic Archipelago.
+-> menu
+== welcome_offer
+Kai: Another climber, still standing. I'm Kai Ember, island navigator.
+Kai: This is The Volcanic Archipelago, $name. Islands of fire in a boiling sea.
+Kai: Meet Mahina, obsidian trader, in camp. Then go and look at The Steaming Shoals, east of here. Only look.
+* I'll do both. -> end {start_quest:volcanoisles_welcome}
+* Later. -> end
+== welcome_waiting
+Kai: Mahina is in camp, The Steaming Shoals is east. Come back when you've seen both.
+== welcome_turn_in
+Kai: So you've seen The Steaming Shoals. Now you know what we're up against.
+{complete_quest:volcanoisles_welcome}
+Kai: Take these. Mahina will want your help, and pays fairly.
+== survey_offer
+Kai: Now I want the whole floor mapped.
+Kai: West lies The Boiling Lagoon. Find it. Then climb The North Road north to The Fire Peak and look at The Sixty-Fourth Gate's seal.
+* I'll go. -> end {start_quest:volcanoisles_survey}
+* Not yet. -> end
+== survey_waiting
+Kai: The Boiling Lagoon to the west, then north to The Fire Peak. Look at the seal and come back.
+== survey_turn_in
+Kai: The seal is on an island ringed with boiling water. I thought so.
+{complete_quest:volcanoisles_survey}
+{set_flag:sixty_fourth_gate_unsealed}
+Kai: Fire Coral thrown into the water. It drinks the heat, and the sea calms enough to cross. Stand back.
+-> warden_offer
+== warden_offer
+Kai: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:volcanoisles_warden}
+* Give me a moment. -> end
+== warden_waiting
+Kai: The Sixty-Fourth Gate is open. The Magma Chamber is beyond it. Come back.
+-> menu
+== warden_turn_in
+Kai: You came back. The whole floor felt The Magma Matron fall.
+{complete_quest:volcanoisles_warden}
+Kai: Take the sigil. Floor Sixty-Five is open above The Fire Peak.
+== after_warden
+Kai: Floor Sixty-Five is open above The Fire Peak. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Kai: The Spire's sixty-fourth floor. The Steaming Shoals east, The Boiling Lagoon west, The Fire Peak north.
+Kai: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

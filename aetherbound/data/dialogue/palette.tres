@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "palette"
+lines = "== start
+[quest_ready:painted_warden] -> warden_turn_in
+[quest_active:painted_warden] -> warden_waiting
+[quest_available:painted_warden] -> warden_offer
+[quest_ready:painted_survey] -> survey_turn_in
+[quest_active:painted_survey] -> survey_waiting
+[quest_available:painted_survey] -> survey_offer
+[quest_ready:painted_welcome] -> welcome_turn_in
+[quest_active:painted_welcome] -> welcome_waiting
+[quest_available:painted_welcome] -> welcome_offer
+[quest_done:painted_warden] -> after_warden
+Palette: The Waystone's lit and the walls are holding. That's a good day on The Painted World.
+-> menu
+== welcome_offer
+Palette: Another climber, still standing. I'm Palette Brushwood, painter in residence.
+Palette: This is The Painted World, $name. A world painted by someone who never finished.
+Palette: Meet Gesso, paint merchant, in camp. Then go and look at The Blank Canvas, east of here. Only look.
+* I'll do both. -> end {start_quest:painted_welcome}
+* Later. -> end
+== welcome_waiting
+Palette: Gesso is in camp, The Blank Canvas is east. Come back when you've seen both.
+== welcome_turn_in
+Palette: So you've seen The Blank Canvas. Now you know what we're up against.
+{complete_quest:painted_welcome}
+Palette: Take these. Gesso will want your help, and pays fairly.
+== survey_offer
+Palette: Now I want the whole floor mapped.
+Palette: West lies The Watercolour Lake. Find it. Then climb The North Road north to The Frame Crown and look at The Fifty-Fourth Gate's seal.
+* I'll go. -> end {start_quest:painted_survey}
+* Not yet. -> end
+== survey_waiting
+Palette: The Watercolour Lake to the west, then north to The Frame Crown. Look at the seal and come back.
+== survey_turn_in
+Palette: The gate is only painted on. There's no gate there at all. I thought so.
+{complete_quest:painted_survey}
+{set_flag:fifty_fourth_gate_unsealed}
+Palette: Living Pigment, painted over it. Paint enough, and it becomes a real gate. Stand back.
+-> warden_offer
+== warden_offer
+Palette: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:painted_warden}
+* Give me a moment. -> end
+== warden_waiting
+Palette: The Fifty-Fourth Gate is open. The Gallery is beyond it. Come back.
+-> menu
+== warden_turn_in
+Palette: You came back. The whole floor felt The Painter fall.
+{complete_quest:painted_warden}
+Palette: Take the sigil. Floor Fifty-Five is open above The Frame Crown.
+== after_warden
+Palette: Floor Fifty-Five is open above The Frame Crown. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Palette: The Spire's fifty-fourth floor. The Blank Canvas east, The Watercolour Lake west, The Frame Crown north.
+Palette: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "halo_shield"
+display_name = "Halo Shield"
+description = "A shield carried on The Heaven's Gate Meadows."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(1.0, 0.95, 0.7, 1)
+weight = 6.5
+value = 3833
+required_level = 82
+max_stack = 1
+model_key = "badge"
+defense = 91.1
+vitality = 18

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "censer_shield"
+display_name = "Censer Shield"
+description = "A shield carried on The Ash Cathedral."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.85, 0.5, 0.3, 1)
+weight = 6.5
+value = 2716
+required_level = 63
+max_stack = 1
+model_key = "spike"
+defense = 71.8
+vitality = 13

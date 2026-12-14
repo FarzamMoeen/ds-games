@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "fallen_stone"
+display_name = "Fallen Keystone"
+description = "A stone from the floor that fell. Crag says one day someone will rebuild it."
+kind = 2
+slot = 0
+icon = "dust"
+icon_colour = Color(0.65, 0.62, 0.55, 1)
+weight = 0.4
+value = 73
+required_level = 1
+max_stack = 30
+can_roll_rarity = false

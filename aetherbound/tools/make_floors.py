@@ -22,11 +22,12 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from floorgen import ROOT, build_floor  # noqa: E402
 from themes_21_50 import themes as themes_21_50  # noqa: E402
+from themes_51_90 import themes as themes_51_90  # noqa: E402
 from make_floors_3_5 import (F3, F4, F5, ARENA_TIPS, LORE_SPOTS, eq, guide_dialogue, material,  # noqa: E402
                              merchant_dialogue, npcs, quests, spawners, story_set)
 
-LAST = 50
-LANDMARKS = {10: 1.6, 20: 1.35, 25: 1.7, 30: 1.3, 40: 1.45, 50: 1.8}
+LAST = 90
+LANDMARKS = {10: 1.6, 20: 1.35, 25: 1.7, 30: 1.3, 40: 1.45, 50: 1.8, 60: 1.5, 66: 1.3, 70: 1.4, 75: 1.7, 80: 1.6, 88: 1.2, 90: 1.6}
 _ONES = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
          "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"]
 _TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"]
@@ -483,11 +484,12 @@ THEMES = {
 }
 
 THEMES.update(themes_21_50(T, palette))
+THEMES.update(themes_51_90(T, palette, ordinal))
 
 
 def first_name(full):
     parts = full.split()
-    return parts[1] if parts[0] in ("Sir", "Brother", "Sister", "Captain", "Doctor", "Lady", "Queen", "King", "Old") else parts[0]
+    return parts[1] if parts[0] in ("Sir", "Brother", "Sister", "Captain", "Doctor", "Lady", "Queen", "King", "Old", "Lord", "Conductor", "Ringmaster", "Jailer", "Ma") else parts[0]
 
 
 # Writing a theme leaves out is built from its own places and people.
@@ -501,7 +503,7 @@ for n, th in THEMES.items():
         th["lore"] = [f"The {th['camp_name']} Stone", f"A stone at the edge of {th['camp_name']}, scratched with tallies. Each mark is a climber who arrived.\n\nThe Lanternbearers add one for every newcomer. Yours is the newest, still pale against the old ones.",
                       "The Builders' Marker", f"A brass marker half-buried at {a}: LUMEN FORGE · BIOME {n} · {th['name'].upper()}.\n\nUnderneath, someone has carved a lantern.",
                       f"The {ORDINALS[n]} Seal", f"Around the {ORDINALS[n]} Gate's arch: THE WARDEN SLEEPS UNTIL THE CLIMB REMEMBERS {th['name'].upper().replace('THE ', '')}.\n\nThe letters are worn smooth where hands have touched them. Climbers touch the seal for luck before they go through.",
-                      f"{th['boss'][1]}'s Tally", f"In {th['arena'][1]}, tally marks cover one wall: every climber who turned back.\n\nThe newest marks are cut deeper than the old ones, as if whoever makes them has started to enjoy it."]
+                      f"{th['boss'][1]}'s Tally" if len(th['boss'][1]) <= 21 else "The Warden's Tally", f"In {th['arena'][1]}, tally marks cover one wall: every climber who turned back.\n\nThe newest marks are cut deeper than the old ones, as if whoever makes them has started to enjoy it."]
     th.setdefault("arrival", [f"The Waystone lets go, and you are on Floor {n}.", f"{th['subtitle']}. To the north, the {ORDINALS[n]} Gate waits on {th['ridge'][0]}."])
     th.setdefault("arrival_guide", f"{first_name(th['guide'][1])}: Welcome, climber. Keep close to the Waystone until you know the floor.")
     th.setdefault("gate_wakes", f"On {th['ridge'][0]}, the {ORDINALS[n]} Gate's seal breaks with a sound like a bell.")
@@ -622,7 +624,7 @@ def themed(n, th):
                   if is_last else f"{G}: {th['next_hint']} The Waystone will take you when you're ready.")
     cfg = {
         "n": n, "key": key, "name": th["name"], "subtitle": th["subtitle"], "level": L, "music": (th["music"], th["music"]),
-        "ambience": th["music"], "footsteps": th["footsteps"], "seed": th["seed"], "hills": th["hills"], "weather": th["weather"],
+        "ambience": th.get("ambience", th["music"]), "footsteps": th["footsteps"], "seed": th["seed"], "hills": th["hills"], "weather": th["weather"],
         "tips": [f"{th['thrall'][1]}s come in groups. Keep your back to something solid.",
                  f"{th['sentinel'][1]}s block often. Heavy blows and parries open them up.",
                  f"{M} buys {mat_name}s. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.",
@@ -696,7 +698,7 @@ def themed(n, th):
                 "material": mat_id, "boss": boss_id, "boss_name": boss_name, "arena": arena_key, "gate": gate_key,
                 "camp": th["camp_name"], "site_a": th["site_a"][0], "site_b": th["site_b"][0], "ridge": th["ridge"][0],
                 "music": th["music"], "level": L + 1, "sigil": f"sigil_of_the_{gate_key}", "after": w_after, "unlocks": unlocks,
-                "name": th["name"], "guide_short": G}
+                "name": th["name"], "guide_short": G, "ambience": th.get("ambience", th["music"])}
     return cfg, manifest
 
 
@@ -706,7 +708,7 @@ def manifest_3_5(cfg, after, sigil):
             "material": [k for k, v in cfg["items"].items() if v.get("kind") == 2][0], "boss": cfg["boss"]["id"],
             "boss_name": cfg["boss"]["name"], "arena": cfg["arena"]["key"], "gate": cfg["gate"]["key"], "camp": cfg["camp"]["name"],
             "site_a": cfg["sites"][0]["name"], "site_b": cfg["sites"][1]["name"], "ridge": cfg["ridge"]["name"], "music": cfg["music"][0],
-            "level": cfg["level"] + 1, "sigil": sigil, "after": after, "unlocks": cfg["boss"]["unlocks"], "name": cfg["name"],
+            "level": cfg["level"] + 1, "sigil": sigil, "after": after, "unlocks": cfg["boss"]["unlocks"], "name": cfg["name"], "ambience": cfg["ambience"],
             "guide_short": cfg["npcs"][0]["name"].split()[-1] if cfg["npcs"][0]["name"].startswith("Sister") else cfg["npcs"][0]["name"].split()[0]}
 
 

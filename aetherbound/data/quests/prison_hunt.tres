@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/jailers_blade.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 0
+target = "prisoner_thrall"
+count = 6
+text = "Break Unchained Prisoners"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "jailer_sentinel"
+count = 2
+text = "Bring down Jailer Sentinels"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 1
+target = "cell_key"
+count = 4
+text = "Gather Cell Keys"
+
+[resource]
+script = ExtResource("1_q")
+id = "prison_hunt"
+title = "Cell Keys for Lockett"
+description = "Unchained Prisoners haunt The Cell Blocks, and Jailer Sentinels guard them. They carry Cell Keys, and I need them."
+giver_npc = "lock"
+giver_name = "Lockett Reed"
+turn_in_npc = "lock"
+turn_in_text = "Return to Lockett"
+prerequisite = "prison_welcome"
+min_level = 85
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 24576
+reward_gold = 2982
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 2

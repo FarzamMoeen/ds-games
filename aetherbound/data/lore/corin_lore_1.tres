@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "corin_lore_1"
+title = "Corin's Confession"
+location = "Drafting Camp"
+floor_number = 75
+text = "Pinned to the drafting table: I didn't lock anyone in. I came into Lumen after my testers and the Undercurrent took the login with me inside.
+
+The announcement was the only thing I could think of. A reason to climb. The climb is the override."

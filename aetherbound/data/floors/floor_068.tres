@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 68
+display_name = "The Mirror of the Past"
+subtitle = "A floor that shows you where you came from"
+scene_path = "res://scenes/world/floors/floor_068/floor_068.tscn"
+recommended_level = 70
+music_town = "mirrorfall"
+music_wild = "mirrorfall"
+ambience = "mirrorfall"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 5, "mist": 5}
+loading_tips = PackedStringArray("Remembered Thralls come in groups. Keep your back to something solid.", "Regret Sentinels block often. Heavy blows and parries open them up.", "Thimble buys Memory Glasss. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Sixty-Eighth Gate waits on The Mirror, north of camp.")

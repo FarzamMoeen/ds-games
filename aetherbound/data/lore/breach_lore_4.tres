@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "breach_lore_4"
+title = "What Came Through"
+location = "The Breach"
+floor_number = 60
+text = "In the Breach itself, the Undercurrent is closer than anywhere else. It is not angry. It is curious.
+
+It asks every climber the same question: why do you keep going up?"

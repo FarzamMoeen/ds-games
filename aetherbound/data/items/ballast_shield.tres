@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "ballast_shield"
+display_name = "Ballast Shield"
+description = "A shield carried on The Gravity Islands."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.7, 0.72, 0.8, 1)
+weight = 6.5
+value = 2380
+required_level = 57
+max_stack = 1
+model_key = "round"
+defense = 65.5
+vitality = 12

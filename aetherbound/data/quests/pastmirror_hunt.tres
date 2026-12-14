@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/remembrance_edge.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 0
+target = "memory_thrall"
+count = 6
+text = "Break Remembered Thralls"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "regret_sentinel"
+count = 2
+text = "Bring down Regret Sentinels"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 1
+target = "memory_glass"
+count = 4
+text = "Gather Memory Glasss"
+
+[resource]
+script = ExtResource("1_q")
+id = "pastmirror_hunt"
+title = "Memory Glasss for Thimble"
+description = "Remembered Thralls haunt The Floor One Fields, and Regret Sentinels guard them. They carry Memory Glasss, and I need them."
+giver_npc = "thimble"
+giver_name = "Thimble Grey"
+turn_in_npc = "thimble"
+turn_in_text = "Return to Thimble"
+prerequisite = "pastmirror_welcome"
+min_level = 70
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 18496
+reward_gold = 2467
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 2

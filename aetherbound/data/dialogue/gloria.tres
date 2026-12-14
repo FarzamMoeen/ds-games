@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "gloria"
+lines = "== start
+[quest_ready:everyboss_warden] -> warden_turn_in
+[quest_active:everyboss_warden] -> warden_waiting
+[quest_available:everyboss_warden] -> warden_offer
+[quest_ready:everyboss_survey] -> survey_turn_in
+[quest_active:everyboss_survey] -> survey_waiting
+[quest_available:everyboss_survey] -> survey_offer
+[quest_ready:everyboss_welcome] -> welcome_turn_in
+[quest_active:everyboss_welcome] -> welcome_waiting
+[quest_available:everyboss_welcome] -> welcome_offer
+[quest_done:everyboss_warden] -> after_warden
+Gloria: The Waystone's lit and the walls are holding. That's a good day on The Hall of Every Boss.
+-> menu
+== welcome_offer
+Gloria: Another climber, still standing. I'm Gloria Laurel, keeper of trophies.
+Gloria: This is The Hall of Every Boss, $name. A hall where every warden you beat is waiting again.
+Gloria: Meet Brannoc, veteran smith, in camp. Then go and look at The Trophy Halls, east of here. Only look.
+* I'll do both. -> end {start_quest:everyboss_welcome}
+* Later. -> end
+== welcome_waiting
+Gloria: Brannoc is in camp, The Trophy Halls is east. Come back when you've seen both.
+== welcome_turn_in
+Gloria: So you've seen The Trophy Halls. Now you know what we're up against.
+{complete_quest:everyboss_welcome}
+Gloria: Take these. Brannoc will want your help, and pays fairly.
+== survey_offer
+Gloria: Now I want the whole floor mapped.
+Gloria: West lies The Victory Pool. Find it. Then climb The North Road north to The Champion's Stair and look at The Eighty-Sixth Gate's seal.
+* I'll go. -> end {start_quest:everyboss_survey}
+* Not yet. -> end
+== survey_waiting
+Gloria: The Victory Pool to the west, then north to The Champion's Stair. Look at the seal and come back.
+== survey_turn_in
+Gloria: The gate shows every warden you've beaten, and asks if you could do it again. I thought so.
+{complete_quest:everyboss_survey}
+{set_flag:eighty_sixth_gate_unsealed}
+Gloria: Warden Trophies set before it. You already did. Stand back.
+-> warden_offer
+== warden_offer
+Gloria: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:everyboss_warden}
+* Give me a moment. -> end
+== warden_waiting
+Gloria: The Eighty-Sixth Gate is open. The Gauntlet is beyond it. Come back.
+-> menu
+== warden_turn_in
+Gloria: You came back. The whole floor felt The Gauntlet fall.
+{complete_quest:everyboss_warden}
+Gloria: Take the sigil. Floor Eighty-Seven is open above The Champion's Stair.
+== after_warden
+Gloria: Floor Eighty-Seven is open above The Champion's Stair. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Gloria: The Spire's eighty-sixth floor. The Trophy Halls east, The Victory Pool west, The Champion's Stair north.
+Gloria: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

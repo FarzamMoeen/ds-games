@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "bodkin"
+lines = "== start
+[quest_ready:stitched_hunt] -> hunt_turn_in
+[quest_active:stitched_hunt] -> hunt_waiting
+[quest_available:stitched_hunt] -> hunt_offer
+[quest_active:stitched_welcome, !flag:met_bodkin] -> first_meet
+Bodkin: Stores are open. Gold or Floor Threads, I take both.
+-> menu
+== first_meet
+{set_flag:met_bodkin}
+Bodkin: Tamsk sent you. Bodkin Thread, patcher. Whatever you need on The Stitched Floors, I've got it or I can get it.
+-> menu
+== hunt_offer
+Bodkin: Seamstitched Thralls haunt The Torn Seam, and Patchwork Sentinels guard them. They carry Floor Threads, and I need them.
+Bodkin: Break six Seamstitched Thralls and two Patchwork Sentinels, and bring me four Floor Threads.
+* Consider it done. -> end {start_quest:stitched_hunt}
+* Not today. -> end
+== hunt_waiting
+Bodkin: Six Seamstitched Thralls, two Patchwork Sentinels, four Floor Threads. The Torn Seam is east.
+== hunt_turn_in
+Bodkin: Floor Threads, and good ones. Hand them over.
+{complete_quest:stitched_hunt}
+Bodkin: That blade's the best I've made this season. Tamsk was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

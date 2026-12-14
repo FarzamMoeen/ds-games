@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "seconda"
+lines = "== start
+[quest_ready:frozentime_hunt] -> hunt_turn_in
+[quest_active:frozentime_hunt] -> hunt_waiting
+[quest_available:frozentime_hunt] -> hunt_offer
+[quest_active:frozentime_welcome, !flag:met_seconda] -> first_meet
+Seconda: Stores are open. Gold or Loose Seconds, I take both.
+-> menu
+== first_meet
+{set_flag:met_seconda}
+Seconda: Tempo sent you. Seconda Tick, time merchant. Whatever you need on The Frozen Time, I've got it or I can get it.
+-> menu
+== hunt_offer
+Seconda: Frozen Thralls haunt The Frozen Battle, and Stillwatch Sentinels guard them. They carry Loose Seconds, and I need them.
+Seconda: Break six Frozen Thralls and two Stillwatch Sentinels, and bring me four Loose Seconds.
+* Consider it done. -> end {start_quest:frozentime_hunt}
+* Not today. -> end
+== hunt_waiting
+Seconda: Six Frozen Thralls, two Stillwatch Sentinels, four Loose Seconds. The Frozen Battle is east.
+== hunt_turn_in
+Seconda: Loose Seconds, and good ones. Hand them over.
+{complete_quest:frozentime_hunt}
+Seconda: That blade's the best I've made this season. Tempo was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

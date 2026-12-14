@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "memory_shield"
+display_name = "Memory Shield"
+description = "A shield carried on The Storm of Memories."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.7, 0.72, 0.9, 1)
+weight = 6.5
+value = 4260
+required_level = 89
+max_stack = 1
+model_key = "badge"
+defense = 98.1
+vitality = 19

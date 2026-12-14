@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 85
+display_name = "The Prison of the Undercurrent"
+subtitle = "Where the Spire's makers tried to cage the Undercurrent"
+scene_path = "res://scenes/world/floors/floor_085/floor_085.tscn"
+recommended_level = 85
+music_town = "undercurrent"
+music_wild = "undercurrent"
+ambience = "undercurrent"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"mist": 6, "cloudy": 3, "clear": 1}
+loading_tips = PackedStringArray("Unchained Prisoners come in groups. Keep your back to something solid.", "Jailer Sentinels block often. Heavy blows and parries open them up.", "Lockett buys Cell Keys. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Eighty-Fifth Gate waits on The Gaol Tower, north of camp.")

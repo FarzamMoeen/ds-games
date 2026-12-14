@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "tempo"
+lines = "== start
+[quest_ready:frozentime_warden] -> warden_turn_in
+[quest_active:frozentime_warden] -> warden_waiting
+[quest_available:frozentime_warden] -> warden_offer
+[quest_ready:frozentime_survey] -> survey_turn_in
+[quest_active:frozentime_survey] -> survey_waiting
+[quest_available:frozentime_survey] -> survey_offer
+[quest_ready:frozentime_welcome] -> welcome_turn_in
+[quest_active:frozentime_welcome] -> welcome_waiting
+[quest_available:frozentime_welcome] -> welcome_offer
+[quest_done:frozentime_warden] -> after_warden
+Tempo: The Waystone's lit and the walls are holding. That's a good day on The Frozen Time.
+-> menu
+== welcome_offer
+Tempo: Another climber, still standing. I'm Tempo Hourglass, the only one moving.
+Tempo: This is The Frozen Time, $name. A floor where time stopped, mid-moment.
+Tempo: Meet Seconda, time merchant, in camp. Then go and look at The Frozen Battle, east of here. Only look.
+* I'll do both. -> end {start_quest:frozentime_welcome}
+* Later. -> end
+== welcome_waiting
+Tempo: Seconda is in camp, The Frozen Battle is east. Come back when you've seen both.
+== welcome_turn_in
+Tempo: So you've seen The Frozen Battle. Now you know what we're up against.
+{complete_quest:frozentime_welcome}
+Tempo: Take these. Seconda will want your help, and pays fairly.
+== survey_offer
+Tempo: Now I want the whole floor mapped.
+Tempo: West lies The Still Fountain. Find it. Then climb The North Road north to The Clock Spire and look at The Seventy-Ninth Gate's seal.
+* I'll go. -> end {start_quest:frozentime_survey}
+* Not yet. -> end
+== survey_waiting
+Tempo: The Still Fountain to the west, then north to The Clock Spire. Look at the seal and come back.
+== survey_turn_in
+Tempo: The gate is frozen in the moment before it opened. I thought so.
+{complete_quest:frozentime_survey}
+{set_flag:seventy_ninth_gate_unsealed}
+Tempo: Loose Seconds let out at the gate. Enough of them, and the moment moves on. Stand back.
+-> warden_offer
+== warden_offer
+Tempo: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:frozentime_warden}
+* Give me a moment. -> end
+== warden_waiting
+Tempo: The Seventy-Ninth Gate is open. The Stopped Hall is beyond it. Come back.
+-> menu
+== warden_turn_in
+Tempo: You came back. The whole floor felt The Stopped Clock fall.
+{complete_quest:frozentime_warden}
+Tempo: Take the sigil. Floor Eighty is open above The Clock Spire.
+== after_warden
+Tempo: Floor Eighty is open above The Clock Spire. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Tempo: The Spire's seventy-ninth floor. The Frozen Battle east, The Still Fountain west, The Clock Spire north.
+Tempo: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

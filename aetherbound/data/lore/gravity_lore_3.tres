@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "gravity_lore_3"
+title = "The Fifty-Second Seal"
+location = "The Pinned Crown"
+floor_number = 52
+text = "Around the Fifty-Second Gate's arch: THE WARDEN SLEEPS UNTIL THE CLIMB REMEMBERS GRAVITY ISLANDS.
+
+The letters are worn smooth where hands have touched them. Climbers touch the seal for luck before they go through."

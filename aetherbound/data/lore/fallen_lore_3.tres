@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "fallen_lore_3"
+title = "The Seal of Names"
+location = "The Vigil Crown"
+floor_number = 80
+text = "The seal on the Eightieth Gate is a list that never ends. The Undercurrent built it from everyone it kept.
+
+It cannot hold if every name is spoken by someone who remembers."

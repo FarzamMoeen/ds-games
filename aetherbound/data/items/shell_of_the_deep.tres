@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "shell_of_the_deep"
+display_name = "Shell of the Deep"
+description = "A shield carried on The Abyssal Trench."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.3, 0.9, 0.8, 1)
+weight = 6.5
+value = 2427
+required_level = 58
+max_stack = 1
+model_key = "badge"
+defense = 66.4
+vitality = 12

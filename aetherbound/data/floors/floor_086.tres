@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 86
+display_name = "The Hall of Every Boss"
+subtitle = "A hall where every warden you beat is waiting again"
+scene_path = "res://scenes/world/floors/floor_086/floor_086.tscn"
+recommended_level = 86
+music_town = "bastion"
+music_wild = "bastion"
+ambience = "bastion"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 4, "cloudy": 4, "mist": 2}
+loading_tips = PackedStringArray("Trophy Thralls come in groups. Keep your back to something solid.", "Champion Echos block often. Heavy blows and parries open them up.", "Brannoc buys Warden Trophys. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Eighty-Sixth Gate waits on The Champion's Stair, north of camp.")

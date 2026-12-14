@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "bram2"
+lines = "== start
+[quest_ready:lasttown_hunt] -> hunt_turn_in
+[quest_active:lasttown_hunt] -> hunt_waiting
+[quest_available:lasttown_hunt] -> hunt_offer
+[quest_active:lasttown_welcome, !flag:met_bram2] -> first_meet
+Bramwell: Stores are open. Gold or Hearth Embers, I take both.
+-> menu
+== first_meet
+{set_flag:met_bram2}
+Bramwell: Ottoline sent you. Bramwell Home, innkeeper. Whatever you need on The Last Town, I've got it or I can get it.
+-> menu
+== hunt_offer
+Bramwell: Homesick Thralls haunt The Empty Houses, and Doorstep Sentinels guard them. They carry Hearth Embers, and I need them.
+Bramwell: Break six Homesick Thralls and two Doorstep Sentinels, and bring me four Hearth Embers.
+* Consider it done. -> end {start_quest:lasttown_hunt}
+* Not today. -> end
+== hunt_waiting
+Bramwell: Six Homesick Thralls, two Doorstep Sentinels, four Hearth Embers. The Empty Houses is east.
+== hunt_turn_in
+Bramwell: Hearth Embers, and good ones. Hand them over.
+{complete_quest:lasttown_hunt}
+Bramwell: That blade's the best I've made this season. Ottoline was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

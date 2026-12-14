@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 72
+display_name = "The Nightmare Carnival"
+subtitle = "A carnival that never closes, and never lets you leave"
+scene_path = "res://scenes/world/floors/floor_072/floor_072.tscn"
+recommended_level = 74
+music_town = "carnival"
+music_wild = "carnival"
+ambience = "carnival"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 2, "mist": 6, "cloudy": 2}
+loading_tips = PackedStringArray("Grinning Thralls come in groups. Keep your back to something solid.", "Strongman Sentinels block often. Heavy blows and parries open them up.", "Jinx buys Prize Tickets. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Seventy-Second Gate waits on The Big Top, north of camp.")

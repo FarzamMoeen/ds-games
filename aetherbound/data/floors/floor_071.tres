@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 71
+display_name = "The Overgrown Wreckage"
+subtitle = "The ruins of a floor that fell, grown over"
+scene_path = "res://scenes/world/floors/floor_071/floor_071.tscn"
+recommended_level = 73
+music_town = "thornwild"
+music_wild = "thornwild"
+ambience = "thornwild"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 3, "rain": 4, "mist": 3}
+loading_tips = PackedStringArray("Overgrown Thralls come in groups. Keep your back to something solid.", "Wreck Sentinels block often. Heavy blows and parries open them up.", "Crag buys Fallen Keystones. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Seventy-First Gate waits on The Broken Crown, north of camp.")

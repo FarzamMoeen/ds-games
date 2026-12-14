@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/characters/enemies/skeleton/skeleton_model.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/characters/kaykit_skeletons/Skeleton_Minion.glb" id="2_model"]
+[ext_resource type="PackedScene" path="res://assets/characters/kaykit_skeletons/Skeleton_Blade.gltf" id="3_weapon"]
+
+[node name="FloatingThrallModel" type="Node3D"]
+script = ExtResource("1_script")
+weapon_scene = ExtResource("3_weapon")
+target_height = 1.8
+tint = Color(0.85, 0.9, 1.0, 1)
+
+[node name="Skeleton_Minion" parent="." instance=ExtResource("2_model")]

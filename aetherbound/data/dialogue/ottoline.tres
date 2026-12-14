@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "ottoline"
+lines = "== start
+[quest_ready:lasttown_warden] -> warden_turn_in
+[quest_active:lasttown_warden] -> warden_waiting
+[quest_available:lasttown_warden] -> warden_offer
+[quest_ready:lasttown_survey] -> survey_turn_in
+[quest_active:lasttown_survey] -> survey_waiting
+[quest_available:lasttown_survey] -> survey_offer
+[quest_ready:lasttown_welcome] -> welcome_turn_in
+[quest_active:lasttown_welcome] -> welcome_waiting
+[quest_available:lasttown_welcome] -> welcome_offer
+[quest_done:lasttown_warden] -> after_warden
+Ottoline: The Waystone's lit and the walls are holding. That's a good day on The Last Town.
+-> menu
+== welcome_offer
+Ottoline: Another climber, still standing. I'm Ottoline Last, keeper of the final waystone.
+Ottoline: This is the Last Town, $name. The Final Waystone. Above us it's only the climb to the Keystone. Everyone who gets this far rests here first. Most stay longer than they meant to.
+Ottoline: Meet Bramwell, innkeeper, in camp. Then go and look at The Empty Houses, east of here. Only look.
+* I'll do both. -> end {start_quest:lasttown_welcome}
+* Later. -> end
+== welcome_waiting
+Ottoline: Bramwell is in camp, The Empty Houses is east. Come back when you've seen both.
+== welcome_turn_in
+Ottoline: So you've seen The Empty Houses. Now you know what we're up against.
+{complete_quest:lasttown_welcome}
+Ottoline: Take these. Bramwell will want your help, and pays fairly.
+== survey_offer
+Ottoline: Now I want the whole floor mapped.
+Ottoline: West lies The Mill Pond. Find it. Then climb The North Road north to The Final Waystone Hill and look at The Eighty-Eighth Gate's seal.
+* I'll go. -> end {start_quest:lasttown_survey}
+* Not yet. -> end
+== survey_waiting
+Ottoline: The Mill Pond to the west, then north to The Final Waystone Hill. Look at the seal and come back.
+== survey_turn_in
+Ottoline: The gate is barred by something that just wants you to stay. Here, where it's warm. I thought so.
+{complete_quest:lasttown_survey}
+{set_flag:eighty_eighth_gate_unsealed}
+Ottoline: Hearth Embers carried up to the gate. You take home with you. You don't need to stay. Stand back.
+-> warden_offer
+== warden_offer
+Ottoline: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:lasttown_warden}
+* Give me a moment. -> end
+== warden_waiting
+Ottoline: The Eighty-Eighth Gate is open. The Hearth Hall is beyond it. Come back.
+-> menu
+== warden_turn_in
+Ottoline: You came back. The whole floor felt The Homesickness fall.
+{complete_quest:lasttown_warden}
+Ottoline: Take the sigil. Floor Eighty-Nine is open above The Final Waystone Hill.
+== after_warden
+Ottoline: Floor Eighty-Nine is open above the hill. Two floors to the Keystone's approach. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Ottoline: The Spire's eighty-eighth floor. The Last Town. The Empty Houses east, the Mill Pond west, the Final Waystone Hill north.
+Ottoline: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

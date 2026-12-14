@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/wavecut_sword.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 0
+target = "crystal_sailor"
+count = 6
+text = "Break Crystalline Sailors"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "wave_sentinel"
+count = 2
+text = "Bring down Frozen Wave Sentinels"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 1
+target = "sea_crystal"
+count = 4
+text = "Gather Sea Crystals"
+
+[resource]
+script = ExtResource("1_q")
+id = "crystalsea_hunt"
+title = "Sea Crystals for Gem"
+description = "Crystalline Sailors haunt The Frozen Breakers, and Frozen Wave Sentinels guard them. They carry Sea Crystals, and I need them."
+giver_npc = "gem"
+giver_name = "Gem Hollis"
+turn_in_npc = "gem"
+turn_in_text = "Return to Gem"
+prerequisite = "crystalsea_welcome"
+min_level = 61
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 14881
+reward_gold = 2134
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 2

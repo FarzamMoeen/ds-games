@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "the_gatekeepers_summit_axe"
+display_name = "The Gatekeeper's Summit Axe"
+description = "The Gatekeeper of the Summit's own weapon, taken in The Threshold of the Keystone."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(0.95, 0.9, 0.7, 1)
+weight = 8.0
+value = 11255
+required_level = 92
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 367.4
+strength = 26
+agility = 17

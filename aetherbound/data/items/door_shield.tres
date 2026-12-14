@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "door_shield"
+display_name = "Door Shield"
+description = "A shield carried on The Labyrinth of Doors."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.75, 0.65, 0.55, 1)
+weight = 6.5
+value = 2912
+required_level = 66
+max_stack = 1
+model_key = "spike"
+defense = 75.4
+vitality = 14

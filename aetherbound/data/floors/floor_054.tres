@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 54
+display_name = "The Painted World"
+subtitle = "A world painted by someone who never finished"
+scene_path = "res://scenes/world/floors/floor_054/floor_054.tscn"
+recommended_level = 58
+music_town = "bloom"
+music_wild = "bloom"
+ambience = "bloom"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 7, "cloudy": 2, "rain": 1}
+loading_tips = PackedStringArray("Unfinished Thralls come in groups. Keep your back to something solid.", "Oilpaint Sentinels block often. Heavy blows and parries open them up.", "Gesso buys Living Pigments. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Fifty-Fourth Gate waits on The Frame Crown, north of camp.")

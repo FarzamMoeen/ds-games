@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "fallen_lore_4"
+title = "What the Fallen Want"
+location = "The Hall of the Fallen"
+floor_number = 80
+text = "In the Hall of the Fallen, the echoes do not ask for revenge. They ask the same thing, over and over.
+
+KEEP CLIMBING. TURN THE KEYSTONE. WAKE US UP."

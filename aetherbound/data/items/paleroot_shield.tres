@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "paleroot_shield"
+display_name = "Paleroot Shield"
+description = "A shield carried on The Sunless Jungle."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.4, 0.7, 0.5, 1)
+weight = 6.5
+value = 3468
+required_level = 76
+max_stack = 1
+model_key = "rectangle"
+defense = 85.0
+vitality = 16

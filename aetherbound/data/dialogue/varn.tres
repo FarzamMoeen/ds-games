@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "varn"
+lines = "== start
+[quest_ready:blackice_hunt] -> hunt_turn_in
+[quest_active:blackice_hunt] -> hunt_waiting
+[quest_available:blackice_hunt] -> hunt_offer
+[quest_active:blackice_welcome, !flag:met_varn] -> first_meet
+Varn: Stores are open. Gold or Black Ices, I take both.
+-> menu
+== first_meet
+{set_flag:met_varn}
+Varn: Astrid sent you. Varn Pick, ice miner. Whatever you need on The Black-Ice Peaks, I've got it or I can get it.
+-> menu
+== hunt_offer
+Varn: Black Ice Thralls haunt The Frozen Pass, and Glacial Knights guard them. They carry Black Ices, and I need them.
+Varn: Break six Black Ice Thralls and two Glacial Knights, and bring me four Black Ices.
+* Consider it done. -> end {start_quest:blackice_hunt}
+* Not today. -> end
+== hunt_waiting
+Varn: Six Black Ice Thralls, two Glacial Knights, four Black Ices. The Frozen Pass is east.
+== hunt_turn_in
+Varn: Black Ices, and good ones. Hand them over.
+{complete_quest:blackice_hunt}
+Varn: That blade's the best I've made this season. Astrid was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

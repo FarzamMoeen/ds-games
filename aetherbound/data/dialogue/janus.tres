@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "janus"
+lines = "== start
+[quest_ready:doors_warden] -> warden_turn_in
+[quest_active:doors_warden] -> warden_waiting
+[quest_available:doors_warden] -> warden_offer
+[quest_ready:doors_survey] -> survey_turn_in
+[quest_active:doors_survey] -> survey_waiting
+[quest_available:doors_survey] -> survey_offer
+[quest_ready:doors_welcome] -> welcome_turn_in
+[quest_active:doors_welcome] -> welcome_waiting
+[quest_available:doors_welcome] -> welcome_offer
+[quest_done:doors_warden] -> after_warden
+Janus: The Waystone's lit and the walls are holding. That's a good day on The Labyrinth of Doors.
+-> menu
+== welcome_offer
+Janus: Another climber, still standing. I'm Janus Hinge, doorkeeper.
+Janus: This is The Labyrinth of Doors, $name. A maze where every door leads somewhere else.
+Janus: Meet Latch, locksmith, in camp. Then go and look at The Hall of a Thousand Doors, east of here. Only look.
+* I'll do both. -> end {start_quest:doors_welcome}
+* Later. -> end
+== welcome_waiting
+Janus: Latch is in camp, The Hall of a Thousand Doors is east. Come back when you've seen both.
+== welcome_turn_in
+Janus: So you've seen The Hall of a Thousand Doors. Now you know what we're up against.
+{complete_quest:doors_welcome}
+Janus: Take these. Latch will want your help, and pays fairly.
+== survey_offer
+Janus: Now I want the whole floor mapped.
+Janus: West lies The Open Door. Find it. Then climb The North Road north to The Last Door and look at The Sixty-Third Gate's seal.
+* I'll go. -> end {start_quest:doors_survey}
+* Not yet. -> end
+== survey_waiting
+Janus: The Open Door to the west, then north to The Last Door. Look at the seal and come back.
+== survey_turn_in
+Janus: Behind the gate is another gate, and another, forever. I thought so.
+{complete_quest:doors_survey}
+{set_flag:sixty_third_gate_unsealed}
+Janus: Skeleton Keys turned in every lock at once. Then the last door is the right one. Stand back.
+-> warden_offer
+== warden_offer
+Janus: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:doors_warden}
+* Give me a moment. -> end
+== warden_waiting
+Janus: The Sixty-Third Gate is open. The Room Behind Every Door is beyond it. Come back.
+-> menu
+== warden_turn_in
+Janus: You came back. The whole floor felt The Doorman fall.
+{complete_quest:doors_warden}
+Janus: Take the sigil. Floor Sixty-Four is open above The Last Door.
+== after_warden
+Janus: Floor Sixty-Four is open above The Last Door. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Janus: The Spire's sixty-third floor. The Hall of a Thousand Doors east, The Open Door west, The Last Door north.
+Janus: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

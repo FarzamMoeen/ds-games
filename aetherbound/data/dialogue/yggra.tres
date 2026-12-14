@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "yggra"
+lines = "== start
+[quest_ready:worldroots_warden] -> warden_turn_in
+[quest_active:worldroots_warden] -> warden_waiting
+[quest_available:worldroots_warden] -> warden_offer
+[quest_ready:worldroots_survey] -> survey_turn_in
+[quest_active:worldroots_survey] -> survey_waiting
+[quest_available:worldroots_survey] -> survey_offer
+[quest_ready:worldroots_welcome] -> welcome_turn_in
+[quest_active:worldroots_welcome] -> welcome_waiting
+[quest_available:worldroots_welcome] -> welcome_offer
+[quest_done:worldroots_warden] -> after_warden
+Yggra: The Waystone's lit and the walls are holding. That's a good day on The World-Tree Roots.
+-> menu
+== welcome_offer
+Yggra: Another climber, still standing. I'm Yggra Barkskin, root keeper.
+Yggra: This is The World-Tree Roots, $name. The roots of a tree that holds up every floor.
+Yggra: Meet Burl, sap collector, in camp. Then go and look at The Rotting Root, east of here. Only look.
+* I'll do both. -> end {start_quest:worldroots_welcome}
+* Later. -> end
+== welcome_waiting
+Yggra: Burl is in camp, The Rotting Root is east. Come back when you've seen both.
+== welcome_turn_in
+Yggra: So you've seen The Rotting Root. Now you know what we're up against.
+{complete_quest:worldroots_welcome}
+Yggra: Take these. Burl will want your help, and pays fairly.
+== survey_offer
+Yggra: Now I want the whole floor mapped.
+Yggra: West lies The Sap Spring. Find it. Then climb The North Road north to The Trunk and look at The Seventy-Eighth Gate's seal.
+* I'll go. -> end {start_quest:worldroots_survey}
+* Not yet. -> end
+== survey_waiting
+Yggra: The Sap Spring to the west, then north to The Trunk. Look at the seal and come back.
+== survey_turn_in
+Yggra: The gate is grown shut inside the trunk. I thought so.
+{complete_quest:worldroots_survey}
+{set_flag:seventy_eighth_gate_unsealed}
+Yggra: World Sap on the bark. The tree knows us now, and opens. Stand back.
+-> warden_offer
+== warden_offer
+Yggra: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:worldroots_warden}
+* Give me a moment. -> end
+== warden_waiting
+Yggra: The Seventy-Eighth Gate is open. The Root Cavern is beyond it. Come back.
+-> menu
+== warden_turn_in
+Yggra: You came back. The whole floor felt The Rootwyrm fall.
+{complete_quest:worldroots_warden}
+Yggra: Take the sigil. Floor Seventy-Nine is open above The Trunk.
+== after_warden
+Yggra: Floor Seventy-Nine is open above The Trunk. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Yggra: The Spire's seventy-eighth floor. The Rotting Root east, The Sap Spring west, The Trunk north.
+Yggra: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

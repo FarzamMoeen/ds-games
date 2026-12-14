@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "railway_lore_3"
+title = "The Fifty-Eighth Seal"
+location = "The Terminus"
+floor_number = 58
+text = "Around the Fifty-Eighth Gate's arch: THE WARDEN SLEEPS UNTIL THE CLIMB REMEMBERS PHANTOM RAILWAY.
+
+The letters are worn smooth where hands have touched them. Climbers touch the seal for luck before they go through."

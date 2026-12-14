@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "sigil_of_the_fifty_sixth_gate"
+display_name = "Sigil of the Fifty-Sixth Gate"
+description = "The fifty-sixth gate opened for you; the fifty-seventh is listening."
+kind = 0
+slot = 5
+icon = "charm"
+icon_colour = Color(0.78, 0.78, 0.9, 1)
+weight = 0.3
+value = 6706
+required_level = 62
+max_stack = 1
+strength = 17
+vitality = 17
+endurance = 14
+agility = 10
+max_health = 263

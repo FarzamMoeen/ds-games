@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "jinx"
+lines = "== start
+[quest_ready:carnival_hunt] -> hunt_turn_in
+[quest_active:carnival_hunt] -> hunt_waiting
+[quest_available:carnival_hunt] -> hunt_offer
+[quest_active:carnival_welcome, !flag:met_jinx] -> first_meet
+Jinx: Stores are open. Gold or Prize Tickets, I take both.
+-> menu
+== first_meet
+{set_flag:met_jinx}
+Jinx: Bly sent you. Jinx Mummery, prize booth keeper. Whatever you need on The Nightmare Carnival, I've got it or I can get it.
+-> menu
+== hunt_offer
+Jinx: Grinning Thralls haunt The Hall of Funhouse Mirrors, and Strongman Sentinels guard them. They carry Prize Tickets, and I need them.
+Jinx: Break six Grinning Thralls and two Strongman Sentinels, and bring me four Prize Tickets.
+* Consider it done. -> end {start_quest:carnival_hunt}
+* Not today. -> end
+== hunt_waiting
+Jinx: Six Grinning Thralls, two Strongman Sentinels, four Prize Tickets. The Hall of Funhouse Mirrors is east.
+== hunt_turn_in
+Jinx: Prize Tickets, and good ones. Hand them over.
+{complete_quest:carnival_hunt}
+Jinx: That blade's the best I've made this season. Bly was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

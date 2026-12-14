@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "hildegard"
+lines = "== start
+[quest_ready:dragongrave_warden] -> warden_turn_in
+[quest_active:dragongrave_warden] -> warden_waiting
+[quest_available:dragongrave_warden] -> warden_offer
+[quest_ready:dragongrave_survey] -> survey_turn_in
+[quest_active:dragongrave_survey] -> survey_waiting
+[quest_available:dragongrave_survey] -> survey_offer
+[quest_ready:dragongrave_welcome] -> welcome_turn_in
+[quest_active:dragongrave_welcome] -> welcome_waiting
+[quest_available:dragongrave_welcome] -> welcome_offer
+[quest_done:dragongrave_warden] -> after_warden
+Hildegard: The Waystone's lit and the walls are holding. That's a good day on The Dragon Graveyard.
+-> menu
+== welcome_offer
+Hildegard: Another climber, still standing. I'm Hildegard Wyrmsong, dragon mourner.
+Hildegard: This is The Dragon Graveyard, $name. Where the dragons went to die.
+Hildegard: Meet Ozzie, bone merchant, in camp. Then go and look at The Field of Skulls, east of here. Only look.
+* I'll do both. -> end {start_quest:dragongrave_welcome}
+* Later. -> end
+== welcome_waiting
+Hildegard: Ozzie is in camp, The Field of Skulls is east. Come back when you've seen both.
+== welcome_turn_in
+Hildegard: So you've seen The Field of Skulls. Now you know what we're up against.
+{complete_quest:dragongrave_welcome}
+Hildegard: Take these. Ozzie will want your help, and pays fairly.
+== survey_offer
+Hildegard: Now I want the whole floor mapped.
+Hildegard: West lies The Ash Pool. Find it. Then climb The North Road north to The Great Skeleton and look at The Seventy-Sixth Gate's seal.
+* I'll go. -> end {start_quest:dragongrave_survey}
+* Not yet. -> end
+== survey_waiting
+Hildegard: The Ash Pool to the west, then north to The Great Skeleton. Look at the seal and come back.
+== survey_turn_in
+Hildegard: The gate is inside a dragon's skull, and the jaws are shut. I thought so.
+{complete_quest:dragongrave_survey}
+{set_flag:seventy_sixth_gate_unsealed}
+Hildegard: Dragon Teeth set back in the jaw. Complete again, the skull opens its mouth. Stand back.
+-> warden_offer
+== warden_offer
+Hildegard: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:dragongrave_warden}
+* Give me a moment. -> end
+== warden_waiting
+Hildegard: The Seventy-Sixth Gate is open. The Wyrm Tomb is beyond it. Come back.
+-> menu
+== warden_turn_in
+Hildegard: You came back. The whole floor felt The Last Wyrm's Ghost fall.
+{complete_quest:dragongrave_warden}
+Hildegard: Take the sigil. Floor Seventy-Seven is open above The Great Skeleton.
+== after_warden
+Hildegard: Floor Seventy-Seven is open above The Great Skeleton. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Hildegard: The Spire's seventy-sixth floor. The Field of Skulls east, The Ash Pool west, The Great Skeleton north.
+Hildegard: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

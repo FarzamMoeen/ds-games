@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 88
+display_name = "The Last Town"
+subtitle = "The last Waystone town below the Keystone"
+scene_path = "res://scenes/world/floors/floor_088/floor_088.tscn"
+recommended_level = 88
+music_town = "dawnhollow"
+music_wild = "dawnhollow"
+ambience = "meadow"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 6, "cloudy": 3, "rain": 1}
+loading_tips = PackedStringArray("Homesick Thralls come in groups. Keep your back to something solid.", "Doorstep Sentinels block often. Heavy blows and parries open them up.", "Bramwell buys Hearth Embers. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Eighty-Eighth Gate waits on The Final Waystone Hill, north of camp.")

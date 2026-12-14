@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "conductor"
+lines = "== start
+[quest_ready:railway_warden] -> warden_turn_in
+[quest_active:railway_warden] -> warden_waiting
+[quest_available:railway_warden] -> warden_offer
+[quest_ready:railway_survey] -> survey_turn_in
+[quest_active:railway_survey] -> survey_waiting
+[quest_available:railway_survey] -> survey_offer
+[quest_ready:railway_welcome] -> welcome_turn_in
+[quest_active:railway_welcome] -> welcome_waiting
+[quest_available:railway_welcome] -> welcome_offer
+[quest_done:railway_warden] -> after_warden
+Rhee: The Waystone's lit and the walls are holding. That's a good day on The Phantom Railway.
+-> menu
+== welcome_offer
+Rhee: Another climber, still standing. I'm Conductor Rhee, stationmaster.
+Rhee: This is The Phantom Railway, $name. A railway that runs between floors that aren't there.
+Rhee: Meet Ticket, ticket seller, in camp. Then go and look at The Ghost Sidings, east of here. Only look.
+* I'll do both. -> end {start_quest:railway_welcome}
+* Later. -> end
+== welcome_waiting
+Rhee: Ticket is in camp, The Ghost Sidings is east. Come back when you've seen both.
+== welcome_turn_in
+Rhee: So you've seen The Ghost Sidings. Now you know what we're up against.
+{complete_quest:railway_welcome}
+Rhee: Take these. Ticket will want your help, and pays fairly.
+== survey_offer
+Rhee: Now I want the whole floor mapped.
+Rhee: West lies The Water Tower. Find it. Then climb The North Road north to The Terminus and look at The Fifty-Eighth Gate's seal.
+* I'll go. -> end {start_quest:railway_survey}
+* Not yet. -> end
+== survey_waiting
+Rhee: The Water Tower to the west, then north to The Terminus. Look at the seal and come back.
+== survey_turn_in
+Rhee: The gate is a ticket barrier, and nobody here has a ticket. I thought so.
+{complete_quest:railway_survey}
+{set_flag:fifty_eighth_gate_unsealed}
+Rhee: Ghost Tickets fed into the barrier. The phantom railway honours its own tickets. Stand back.
+-> warden_offer
+== warden_offer
+Rhee: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:railway_warden}
+* Give me a moment. -> end
+== warden_waiting
+Rhee: The Fifty-Eighth Gate is open. The Engine Shed is beyond it. Come back.
+-> menu
+== warden_turn_in
+Rhee: You came back. The whole floor felt The Last Train fall.
+{complete_quest:railway_warden}
+Rhee: Take the sigil. Floor Fifty-Nine is open above The Terminus.
+== after_warden
+Rhee: Floor Fifty-Nine is open above The Terminus. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Rhee: The Spire's fifty-eighth floor. The Ghost Sidings east, The Water Tower west, The Terminus north.
+Rhee: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

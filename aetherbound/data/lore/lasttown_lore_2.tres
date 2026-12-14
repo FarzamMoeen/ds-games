@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "lasttown_lore_2"
+title = "The Empty Houses"
+location = "The Empty Houses"
+floor_number = 88
+text = "Each house in the empty quarter has a name on the door, and a lamp in the window, and nobody inside.
+
+The climbers who own them went up to the Keystone and never came back down. The town keeps the lamps lit anyway."

@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "echo_ma"
+lines = "== start
+[quest_ready:pastmirror_warden] -> warden_turn_in
+[quest_active:pastmirror_warden] -> warden_waiting
+[quest_available:pastmirror_warden] -> warden_offer
+[quest_ready:pastmirror_survey] -> survey_turn_in
+[quest_active:pastmirror_survey] -> survey_waiting
+[quest_available:pastmirror_survey] -> survey_offer
+[quest_ready:pastmirror_welcome] -> welcome_turn_in
+[quest_active:pastmirror_welcome] -> welcome_waiting
+[quest_available:pastmirror_welcome] -> welcome_offer
+[quest_done:pastmirror_warden] -> after_warden
+Hollin: The Waystone's lit and the walls are holding. That's a good day on The Mirror of the Past.
+-> menu
+== welcome_offer
+Hollin: Another climber, still standing. I'm Ma Hollin, keeper of memories.
+Hollin: This is The Mirror of the Past, $name. A floor that shows you where you came from.
+Hollin: Meet Thimble, memory peddler, in camp. Then go and look at The Floor One Fields, east of here. Only look.
+* I'll do both. -> end {start_quest:pastmirror_welcome}
+* Later. -> end
+== welcome_waiting
+Hollin: Thimble is in camp, The Floor One Fields is east. Come back when you've seen both.
+== welcome_turn_in
+Hollin: So you've seen The Floor One Fields. Now you know what we're up against.
+{complete_quest:pastmirror_welcome}
+Hollin: Take these. Thimble will want your help, and pays fairly.
+== survey_offer
+Hollin: Now I want the whole floor mapped.
+Hollin: West lies The Still Mere. Find it. Then climb The North Road north to The Mirror and look at The Sixty-Eighth Gate's seal.
+* I'll go. -> end {start_quest:pastmirror_survey}
+* Not yet. -> end
+== survey_waiting
+Hollin: The Still Mere to the west, then north to The Mirror. Look at the seal and come back.
+== survey_turn_in
+Hollin: The seal shows you as you were on Floor One, and asks if you've changed. I thought so.
+{complete_quest:pastmirror_survey}
+{set_flag:sixty_eighth_gate_unsealed}
+Hollin: Memory Glass of every floor you climbed, held up to it. The answer is yes. Stand back.
+-> warden_offer
+== warden_offer
+Hollin: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:pastmirror_warden}
+* Give me a moment. -> end
+== warden_waiting
+Hollin: The Sixty-Eighth Gate is open. The Mirror Hall is beyond it. Come back.
+-> menu
+== warden_turn_in
+Hollin: You came back. The whole floor felt Your Reflection fall.
+{complete_quest:pastmirror_warden}
+Hollin: Take the sigil. Floor Sixty-Nine is open above The Mirror.
+== after_warden
+Hollin: Floor Sixty-Nine is open above The Mirror. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Hollin: The Spire's sixty-eighth floor. The Floor One Fields east, The Still Mere west, The Mirror north.
+Hollin: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

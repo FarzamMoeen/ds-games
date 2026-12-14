@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 57
+display_name = "The Crystal Sea"
+subtitle = "A sea frozen into crystal mid-wave"
+scene_path = "res://scenes/world/floors/floor_057/floor_057.tscn"
+recommended_level = 61
+music_town = "crystal"
+music_wild = "crystal"
+ambience = "crystal"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 6, "cloudy": 2, "mist": 2}
+loading_tips = PackedStringArray("Crystalline Sailors come in groups. Keep your back to something solid.", "Frozen Wave Sentinels block often. Heavy blows and parries open them up.", "Gem buys Sea Crystals. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Fifty-Seventh Gate waits on The Crest, north of camp.")

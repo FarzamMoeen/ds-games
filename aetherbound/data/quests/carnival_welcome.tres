@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 3
+target = "jinx"
+count = 1
+text = "Meet Jinx Mummery"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Hall of Funhouse Mirrors"
+count = 1
+text = "Look over The Hall of Funhouse Mirrors"
+
+[resource]
+script = ExtResource("1_q")
+id = "carnival_welcome"
+title = "Arrival: The Nightmare Carnival"
+description = "Ringmaster Bly met you at the Fairground Gate Waystone. Meet Jinx Mummery, then look at The Hall of Funhouse Mirrors for yourself."
+giver_npc = "ringmaster"
+giver_name = "Ringmaster Bly"
+turn_in_npc = "ringmaster"
+turn_in_text = "Return to Ringmaster in camp"
+prerequisite = ""
+min_level = 74
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 9440
+reward_gold = 1202
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(3)
+reward_rarity = 0

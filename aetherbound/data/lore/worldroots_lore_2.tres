@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "worldroots_lore_2"
+title = "The Builders' Marker"
+location = "The Rotting Root"
+floor_number = 78
+text = "A brass marker half-buried at The Rotting Root: LUMEN FORGE · BIOME 78 · THE WORLD-TREE ROOTS.
+
+Underneath, someone has carved a lantern."

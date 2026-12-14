@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "castor"
+lines = "== start
+[quest_ready:twinwardens_warden] -> warden_turn_in
+[quest_active:twinwardens_warden] -> warden_waiting
+[quest_available:twinwardens_warden] -> warden_offer
+[quest_ready:twinwardens_survey] -> survey_turn_in
+[quest_active:twinwardens_survey] -> survey_waiting
+[quest_available:twinwardens_survey] -> survey_offer
+[quest_ready:twinwardens_welcome] -> welcome_turn_in
+[quest_active:twinwardens_welcome] -> welcome_waiting
+[quest_available:twinwardens_welcome] -> welcome_offer
+[quest_done:twinwardens_warden] -> after_warden
+Castor: The Waystone's lit and the walls are holding. That's a good day on The Twin Wardens.
+-> menu
+== welcome_offer
+Castor: Another climber, still standing. I'm Castor Gemell, elder twin.
+Castor: This is The Twin Wardens, $name. Two wardens, one gate, and they never agree.
+Castor: Meet Pollux, younger twin, in camp. Then go and look at The Split Field, east of here. Only look.
+* I'll do both. -> end {start_quest:twinwardens_welcome}
+* Later. -> end
+== welcome_waiting
+Castor: Pollux is in camp, The Split Field is east. Come back when you've seen both.
+== welcome_turn_in
+Castor: So you've seen The Split Field. Now you know what we're up against.
+{complete_quest:twinwardens_welcome}
+Castor: Take these. Pollux will want your help, and pays fairly.
+== survey_offer
+Castor: Now I want the whole floor mapped.
+Castor: West lies The Twin Pools. Find it. Then climb The North Road north to The Double Gate and look at The Seventieth Gate's seal.
+* I'll go. -> end {start_quest:twinwardens_survey}
+* Not yet. -> end
+== survey_waiting
+Castor: The Twin Pools to the west, then north to The Double Gate. Look at the seal and come back.
+== survey_turn_in
+Castor: The gate has two seals, and each only opens if the other is shut. I thought so.
+{complete_quest:twinwardens_survey}
+{set_flag:seventieth_gate_unsealed}
+Castor: Half Seals paired up and set in both at once. Both shut, both open. Stand back.
+-> warden_offer
+== warden_offer
+Castor: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:twinwardens_warden}
+* Give me a moment. -> end
+== warden_waiting
+Castor: The Seventieth Gate is open. The Hall of Two Thrones is beyond it. Come back.
+-> menu
+== warden_turn_in
+Castor: You came back. The whole floor felt The Twin Wardens fall.
+{complete_quest:twinwardens_warden}
+Castor: Take the sigil. Floor Seventy-One is open above The Double Gate.
+== after_warden
+Castor: Floor Seventy-One is open above The Double Gate. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Castor: The Spire's seventieth floor. The Split Field east, The Twin Pools west, The Double Gate north.
+Castor: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

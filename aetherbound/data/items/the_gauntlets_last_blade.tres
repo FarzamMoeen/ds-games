@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "the_gauntlets_last_blade"
+display_name = "The Gauntlet's Last Blade"
+description = "The Gauntlet's own weapon, taken in The Gauntlet."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(0.9, 0.75, 0.65, 1)
+weight = 8.0
+value = 10693
+required_level = 88
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 354.6
+strength = 25
+agility = 16

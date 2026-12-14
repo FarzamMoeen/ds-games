@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "ledger"
+lines = "== start
+[quest_ready:guildcitadel_hunt] -> hunt_turn_in
+[quest_active:guildcitadel_hunt] -> hunt_waiting
+[quest_available:guildcitadel_hunt] -> hunt_offer
+[quest_active:guildcitadel_welcome, !flag:met_ledger] -> first_meet
+Aldo: Stores are open. Gold or Guild Charters, I take both.
+-> menu
+== first_meet
+{set_flag:met_ledger}
+Aldo: Marguerite sent you. Aldo Ledger, factor of the gilded ledger. Whatever you need on The Citadel of Guilds, I've got it or I can get it.
+-> menu
+== hunt_offer
+Aldo: Guildless Thralls haunt The Hall of Banners, and Charter Sentinels guard them. They carry Guild Charters, and I need them.
+Aldo: Break six Guildless Thralls and two Charter Sentinels, and bring me four Guild Charters.
+* Consider it done. -> end {start_quest:guildcitadel_hunt}
+* Not today. -> end
+== hunt_waiting
+Aldo: Six Guildless Thralls, two Charter Sentinels, four Guild Charters. The Hall of Banners is east.
+== hunt_turn_in
+Aldo: Guild Charters, and good ones. Hand them over.
+{complete_quest:guildcitadel_hunt}
+Aldo: That blade's the best I've made this season. Marguerite was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

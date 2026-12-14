@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "fallen_lore_1"
+title = "The Vigil Book"
+location = "The Vigil"
+floor_number = 80
+text = "The book at the Vigil, the last of Brother Hale's: every name, every floor, every fall.
+
+If you climbed hardcore and fell, your name is in it too. The Memorial you saw on the title screen is just its first page."

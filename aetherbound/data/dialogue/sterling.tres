@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "sterling"
+lines = "== start
+[quest_ready:silverkingdom_warden] -> warden_turn_in
+[quest_active:silverkingdom_warden] -> warden_waiting
+[quest_available:silverkingdom_warden] -> warden_offer
+[quest_ready:silverkingdom_survey] -> survey_turn_in
+[quest_active:silverkingdom_survey] -> survey_waiting
+[quest_available:silverkingdom_survey] -> survey_offer
+[quest_ready:silverkingdom_welcome] -> welcome_turn_in
+[quest_active:silverkingdom_welcome] -> welcome_waiting
+[quest_available:silverkingdom_welcome] -> welcome_offer
+[quest_done:silverkingdom_warden] -> after_warden
+Sterling: The Waystone's lit and the walls are holding. That's a good day on The Silver Kingdom.
+-> menu
+== welcome_offer
+Sterling: Another climber, still standing. I'm Lord Sterling, silver chancellor.
+Sterling: This is The Silver Kingdom, $name. A kingdom where everything is silver, even the rain.
+Sterling: Meet Nickel, silversmith, in camp. Then go and look at The Silver Mines, east of here. Only look.
+* I'll do both. -> end {start_quest:silverkingdom_welcome}
+* Later. -> end
+== welcome_waiting
+Sterling: Nickel is in camp, The Silver Mines is east. Come back when you've seen both.
+== welcome_turn_in
+Sterling: So you've seen The Silver Mines. Now you know what we're up against.
+{complete_quest:silverkingdom_welcome}
+Sterling: Take these. Nickel will want your help, and pays fairly.
+== survey_offer
+Sterling: Now I want the whole floor mapped.
+Sterling: West lies The Mercury Lake. Find it. Then climb The North Road north to The Silver Throne Hill and look at The Eighty-Fourth Gate's seal.
+* I'll go. -> end {start_quest:silverkingdom_survey}
+* Not yet. -> end
+== survey_waiting
+Sterling: The Mercury Lake to the west, then north to The Silver Throne Hill. Look at the seal and come back.
+== survey_turn_in
+Sterling: The seal is silver, and silver turns any blade. I thought so.
+{complete_quest:silverkingdom_survey}
+{set_flag:eighty_fourth_gate_unsealed}
+Sterling: Quicksilver poured on the seal. Silver dissolves in it, like sugar in tea. Stand back.
+-> warden_offer
+== warden_offer
+Sterling: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:silverkingdom_warden}
+* Give me a moment. -> end
+== warden_waiting
+Sterling: The Eighty-Fourth Gate is open. The Silver Hall is beyond it. Come back.
+-> menu
+== warden_turn_in
+Sterling: You came back. The whole floor felt The Silver King fall.
+{complete_quest:silverkingdom_warden}
+Sterling: Take the sigil. Floor Eighty-Five is open above The Silver Throne Hill.
+== after_warden
+Sterling: Floor Eighty-Five is open above The Silver Throne Hill. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Sterling: The Spire's eighty-fourth floor. The Silver Mines east, The Mercury Lake west, The Silver Throne Hill north.
+Sterling: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

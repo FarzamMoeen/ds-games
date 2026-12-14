@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "sixty_second_gate_open"
+lines = "shot @player+0,3,4 -> @player+0,24,26 7.0 look @player+0,1.5,0 -> 0,300,-420
+say Across The Mechanical Forest, the air changes, as if the floor has let out a breath.
+say Overhead, the underside of Floor 63 catches the light.
+waitshot
+title FLOOR 63 UNLOCKED | The climb goes on
+wait 2.5
+say Rivet: Back to the Waystone, climber. The way up is open.
+"

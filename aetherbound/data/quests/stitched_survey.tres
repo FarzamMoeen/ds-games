@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/tailors_hood.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Patched Lake"
+count = 1
+text = "Find The Patched Lake"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Stitched Crown"
+count = 1
+text = "Climb to The Stitched Crown"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 4
+target = "fifty_first_gate_door"
+count = 1
+text = "Examine the gate's seal"
+
+[resource]
+script = ExtResource("1_q")
+id = "stitched_survey"
+title = "The Fifty-First Gate"
+description = "Tamsk wants the floor mapped: The Patched Lake to the west, then The Stitched Crown and The Fifty-First Gate to the north."
+giver_npc = "tamsk"
+giver_name = "Tamsk Needle"
+turn_in_npc = "tamsk"
+turn_in_text = "Return to Tamsk in camp"
+prerequisite = "stitched_hunt"
+min_level = 57
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 8464
+reward_gold = 1464
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 1

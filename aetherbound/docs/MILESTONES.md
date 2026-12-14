@@ -1873,11 +1873,109 @@ python3 tools/make_floors.py                                           # regener
 
 ---
 
-## ⏭ Milestone 16 – Floors 51 to 90 (next)
-- Four more bands: broken floors, gravity islands, the ruined Lumen Forge office, Corin found
-  (Floor 75), the Floor of the Fallen (Floor 80), the last town and the approach to the Keystone.
+## ✅ Milestone 16 – Floors 51 to 90 (complete)
+
+### Completed features
+- **Forty new floors,** following the story bible's bands:
+  - **51–60:** the Stitched Floors, the Gravity Islands, the Abyssal Trench, the Painted World,
+    the Beast Kingdom, the Silent City of Echoes, the Crystal Sea, the Phantom Railway, the Ash
+    Cathedral, the Undercurrent Breach.
+  - **61–70:** the Sky Whale Migration, the Mechanical Forest, the Labyrinth of Doors, the
+    Volcanic Archipelago, the Moonlit Monastery, the Lumen Forge Office, the Tidal Fortress, the
+    Mirror of the Past, the Black-Ice Peaks, the Twin Wardens.
+  - **71–80:** the Overgrown Wreckage, the Nightmare Carnival, the Cloud Citadel, the Sunless
+    Jungle, Corin's Workshop, the Dragon Graveyard, the Citadel of Guilds, the World-Tree Roots,
+    the Frozen Time, the Floor of the Fallen.
+  - **81–90:** the Heaven's Gate Meadows, the Collapsing Floors, the Starfall Desert, the Silver
+    Kingdom, the Prison of the Undercurrent, the Hall of Every Boss, the Ocean of Glass, the Last
+    Town, the Storm of Memories, the Keystone Approach.
+- **Hand-written landmarks:**
+  - **60, the Undercurrent Breach.** The Lanternbearers hold the last line at a crack in the Spire;
+    the boss is the Breach itself.
+  - **66, the Lumen Forge Office.** The meta floor: the studio that built the Spire, with Corin's
+    desk, the whiteboard plan and the unclosed bug report: TESTERS IN LUMEN NOT WAKING UP.
+  - **75, Corin found.** Corin Ashvale, the Architect, is the floor's guide. He explains the
+    announcement and the Keystone override, and the boss is the Undercurrent's copy of him.
+  - **80, the Floor of the Fallen.** Every fallen climber's echo gathers here. The vigil book is
+    the in-world end of the hardcore Memorial, and the boss is made of every climber who fell.
+  - **88, the Last Town.** The Final Waystone: a warm town like Dawnhollow grown old, where the
+    boss is the homesickness that wants you to stay. It plays the Dawnhollow theme.
+- **More stronger bosses:** Floors 70 (the Twin Wardens) and 90 (the Keystone Approach).
+  Floor 90 is level 90.
+- **Five new music and ambience pairs:** undercurrent, carnival, heaven, machine and abyss.
+- **A theme can name its own ambience** (the Last Town uses the Dawnhollow music with the meadow
+  ambience).
+- **The self-check earned its keep.** It caught four IDs used twice and a lore title over the
+  limit before anything was written.
+- **Content now ends after Floor 90,** and its ending says the Spire is still being built.
+
+### Files
+- **New:**
+  - `tools/themes_51_90.py`
+  - Floors 51–90: 40 floor scenes and 40 arenas, plus their data (about 1,700 generated files)
+  - 10 audio files
+- **Changed:**
+  - `tools/make_floors.py` (`LAST = 90`, landmarks, more name prefixes, per-theme ambience,
+    shorter default lore titles)
+  - `tools/make_audio.py` (`floors_51_90()`, appended)
+  - `tests/floors_test.gd` (also plays 75 and 90)
+  - Floor 50 (no longer the last floor), the build label, README, ARCHITECTURE
+
+### How to run
+Climb on from Floor 50: the Undertow now opens Floor 51.
+
+### How to test
+```bash
+godot --headless --path . res://tests/ascent_test.tscn                 # 274 checks: every floor, 1 to 90
+godot --headless --path . res://tests/floors_test.tscn                 # 740 checks: 3-6, 10, 25, 50, 75, 90 in full
+godot --headless --path . res://tests/floors_test.tscn -- --floors=all # every floor from 3 in full (about 40 minutes)
+python3 tools/make_floors.py                                           # regenerates Floors 3-90
+```
+
+### Test results (2026-12-14)
+- **Headless:** all 15 suites pass with no errors or leaks: **2,335 checks**.
+
+  | Suite | Checks |
+  |---|---|
+  | ascent | 274 |
+  | floors | 740 |
+  | world | 477 |
+  | rpg | 131 |
+  | net | 107 |
+  | expansion | 99 |
+  | save | 91 |
+  | boss | 73 |
+  | forge | 68 |
+  | combat | 65 |
+  | shared | 63 |
+  | story | 56 |
+  | polish | 54 |
+  | smoke | 28 |
+  | flow | 9 |
+
+- **The full climb** (`--floors=all`, all 88 floors from 3 to 90, about 40 minutes) ran 7,139
+  checks. 7,136 passed. The 3 failures were all on Floor 88: the test assumed every floor's
+  ambience matches its music, and the Last Town deliberately pairs the Dawnhollow music with the
+  meadow ambience. The test now reads the ambience from the manifest. Floors 87–89 and the default
+  sample pass on the final build; the full climb has not been rerun since that fix.
+
+### Known issues / limitations
+- **The same limits as Milestones 14 and 15:**
+  - one overworld layout and one arena layout
+  - KayKit models only
+  - formula balance
+  - generated lore and dialogue on non-landmark floors
+- **Music:** eighteen tracks are shared among the 85 floors from 6 to 90.
+- **Themes are suggested by names, colours, props and writing.** The Gravity Islands don't change
+  gravity, the Frozen Time doesn't stop time, and the Labyrinth of Doors has no doors.
+
+---
+
+## ⏭ Milestone 17 – Floors 91 to 100 and the Keystone (next)
+- Ten trial floors that remix earlier themes with the Undercurrent's corruption.
+- Floor 100, the Keystone, and the ending.
+- A balance pass from level 1 to 100.
 
 ## Later
-- **Milestone 17:** Floors 91–100, the Keystone ending, and a balance pass from level 1 to 100.
 - Also possible: a dedicated server (enemies shared in every scene), unique boss attack sets, and
   accounts, guilds and trading.

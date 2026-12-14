@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "ringmaster"
+lines = "== start
+[quest_ready:carnival_warden] -> warden_turn_in
+[quest_active:carnival_warden] -> warden_waiting
+[quest_available:carnival_warden] -> warden_offer
+[quest_ready:carnival_survey] -> survey_turn_in
+[quest_active:carnival_survey] -> survey_waiting
+[quest_available:carnival_survey] -> survey_offer
+[quest_ready:carnival_welcome] -> welcome_turn_in
+[quest_active:carnival_welcome] -> welcome_waiting
+[quest_available:carnival_welcome] -> welcome_offer
+[quest_done:carnival_warden] -> after_warden
+Bly: The Waystone's lit and the walls are holding. That's a good day on The Nightmare Carnival.
+-> menu
+== welcome_offer
+Bly: Another climber, still standing. I'm Ringmaster Bly, former ringmaster.
+Bly: This is The Nightmare Carnival, $name. A carnival that never closes, and never lets you leave.
+Bly: Meet Jinx, prize booth keeper, in camp. Then go and look at The Hall of Funhouse Mirrors, east of here. Only look.
+* I'll do both. -> end {start_quest:carnival_welcome}
+* Later. -> end
+== welcome_waiting
+Bly: Jinx is in camp, The Hall of Funhouse Mirrors is east. Come back when you've seen both.
+== welcome_turn_in
+Bly: So you've seen The Hall of Funhouse Mirrors. Now you know what we're up against.
+{complete_quest:carnival_welcome}
+Bly: Take these. Jinx will want your help, and pays fairly.
+== survey_offer
+Bly: Now I want the whole floor mapped.
+Bly: West lies The Carousel. Find it. Then climb The North Road north to The Big Top and look at The Seventy-Second Gate's seal.
+* I'll go. -> end {start_quest:carnival_survey}
+* Not yet. -> end
+== survey_waiting
+Bly: The Carousel to the west, then north to The Big Top. Look at the seal and come back.
+== survey_turn_in
+Bly: The gate is a carnival booth, and the prize is the key. I thought so.
+{complete_quest:carnival_survey}
+{set_flag:seventy_second_gate_unsealed}
+Bly: Prize Tickets cashed in, all at once. The booth pays out at last. Stand back.
+-> warden_offer
+== warden_offer
+Bly: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:carnival_warden}
+* Give me a moment. -> end
+== warden_waiting
+Bly: The Seventy-Second Gate is open. The Big Top is beyond it. Come back.
+-> menu
+== warden_turn_in
+Bly: You came back. The whole floor felt The Grand Ringmaster fall.
+{complete_quest:carnival_warden}
+Bly: Take the sigil. Floor Seventy-Three is open above The Big Top.
+== after_warden
+Bly: Floor Seventy-Three is open above The Big Top. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Bly: The Spire's seventy-second floor. The Hall of Funhouse Mirrors east, The Carousel west, The Big Top north.
+Bly: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

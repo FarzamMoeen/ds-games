@@ -1,5 +1,5 @@
 ## Milestones 11 and 14 test: the generated floors (Floor 3 up), each played the way a climber
-## would: by default Floors 3, 4 and 5, plus 6, and the landmarks 10, 25 and 50.
+## would: by default Floors 3, 4 and 5, plus 6, and the landmarks 10, 25, 50, 75 and 90.
 ## ascent_test checks every floor more quickly. For each floor played:
 ##   - data: FloorData, enemies, boss, items, loot, quests, story events, lore
 ##   - the floor: camp, Waystone, zones, NPCs, merchant, lore stones, spawners all filled with
@@ -20,7 +20,7 @@ const START := {"helmet": true, "cape": true, "shield": "round", "weapon": "1h_s
 ## The ids of every generated floor (written by tools/make_floors.py).
 const MANIFEST := "res://tests/floor_manifest.json"
 ## Floors played in full by default (pass --floors=6,7,8 or --floors=all for others).
-const DEFAULT_FLOORS := [3, 4, 5, 6, 10, 25, 50]
+const DEFAULT_FLOORS := [3, 4, 5, 6, 10, 25, 50, 75, 90]
 const SITES := {"site_a": Vector2(105, -30), "site_b": Vector2(-110, 45), "ridge": Vector2(0, -138)}
 
 var _failures := 0
@@ -222,8 +222,8 @@ func _data_tests(f: Dictionary) -> void:
 	print("== Floor %d: data" % f.n)
 	var info := GameState.floor_data(f.n)
 	check(info != null and info.floor_number == f.n and info.outdoors, "FloorData for Floor %d (%s)" % [f.n, info.display_name if info else "?"])
-	check(info != null and info.music_town == f.music and info.ambience == f.music, "its own music and ambience (%s)" % f.music)
-	check(ResourceLoader.exists("res://assets/audio/music/%s.ogg" % f.music) and ResourceLoader.exists("res://assets/audio/ambience/%s.ogg" % f.music),
+	check(info != null and info.music_town == f.music and info.ambience == f.ambience, "its own music and ambience (%s, %s)" % [f.music, f.ambience])
+	check(ResourceLoader.exists("res://assets/audio/music/%s.ogg" % f.music) and ResourceLoader.exists("res://assets/audio/ambience/%s.ogg" % f.ambience),
 			"the audio files exist")
 	var thrall := load("res://data/enemies/%s.tres" % f.thrall) as EnemyData
 	var sentinel := load("res://data/enemies/%s.tres" % f.sentinel) as EnemyData
@@ -273,7 +273,7 @@ func _floor_tests(f: Dictionary) -> void:
 			"%s is a safe zone" % f.camp)
 	check(event_eligible("floor%d_arrival" % f.n), "the arrival cutscene is due")
 	await wait(0.4)
-	check(AudioManager.music_track == f.music and AudioManager.ambience_track == f.music, "the floor's music plays (%s)" % AudioManager.music_track)
+	check(AudioManager.music_track == f.music and AudioManager.ambience_track == f.ambience, "the floor's music plays (%s)" % AudioManager.music_track)
 	check(_floor.atmosphere != null, "day, night and weather")
 	check(npc(f.guide) != null and npc(f.merchant) != null and npc(f.merchant).merchant != null, "the guide and the merchant are in camp")
 	check(npc(f.guide).marker_text() == "!", "the guide has a quest (!)")

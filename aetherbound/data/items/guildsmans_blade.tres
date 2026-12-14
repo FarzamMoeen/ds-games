@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "guildsmans_blade"
+display_name = "Guildsman's Blade"
+description = "A sword from Guildmeet, made for The Citadel of Guilds."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.75, 0.72, 0.68, 1)
+weight = 2.9
+value = 3308
+required_level = 78
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 208.7
+strength = 17
+agility = 13

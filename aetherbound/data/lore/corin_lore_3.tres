@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "corin_lore_3"
+title = "The Tower Seal"
+location = "The Drafting Tower"
+floor_number = 75
+text = "Corin sealed the Drafting Tower himself. Inside is the Undercurrent's copy of him, built from his memories.
+
+It knows everything he knows about the Spire, except why he built it."

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 84
+display_name = "The Silver Kingdom"
+subtitle = "A kingdom where everything is silver, even the rain"
+scene_path = "res://scenes/world/floors/floor_084/floor_084.tscn"
+recommended_level = 84
+music_town = "kingdom"
+music_wild = "kingdom"
+ambience = "kingdom"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 4, "rain": 4, "cloudy": 2}
+loading_tips = PackedStringArray("Silvered Thralls come in groups. Keep your back to something solid.", "Argent Sentinels block often. Heavy blows and parries open them up.", "Nickel buys Quicksilvers. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Eighty-Fourth Gate waits on The Silver Throne Hill, north of camp.")

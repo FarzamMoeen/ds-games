@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 67
+display_name = "The Tidal Fortress"
+subtitle = "A fortress the sea swallows twice a day"
+scene_path = "res://scenes/world/floors/floor_067/floor_067.tscn"
+recommended_level = 70
+music_town = "coast"
+music_wild = "coast"
+ambience = "coast"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"clear": 3, "rain": 4, "cloudy": 3}
+loading_tips = PackedStringArray("Tidebound Thralls come in groups. Keep your back to something solid.", "Rampart Sentinels block often. Heavy blows and parries open them up.", "Finn buys Tide Stones. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Sixty-Seventh Gate waits on The High Keep, north of camp.")

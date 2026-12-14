@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 53
+display_name = "The Abyssal Trench"
+subtitle = "A trench so deep the light gives up"
+scene_path = "res://scenes/world/floors/floor_053/floor_053.tscn"
+recommended_level = 58
+music_town = "abyss"
+music_wild = "abyss"
+ambience = "abyss"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"mist": 6, "clear": 2, "cloudy": 2}
+loading_tips = PackedStringArray("Deepwater Thralls come in groups. Keep your back to something solid.", "Angler Sentinels block often. Heavy blows and parries open them up.", "Murk buys Glow Pearls. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Fifty-Third Gate waits on The Abyssal Lip, north of camp.")

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "shield_of_the_past"
+display_name = "Shield of the Past"
+description = "A shield carried on The Mirror of the Past."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.7, 0.7, 0.85, 1)
+weight = 6.5
+value = 3162
+required_level = 70
+max_stack = 1
+model_key = "round"
+defense = 79.8
+vitality = 15

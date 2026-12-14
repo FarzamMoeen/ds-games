@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "conductors_cap"
+display_name = "Conductor's Cap"
+description = "Worn by the people of Platform Nine."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.75, 0.78, 0.9, 1)
+weight = 1.6
+value = 2203
+required_level = 63
+max_stack = 1
+defense = 47.3
+endurance = 11
+agility = 8

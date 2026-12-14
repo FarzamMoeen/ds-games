@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 74
+display_name = "The Sunless Jungle"
+subtitle = "A jungle that grew without ever seeing the sun"
+scene_path = "res://scenes/world/floors/floor_074/floor_074.tscn"
+recommended_level = 76
+music_town = "gloam"
+music_wild = "gloam"
+ambience = "gloam"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"mist": 6, "rain": 3, "clear": 1}
+loading_tips = PackedStringArray("Pale Thralls come in groups. Keep your back to something solid.", "Vine Horrors block often. Heavy blows and parries open them up.", "Lumi buys Glowworm Jars. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Seventy-Fourth Gate waits on The Canopy's End, north of camp.")
