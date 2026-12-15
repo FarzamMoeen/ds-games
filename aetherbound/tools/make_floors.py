@@ -23,11 +23,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from floorgen import ROOT, build_floor  # noqa: E402
 from themes_21_50 import themes as themes_21_50  # noqa: E402
 from themes_51_90 import themes as themes_51_90  # noqa: E402
+from themes_91_100 import themes as themes_91_100  # noqa: E402
 from make_floors_3_5 import (F3, F4, F5, ARENA_TIPS, LORE_SPOTS, eq, guide_dialogue, material,  # noqa: E402
                              merchant_dialogue, npcs, quests, spawners, story_set)
 
-LAST = 90
-LANDMARKS = {10: 1.6, 20: 1.35, 25: 1.7, 30: 1.3, 40: 1.45, 50: 1.8, 60: 1.5, 66: 1.3, 70: 1.4, 75: 1.7, 80: 1.6, 88: 1.2, 90: 1.6}
+LAST = 100
+LANDMARKS = {10: 1.6, 20: 1.35, 25: 1.7, 30: 1.3, 40: 1.45, 50: 1.8, 60: 1.5, 66: 1.3, 70: 1.4, 75: 1.7, 80: 1.6, 88: 1.2, 90: 1.6,
+             99: 1.6, 100: 2.2}
 _ONES = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
          "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"]
 _TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"]
@@ -485,6 +487,7 @@ THEMES = {
 
 THEMES.update(themes_21_50(T, palette))
 THEMES.update(themes_51_90(T, palette, ordinal))
+THEMES.update(themes_91_100(T, palette, ordinal))
 
 
 def first_name(full):
@@ -510,7 +513,8 @@ for n, th in THEMES.items():
     th.setdefault("boss_a", f"{th['arena'][1]} is very still.")
     th.setdefault("boss_b", f"{th['boss'][1]} rises to meet you.")
     th.setdefault("open_line", f"Across {th['name']}, the air changes, as if the floor has let out a breath.")
-    th.setdefault("next_hint", f"Floor {WORDS[n + 1]} is open above {th['ridge'][0]}.")
+    if n < 100:
+        th.setdefault("next_hint", f"Floor {WORDS[n + 1]} is open above {th['ridge'][0]}.")
 
 # Floor 10, the first landmark: hand-written beyond the template.
 THEMES[10].update(
@@ -541,13 +545,14 @@ def themed(n, th):
     gid, gname, gtitle, gmodel = th["guide"]
     mid, mname, mtitle, mmodel = th["merchant"]
     G, M = first_name(gname), first_name(mname)
-    gate_key = ORDINALS[n].lower().replace("-", "_") + "_gate"
+    gate_key = ORDINALS[n].lower().replace("-", "_").replace(" ", "_") + "_gate"
     gate_label = f"The {ORDINALS[n]} Gate"
     boss_id, boss_name, boss_title, boss_tint, boss_weapon, boss_shield, phase_names = th["boss"]
     arena_key, arena_name, arena_desc, bg, amb, fogc, glow = th["arena"]
     mat_id, mat_name, mat_desc, mat_col = th["mat"]
     w1, w2, shield, (armour, armour_slot), bweapon, (barmour, barmour_slot) = th["gear"]
     is_last = n == LAST
+    ending = is_last and "ending_title" in th          # Floor 100: the Keystone ending
     unlocks = 0 if is_last else n + 1
     k = lambda base, pw=0.9: grow(base, Lf, 16, pw)  # noqa: E731
 
@@ -568,7 +573,7 @@ def themed(n, th):
                            3.0, int(k(1100, 1.3)), L + 2, **({"model_key": "spike", "defense": round(k(24.0), 1)} if barmour_slot == 2
                                                             else {"defense": round(k(16.0), 1)}), vitality=4 + n // 4, max_health=round(k(70.0, 1.0))),
         f"sigil_of_the_{gate_key}": eq(f"Sigil of the {ORDINALS[n]} Gate",
-                                       f"The {ORDINALS[n].lower()} gate opened for you; " + ("the climb above is still being built." if is_last
+                                       f"The {ORDINALS[n].lower()} gate opened for you; " + ("the Keystone turned for you." if ending else "the climb above is still being built." if is_last
                                                                                             else f"the {ORDINALS[n + 1].lower()} is listening."),
                                        5, "charm", boss_tint, 0.3, int(k(1200, 1.3)), L + 2, strength=3 + n // 4, vitality=3 + n // 4,
                                        endurance=3 + n // 5, agility=1 + n // 6, max_health=round(k(70.0, 1.0))),
@@ -619,8 +624,9 @@ def themed(n, th):
         for i, (lx, lz, lr, lh) in enumerate(lakes):
             decor += [(f"Lily{i}a", "waterlily_A", lx + lr * 0.3, lh - 0.18, lz - lr * 0.2, 30 * i, 1.8),
                       (f"Lily{i}b", "waterlily_A", lx - lr * 0.35, lh - 0.18, lz + lr * 0.25, 70 + 30 * i, 1.5)]
-    w_after = "scaffolding" if is_last else f"Floor {WORDS[n + 1]}"
-    after_line = (f"{G}: Nothing above us but scaffolding and light. Rest. Whatever comes next, you'll be the first to see it."
+    w_after = "Keystone" if ending else "scaffolding" if is_last else f"Floor {WORDS[n + 1]}"
+    after_line = (th["after_last"] if ending else
+                  f"{G}: Nothing above us but scaffolding and light. Rest. Whatever comes next, you'll be the first to see it."
                   if is_last else f"{G}: {th['next_hint']} The Waystone will take you when you're ready.")
     cfg = {
         "n": n, "key": key, "name": th["name"], "subtitle": th["subtitle"], "level": L, "music": (th["music"], th["music"]),
@@ -653,10 +659,13 @@ def themed(n, th):
             "arrival_guide": "say " + th["arrival_guide"].replace("$name", "climber"),
             "gate_wakes": "say " + th["gate_wakes"], "gate_wakes_guide": f"say {G}: There. The {ORDINALS[n]} Gate is open.",
             "boss_a": "say " + th["boss_a"], "boss_b": "say " + th["boss_b"],
-            "open": "say " + th["open_line"] + ("\nsay Overhead there is no new floor yet. Only scaffolding, and light, and the sound of something being built."
+            "open": "say " + th["open_line"] + ("\n" + "\n".join(th["ending_lines"]) if ending else
+                                               "\nsay Overhead there is no new floor yet. Only scaffolding, and light, and the sound of something being built."
                                                if is_last else f"\nsay Overhead, the underside of Floor {n + 1} catches the light."),
-            "open_title": f"FLOOR {n} CLEARED | The Spire is still being built" if is_last else f"FLOOR {n + 1} UNLOCKED | The climb goes on",
-            "open_guide": f"say {G}: " + ("That's as high as anyone's been, climber. Rest." if is_last else "Back to the Waystone, climber. The way up is open.")}),
+            "open_title": th["ending_title"] if ending else f"FLOOR {n} CLEARED | The Spire is still being built" if is_last
+            else f"FLOOR {n + 1} UNLOCKED | The climb goes on",
+            "open_guide": th["ending_guide"] if ending else f"say {G}: " + ("That's as high as anyone's been, climber. Rest." if is_last
+                                                                            else "Back to the Waystone, climber. The way up is open.")}),
         "quests": quests(p, gid, gname, mid, mname, th["thrall"][:2], th["sentinel"][:2], (mat_id, mat_name), th["site_a"][0], th["site_b"][0],
                          th["ridge"][0], gate_key, arena_name, boss_id, f"{boss_name}, {boss_title}", (L, L, L + 1, L + 1),
                          (round(grow(950, Lf, 16, 1.5)), round(grow(2000, Lf, 16, 1.5)), round(grow(1300, Lf, 16, 1.5)), round(grow(3200, Lf, 16, 1.5))),
@@ -683,7 +692,7 @@ def themed(n, th):
         "warden_offer": f"{G}: Whatever waits past that gate has been waiting a long time. Go through and end it.",
         "warden_waiting": f"{G}: {gate_label} is open. {arena_name} is beyond it. Come back.",
         "warden_turn_in_a": f"{G}: You came back. The whole floor felt {boss_name} fall.",
-        "warden_turn_in_b": f"{G}: Take the sigil. " + ("Above us there's nothing yet but scaffolding and light." if is_last
+        "warden_turn_in_b": f"{G}: Take the sigil. " + ("The Keystone has turned. It's over." if ending else "Above us there's nothing yet but scaffolding and light." if is_last
                                                          else f"Floor {WORDS[n + 1]} is open above {th['ridge'][0]}."),
         "after_warden": after_line,
         "place": f"{G}: {th['place']}\n{G}: Rest at the Waystone and it will carry you back down whenever you need."})
@@ -712,6 +721,103 @@ def manifest_3_5(cfg, after, sigil):
             "guide_short": cfg["npcs"][0]["name"].split()[-1] if cfg["npcs"][0]["name"].startswith("Sister") else cfg["npcs"][0]["name"].split()[0]}
 
 
+# --- The balance pass (Milestone 17) ------------------------------------------------------------
+# Every floor's enemies, boss and XP are set from a model of the climber who arrives there, using
+# the game's own formulas (CharacterSheet: damage, max_health, damage_taken_multiplier, xp curve)
+# and the floor's own shop gear, so fights take about the same number of blows on Floor 3 and on
+# Floor 100. tests/balance_test.gd measures the result through the real game code.
+
+def _attack_mult(ids):
+    total = 0.0
+    for i in ids:
+        text = open(os.path.join(ROOT, "data", "attacks", f"{i}.tres")).read()
+        total += float(text.split("damage_multiplier = ")[1].split()[0])
+    return total / len(ids)
+
+
+LIGHT = _attack_mult(["knight_1h_light_1", "knight_1h_light_2", "knight_1h_light_3"])
+SKELETON = _attack_mult(["skeleton_blade_slash", "skeleton_blade_stab", "skeleton_axe_chop", "skeleton_axe_sweep"])
+WARDEN = _attack_mult(["warden_cleave", "warden_sweep", "warden_spin"])
+# The Sigil of the Second Gate (Floor 2), worn by the climber arriving on Floor 3.
+SIGIL_2 = {"strength": 2, "vitality": 2, "endurance": 2, "max_health": 25.0}
+
+
+def _num(v):
+    return float(str(v).strip('"')) if not isinstance(v, str) or v.strip('"').replace(".", "", 1).isdigit() else 0.0
+
+
+def climber(cfg, prev_sigil):
+    """The climber who arrives on this floor: recommended level, points 40% strength, 40% vitality,
+    the floor's shop sword, shield and helm or cloak, and the previous floor's sigil."""
+    L = cfg["level"]
+    points = (L - 1) * 3
+    gear = []
+    taken = set()
+    for item_id in cfg["npcs"][1]["shop"]:
+        it = cfg["items"].get(item_id)
+        if not it or int(it.get("kind", 0)) != 0:
+            continue
+        slot = int(it["slot"])
+        if slot in taken or (slot == 1 and it.get("weapon_kind") != '"1h_sword"'):
+            continue
+        taken.add(slot)
+        gear.append(it)
+    gear.append(prev_sigil)
+    stat = lambda k: sum(_num(g.get(k, 0)) for g in gear)  # noqa: E731
+    weapon = next((g for g in gear if int(g.get("slot", 0)) == 1), None)
+    wdmg = _num(weapon["damage"]) if weapon else 5.0
+    strength = 5 + int(points * 0.4) + stat("strength")
+    vitality = 5 + int(points * 0.4) + stat("vitality")
+    hit = wdmg * (1.0 + 0.04 * (strength - 5)) * LIGHT
+    hp = 60.0 + 8.0 * vitality + stat("max_health")
+    through = 50.0 / (50.0 + stat("defense"))
+    return L, hit, hp, through
+
+
+def xp_for_level(L):
+    return round(60.0 * L ** 1.5)
+
+
+def rebalance(cfgs):
+    """Set enemy health, damage and XP for every floor from Floor 3 (see the note above)."""
+    prev = SIGIL_2
+    floor_min = {}
+    for i, cfg in enumerate(cfgs):
+        n = cfg["n"]
+        next_level = cfgs[i + 1]["level"] if i + 1 < len(cfgs) else cfg["level"] + 1
+        t = (n - 3) / 97.0                        # 0 on Floor 3, 1 on Floor 100
+        L, hit, hp, through = climber(cfg, prev)
+        thrall, sentinel = cfg["enemies"]
+        boss = cfg["boss"]
+        mark = LANDMARKS.get(n, 1.0)
+        # Blows to kill, rising gently as the climb goes on; blows survived, falling gently. Each value
+        # is at least 1% above the floor below (before the landmark bonus), so the climb only gets
+        # harder even where a floor's gear (a cloak instead of a helm) shifts the climber a little.
+        base = {"th": hit * (4.0 + 1.5 * t), "sh": hit * (7.0 + 3.0 * t), "bh": hit * (45.0 + 25.0 * t),
+                "td": hp / ((15.0 - 3.0 * t) * SKELETON * through), "sd": hp / ((11.0 - 3.0 * t) * SKELETON * through),
+                "bd": hp / ((8.0 - 2.5 * t) * WARDEN * through)}
+        for k in base:
+            base[k] = max(base[k], floor_min.get(k, 0.0) * 1.01)
+        floor_min = base
+        thrall["health"] = round(base["th"])
+        sentinel["health"] = round(base["sh"])
+        boss["health"] = round(base["bh"] * mark)
+        thrall["damage"] = round(base["td"], 1)
+        sentinel["damage"] = round(base["sd"], 1)
+        boss["damage"] = round(base["bd"] * mark ** 0.5, 1)
+        # XP: enough for the whole floor to carry the climber up to the next floor's level, plus a
+        # little (Floors 3-5 rise three levels each, later floors about one).
+        gap = (next_level - L if n < 5 else level_f(n + 1) - level_f(n)) + 0.15
+        total = sum(xp_for_level(L + k) for k in range(int(gap))) + (gap - int(gap)) * xp_for_level(L + int(gap))
+        thrall["xp"] = max(1, round(total * 0.20 / 16 / 1.1))
+        sentinel["xp"] = max(1, round(total * 0.15 / 6 / 1.2))
+        boss["xp"] = max(1, round(total * 0.20 / 1.4 * mark))
+        shares = [0.08, 0.15, 0.10, 0.12]
+        cfg["quests"] = [q[:10] + (max(1, round(total * shares[i])),) + q[11:] for i, q in enumerate(cfg["quests"])]
+        sig = next(v for k, v in cfg["items"].items() if k.startswith("sigil_of_the_"))
+        prev = sig
+
+
 def check(cfgs):
     """Catch mistakes before anything is written: ids used twice, and lore that breaks the game's
     rule (titles under 30 characters without a colon, at least two paragraphs)."""
@@ -733,17 +839,18 @@ def check(cfgs):
 
 def main():
     manifest = []
+    built = []
     for cfg, after, sigil in ((F3, "Floor Four", "sigil_of_the_third_gate"), (F4, "Floor Five", "sigil_of_the_fourth_gate"),
                               (F5, "Floor Six", "sigil_of_the_fifth_gate")):
         cfg.setdefault("spawners", spawners(cfg["enemies"][0]["id"], cfg["enemies"][1]["id"]))
-        build_floor(cfg)
-        manifest.append(manifest_3_5(cfg, after, sigil))
-    built = []
+        built.append((cfg, manifest_3_5(cfg, after, sigil)))
     for n in range(6, LAST + 1):
         cfg, entry = themed(n, THEMES[n])
         cfg["spawners"] = spawners(cfg["enemies"][0]["id"], cfg["enemies"][1]["id"])
         built.append((cfg, entry))
-    check([F3, F4, F5] + [c for c, _ in built])
+    cfgs = [c for c, _ in built]
+    check(cfgs)
+    rebalance(cfgs)
     for cfg, entry in built:
         build_floor(cfg)
         manifest.append(entry)

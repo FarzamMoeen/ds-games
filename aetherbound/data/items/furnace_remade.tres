@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "furnace_remade"
+display_name = "Furnace Remade"
+description = "A two-handed blade forged on The Trial of Fire. Heavy, and worth it."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(0.9, 0.4, 0.75, 1)
+weight = 7.8
+value = 5718
+required_level = 97
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 329.7
+strength = 22

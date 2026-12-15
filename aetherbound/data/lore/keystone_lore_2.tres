@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "keystone_lore_2"
+title = "The Last Pool"
+location = "The Hundred Steps"
+floor_number = 100
+text = "In the Last Pool you can see all hundred floors at once, stacked like pages. On each one, small lights move: climbers, still climbing, still waking up.
+
+Your light is right at the top."

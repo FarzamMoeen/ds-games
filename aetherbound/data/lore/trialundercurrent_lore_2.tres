@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialundercurrent_lore_2"
+title = "The Deep Water"
+location = "The Deep Water"
+floor_number = 99
+text = "Here the Undercurrent is right under the surface, cold and patient. It does not hate you.
+
+It kept people because it did not know how to let go. That was always the whole of it."

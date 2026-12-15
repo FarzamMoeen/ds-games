@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StoryEvent" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/story_event.gd" id="1_e"]
+[ext_resource type="Resource" path="res://data/story/cutscenes/aurek_unmade_wakes.tres" id="2_c"]
+
+[resource]
+script = ExtResource("1_e")
+id = "aurek_unmade_wakes"
+scene_key = "hall_ten_echo"
+requires_flags = PackedStringArray()
+blocks_flags = PackedStringArray("boss:aurek_unmade")
+priority = 30
+delay = 0.6
+cutscene = ExtResource("2_c")

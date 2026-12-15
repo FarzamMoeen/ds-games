@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "authority_seal"
+display_name = "Seal of Authority"
+description = "A seal from one of the hundred floors, carried all the way up. The Keystone needs proof that every floor was earned."
+kind = 2
+slot = 0
+icon = "dust"
+icon_colour = Color(1.0, 0.9, 0.6, 1)
+weight = 0.4
+value = 98
+required_level = 1
+max_stack = 30
+can_roll_rarity = false

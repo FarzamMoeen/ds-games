@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 3
+target = "osgar"
+count = 1
+text = "Meet Osgar Mark"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Ten Towers Remembered"
+count = 1
+text = "Look over The Ten Towers Remembered"
+
+[resource]
+script = ExtResource("1_q")
+id = "trialbastion_welcome"
+title = "Arrival: The Trial of the Bastion"
+description = "Tova Oath met you at the The Tenth Hold Remembered Waystone. Meet Osgar Mark, then look at The Ten Towers Remembered for yourself."
+giver_npc = "tova"
+giver_name = "Tova Oath"
+turn_in_npc = "tova"
+turn_in_text = "Return to Tova in camp"
+prerequisite = ""
+min_level = 96
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 4584
+reward_gold = 1567
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(3)
+reward_rarity = 0

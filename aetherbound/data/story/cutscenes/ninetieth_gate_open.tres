@@ -7,9 +7,9 @@ script = ExtResource("1_c")
 id = "ninetieth_gate_open"
 lines = "shot @player+0,3,4 -> @player+0,24,26 7.0 look @player+0,1.5,0 -> 0,300,-420
 say Across The Keystone Approach, the air changes, as if the floor has let out a breath.
-say Overhead there is no new floor yet. Only scaffolding, and light, and the sound of something being built.
+say Overhead, the underside of Floor 91 catches the light.
 waitshot
-title FLOOR 90 CLEARED | The Spire is still being built
+title FLOOR 91 UNLOCKED | The climb goes on
 wait 2.5
-say Aurora: That's as high as anyone's been, climber. Rest.
+say Aurora: Back to the Waystone, climber. The way up is open.
 "

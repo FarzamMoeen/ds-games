@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "undercurrent_warden_wakes"
+lines = "cut @player+0,2.4,-2 look @player+0,1.5,8
+shot @player+0,2.4,-2 -> @boss+5,4,-11 5.5 look @player+0,1.5,8 -> @boss+0,2.9,0
+say The Keystone Chamber is bright and quiet, and the Keystone turns slowly in the air at its centre. Between you and it, the Undercurrent rises.
+waitshot
+title THE UNDERCURRENT | That Which Kept Them
+shot @boss+5,4,-11 -> @boss+2,3.2,-7 3.5 look @boss+0,2.9,0
+say The Undercurrent takes no single shape: it is every echo it ever kept, holding on. It does not want to hurt you. It does not know how to let go.
+waitshot
+"

@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/trial_helm_of_iron.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Frozen Tarn"
+count = 1
+text = "Find The Frozen Tarn"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Cinder Ridge Remembered"
+count = 1
+text = "Climb to The Cinder Ridge Remembered"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 4
+target = "ninety_second_gate_door"
+count = 1
+text = "Examine the gate's seal"
+
+[resource]
+script = ExtResource("1_q")
+id = "trialiron_survey"
+title = "The Ninety-Second Gate"
+description = "Hroth wants the floor mapped: The Frozen Tarn to the west, then The Cinder Ridge Remembered and The Ninety-Second Gate to the north."
+giver_npc = "hroth"
+giver_name = "Hroth Anvil"
+turn_in_npc = "hroth"
+turn_in_text = "Return to Hroth in camp"
+prerequisite = "trialiron_hunt"
+min_level = 92
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 5288
+reward_gold = 2395
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 1

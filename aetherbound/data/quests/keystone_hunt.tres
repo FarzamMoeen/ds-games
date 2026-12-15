@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/blade_of_the_hundredth_floor.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 0
+target = "keystone_wraith"
+count = 6
+text = "Break Keystone Wraiths"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "keystone_guard"
+count = 2
+text = "Bring down Keystone Guards"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 1
+target = "authority_seal"
+count = 4
+text = "Gather Seal of Authoritys"
+
+[resource]
+script = ExtResource("1_q")
+id = "keystone_hunt"
+title = "Seal of Authoritys for Nessa"
+description = "The Keystone Wraiths and Guards carry the Seals of Authority, one from each floor. The Keystone needs four to know the climb was real. Bring them."
+giver_npc = "nessa"
+giver_name = "Nessa Lamplight"
+turn_in_npc = "nessa"
+turn_in_text = "Return to Nessa"
+prerequisite = "keystone_welcome"
+min_level = 98
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 8864
+reward_gold = 3436
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 2

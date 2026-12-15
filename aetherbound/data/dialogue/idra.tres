@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "idra"
+lines = "== start
+[quest_ready:trialsand_warden] -> warden_turn_in
+[quest_active:trialsand_warden] -> warden_waiting
+[quest_available:trialsand_warden] -> warden_offer
+[quest_ready:trialsand_survey] -> survey_turn_in
+[quest_active:trialsand_survey] -> survey_waiting
+[quest_available:trialsand_survey] -> survey_offer
+[quest_ready:trialsand_welcome] -> welcome_turn_in
+[quest_active:trialsand_welcome] -> welcome_waiting
+[quest_available:trialsand_welcome] -> welcome_offer
+[quest_done:trialsand_warden] -> after_warden
+Idra: The Waystone's lit and the walls are holding. That's a good day on The Trial of Sand.
+-> menu
+== welcome_offer
+Idra: Another climber, still standing. I'm Idra Saltwind, trial warden.
+Idra: This is The Trial of Sand, $name. The Trial of the Sunken Dunes: a floor below, as the Undercurrent remembers it.
+Idra: Meet Fadil, trial trader, in camp. Then go and look at The Bazaar Remembered, east of here. Only look.
+* I'll do both. -> end {start_quest:trialsand_welcome}
+* Later. -> end
+== welcome_waiting
+Idra: Fadil is in camp, The Bazaar Remembered is east. Come back when you've seen both.
+== welcome_turn_in
+Idra: So you've seen The Bazaar Remembered. Now you know what we're up against.
+{complete_quest:trialsand_welcome}
+Idra: Take these. Fadil will want your help, and pays fairly.
+== survey_offer
+Idra: Now I want the whole floor mapped.
+Idra: West lies The Sinkhole Remembered. Find it. Then climb The North Road north to The Sunspire Remembered and look at The Ninety-Fifth Gate's seal.
+* I'll go. -> end {start_quest:trialsand_survey}
+* Not yet. -> end
+== survey_waiting
+Idra: The Sinkhole Remembered to the west, then north to The Sunspire Remembered. Look at the seal and come back.
+== survey_turn_in
+Idra: The Fifth Gate, buried under sand that falls upward. I thought so.
+{complete_quest:trialsand_survey}
+{set_flag:ninety_fifth_gate_unsealed}
+Idra: Night Glass in the sand. It remembers noon, and the sand settles. Stand back.
+-> warden_offer
+== warden_offer
+Idra: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:trialsand_warden}
+* Give me a moment. -> end
+== warden_waiting
+Idra: The Ninety-Fifth Gate is open. The Vault, Remembered is beyond it. Come back.
+-> menu
+== warden_turn_in
+Idra: You came back. The whole floor felt Ankharet Unmade fall.
+{complete_quest:trialsand_warden}
+Idra: Take the sigil. Floor Ninety-Six is open above The Sunspire Remembered.
+== after_warden
+Idra: Floor Ninety-Six is open above The Sunspire Remembered. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Idra: The Spire's ninety-fifth floor. The Bazaar Remembered east, The Sinkhole Remembered west, The Sunspire Remembered north.
+Idra: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

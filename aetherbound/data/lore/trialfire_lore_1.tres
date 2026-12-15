@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialfire_lore_1"
+title = "The Miner's Roll Again"
+location = "Cinderwatch Remembered"
+floor_number = 97
+text = "The names on the roll by the lift: every flame has been changed back to a pick.
+
+The Lanternbearers did that, one name at a time."

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MerchantData" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/merchant_data.gd" id="1_m"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="2_item"]
+[ext_resource type="Resource" path="res://data/items/superior_healing_draught.tres" id="i0"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="i1"]
+[ext_resource type="Resource" path="res://data/items/stillwater_echo_blade.tres" id="i2"]
+[ext_resource type="Resource" path="res://data/items/tidebreaker_remade.tres" id="i3"]
+[ext_resource type="Resource" path="res://data/items/echo_mirror_ward.tres" id="i4"]
+[ext_resource type="Resource" path="res://data/items/trial_ferry_cloak.tres" id="i5"]
+
+[resource]
+script = ExtResource("1_m")
+id = "isolde2"
+display_name = "Wren's Stores"
+stock = Array[ExtResource("2_item")]([ExtResource("i0"), ExtResource("i1"), ExtResource("i2"), ExtResource("i3"), ExtResource("i4"), ExtResource("i5")])
+buy_multiplier = 1.5
+sell_ratio = 0.45

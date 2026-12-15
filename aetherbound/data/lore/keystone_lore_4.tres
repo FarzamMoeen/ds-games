@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "keystone_lore_4"
+title = "The Undercurrent's Answer"
+location = "The Keystone Chamber"
+floor_number = 100
+text = "In the Keystone Chamber, the Undercurrent finally answers its own question: why do they keep going up?
+
+Because someone below is counting on them. It had never had anyone count on it. It lets go."

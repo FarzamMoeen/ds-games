@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/sigil_of_the_ninety_fourth_gate.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Chapel, Remembered"
+count = 1
+text = "Pass through the gate"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "ysolde_unmade"
+count = 1
+text = "Defeat Ysolde Unmade, Warden of the Ninety-Fourth Gate"
+
+[resource]
+script = ExtResource("1_q")
+id = "trialwater_warden"
+title = "The Chapel, Remembered"
+description = "The Ninety-Fourth Gate is open. Beyond it waits Ysolde Unmade, Warden of the Ninety-Fourth Gate. Go through and end it."
+giver_npc = "cormac"
+giver_name = "Cormac Ferry"
+turn_in_npc = "cormac"
+turn_in_text = "Report to Cormac in camp"
+prerequisite = "trialwater_survey"
+min_level = 94
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 6556
+reward_gold = 6974
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 3

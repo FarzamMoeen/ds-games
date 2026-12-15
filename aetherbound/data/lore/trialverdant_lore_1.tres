@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialverdant_lore_1"
+title = "The Old First Sign"
+location = "Dawnhollow Remembered"
+floor_number = 91
+text = "A sign like the one at Dawnhollow's gate: WELCOME, CLIMBER. Here the letters run like wet paint.
+
+The Undercurrent remembers the first floor. It remembers it wrong."

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "floor95_arrival"
+lines = "fade out 0.01
+shot 90,70,120 -> 30,40,70 8.0 look 0,20,-60 -> 0,22,0
+fade in 1.5
+title FLOOR 95 | The Trial of Sand
+say The Waystone lets go, and you are on Floor 95.
+say The Trial of the Sunken Dunes: a floor below, as the Undercurrent remembers it. To the north, the Ninety-Fifth Gate waits on The Sunspire Remembered.
+waitshot
+shot 30,40,70 -> @player+3,3,6 4.0 look 0,22,0 -> @player+0,1.4,0
+say Idra: Welcome, climber. Keep close to the Waystone until you know the floor.
+waitshot
+"

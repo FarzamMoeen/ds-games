@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "echo_of_the_first_ten"
+display_name = "Echo of the First Ten"
+description = "Taken from Aurek Unmade, Warden of the Ninety-Eighth Gate."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.85, 0.8, 1.0, 1)
+weight = 3.0
+value = 11365
+required_level = 98
+max_stack = 1
+model_key = "spike"
+defense = 120.9
+vitality = 28
+max_health = 422

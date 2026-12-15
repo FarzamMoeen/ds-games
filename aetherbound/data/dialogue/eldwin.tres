@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "eldwin"
+lines = "== start
+[quest_ready:trialverdant_warden] -> warden_turn_in
+[quest_active:trialverdant_warden] -> warden_waiting
+[quest_available:trialverdant_warden] -> warden_offer
+[quest_ready:trialverdant_survey] -> survey_turn_in
+[quest_active:trialverdant_survey] -> survey_waiting
+[quest_available:trialverdant_survey] -> survey_offer
+[quest_ready:trialverdant_welcome] -> welcome_turn_in
+[quest_active:trialverdant_welcome] -> welcome_waiting
+[quest_available:trialverdant_welcome] -> welcome_offer
+[quest_done:trialverdant_warden] -> after_warden
+Eldwin: The Waystone's lit and the walls are holding. That's a good day on The Trial of the Verdant.
+-> menu
+== welcome_offer
+Eldwin: Another climber, still standing. I'm Eldwin Fray, trial warden.
+Eldwin: This is The Trial of the Verdant, $name. The Trial of the Verdant Reach: a floor below, as the Undercurrent remembers it.
+Eldwin: Meet Rue, trial provisioner, in camp. Then go and look at The Old North Road, east of here. Only look.
+* I'll do both. -> end {start_quest:trialverdant_welcome}
+* Later. -> end
+== welcome_waiting
+Eldwin: Rue is in camp, The Old North Road is east. Come back when you've seen both.
+== welcome_turn_in
+Eldwin: So you've seen The Old North Road. Now you know what we're up against.
+{complete_quest:trialverdant_welcome}
+Eldwin: Take these. Rue will want your help, and pays fairly.
+== survey_offer
+Eldwin: Now I want the whole floor mapped.
+Eldwin: West lies The Unquiet Mill. Find it. Then climb The North Road north to The First Gate Remembered and look at The Ninety-First Gate's seal.
+* I'll go. -> end {start_quest:trialverdant_survey}
+* Not yet. -> end
+== survey_waiting
+Eldwin: The Unquiet Mill to the west, then north to The First Gate Remembered. Look at the seal and come back.
+== survey_turn_in
+Eldwin: The First Gate's seal, as it was the day you broke it, sealed again. I thought so.
+{complete_quest:trialverdant_survey}
+{set_flag:ninety_first_gate_unsealed}
+Eldwin: First Leaves on the seal. It remembers it has been opened once already. Stand back.
+-> warden_offer
+== warden_offer
+Eldwin: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:trialverdant_warden}
+* Give me a moment. -> end
+== warden_waiting
+Eldwin: The Ninety-First Gate is open. The Keep, Remembered is beyond it. Come back.
+-> menu
+== warden_turn_in
+Eldwin: You came back. The whole floor felt Varkhal Unmade fall.
+{complete_quest:trialverdant_warden}
+Eldwin: Take the sigil. Floor Ninety-Two is open above The First Gate Remembered.
+== after_warden
+Eldwin: Floor Ninety-Two is open above The First Gate Remembered. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Eldwin: The Spire's ninety-first floor. The Old North Road east, The Unquiet Mill west, The First Gate Remembered north.
+Eldwin: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

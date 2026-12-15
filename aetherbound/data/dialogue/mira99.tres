@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "mira99"
+lines = "== start
+[quest_ready:trialundercurrent_warden] -> warden_turn_in
+[quest_active:trialundercurrent_warden] -> warden_waiting
+[quest_available:trialundercurrent_warden] -> warden_offer
+[quest_ready:trialundercurrent_survey] -> survey_turn_in
+[quest_active:trialundercurrent_survey] -> survey_waiting
+[quest_available:trialundercurrent_survey] -> survey_offer
+[quest_ready:trialundercurrent_welcome] -> welcome_turn_in
+[quest_active:trialundercurrent_welcome] -> welcome_waiting
+[quest_available:trialundercurrent_welcome] -> welcome_offer
+[quest_done:trialundercurrent_warden] -> after_warden
+Mira: The Waystone's lit and the walls are holding. That's a good day on The Trial of the Undercurrent.
+-> menu
+== welcome_offer
+Mira: Another climber, still standing. I'm Mira Solenne, echo and guide.
+Mira: This is the last floor before the Keystone, $name. I'm still here. I said I'd come as far as I could.
+Mira: Meet Pell, lanternbearer, in camp. Then go and look at The Deep Water, east of here. Only look.
+* I'll do both. -> end {start_quest:trialundercurrent_welcome}
+* Later. -> end
+== welcome_waiting
+Mira: Pell is in camp, The Deep Water is east. Come back when you've seen both.
+== welcome_turn_in
+Mira: So you've seen The Deep Water. Now you know what we're up against.
+{complete_quest:trialundercurrent_welcome}
+Mira: Take these. Pell will want your help, and pays fairly.
+== survey_offer
+Mira: Now I want the whole floor mapped.
+Mira: West lies The Kept. Find it. Then climb The North Road north to The Last Gate and look at The Ninety-Ninth Gate's seal.
+* I'll go. -> end {start_quest:trialundercurrent_survey}
+* Not yet. -> end
+== survey_waiting
+Mira: The Kept to the west, then north to The Last Gate. Look at the seal and come back.
+== survey_turn_in
+Mira: The Ninety-Ninth Gate is held by the Undercurrent with everything it has left. I thought so.
+{complete_quest:trialundercurrent_survey}
+{set_flag:ninety_ninth_gate_unsealed}
+Mira: Every Kept Name set free at the seal. Without them it has nothing left to hold the gate with. Stand back.
+-> warden_offer
+== warden_offer
+Mira: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:trialundercurrent_warden}
+* Give me a moment. -> end
+== warden_waiting
+Mira: The Ninety-Ninth Gate is open. The Hall of the Kept is beyond it. Come back.
+-> menu
+== warden_turn_in
+Mira: You came back. The whole floor felt Varek Unmade fall.
+{complete_quest:trialundercurrent_warden}
+Mira: Take the sigil. Floor One Hundred is open above The Last Gate.
+== after_warden
+Mira: Floor One Hundred is open above The Last Gate. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Mira: The Spire's ninety-ninth floor. The Deep Water east, The Kept west, The Last Gate north.
+Mira: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "brenna"
+lines = "== start
+[quest_ready:trialfire_warden] -> warden_turn_in
+[quest_active:trialfire_warden] -> warden_waiting
+[quest_available:trialfire_warden] -> warden_offer
+[quest_ready:trialfire_survey] -> survey_turn_in
+[quest_active:trialfire_survey] -> survey_waiting
+[quest_available:trialfire_survey] -> survey_offer
+[quest_ready:trialfire_welcome] -> welcome_turn_in
+[quest_active:trialfire_welcome] -> welcome_waiting
+[quest_available:trialfire_welcome] -> welcome_offer
+[quest_done:trialfire_warden] -> after_warden
+Brenna: The Waystone's lit and the walls are holding. That's a good day on The Trial of Fire.
+-> menu
+== welcome_offer
+Brenna: Another climber, still standing. I'm Brenna Coal, trial warden.
+Brenna: This is The Trial of Fire, $name. The Trial of Emberdeep: a floor below, as the Undercurrent remembers it.
+Brenna: Meet Flint, trial lampwright, in camp. Then go and look at The Galleries Remembered, east of here. Only look.
+* I'll do both. -> end {start_quest:trialfire_welcome}
+* Later. -> end
+== welcome_waiting
+Brenna: Flint is in camp, The Galleries Remembered is east. Come back when you've seen both.
+== welcome_turn_in
+Brenna: So you've seen The Galleries Remembered. Now you know what we're up against.
+{complete_quest:trialfire_welcome}
+Brenna: Take these. Flint will want your help, and pays fairly.
+== survey_offer
+Brenna: Now I want the whole floor mapped.
+Brenna: West lies The Glowpit Remembered. Find it. Then climb The North Road north to The Smoking Crown Remembered and look at The Ninety-Seventh Gate's seal.
+* I'll go. -> end {start_quest:trialfire_survey}
+* Not yet. -> end
+== survey_waiting
+Brenna: The Glowpit Remembered to the west, then north to The Smoking Crown Remembered. Look at the seal and come back.
+== survey_turn_in
+Brenna: The Seventh Gate, choked with slag that burns cold. I thought so.
+{complete_quest:trialfire_survey}
+{set_flag:ninety_seventh_gate_unsealed}
+Brenna: Violet Ore poured hot into the seal. Cold fire against cold slag, and the slag gives. Stand back.
+-> warden_offer
+== warden_offer
+Brenna: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:trialfire_warden}
+* Give me a moment. -> end
+== warden_waiting
+Brenna: The Ninety-Seventh Gate is open. The Molten Forge, Remembered is beyond it. Come back.
+-> menu
+== warden_turn_in
+Brenna: You came back. The whole floor felt Gorrak Unmade fall.
+{complete_quest:trialfire_warden}
+Brenna: Take the sigil. Floor Ninety-Eight is open above The Smoking Crown Remembered.
+== after_warden
+Brenna: Floor Ninety-Eight is open above The Smoking Crown Remembered. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Brenna: The Spire's ninety-seventh floor. The Galleries Remembered east, The Glowpit Remembered west, The Smoking Crown Remembered north.
+Brenna: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "echo_of_the_first_crown"
+display_name = "Echo of the First Crown"
+description = "Taken from Varkhal Unmade, Warden of the Ninety-First Gate."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.7, 0.55, 0.95, 1)
+weight = 3.0
+value = 10447
+required_level = 92
+max_stack = 1
+defense = 76.0
+vitality = 26
+max_health = 395

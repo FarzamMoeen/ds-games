@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "ironvein_echo_sword"
+display_name = "Ironvein Echo Sword"
+description = "A sword from Ironvein Remembered, made for The Trial of Iron."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.75, 0.55, 0.85, 1)
+weight = 2.9
+value = 4038
+required_level = 91
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 239.6
+strength = 20
+agility = 16

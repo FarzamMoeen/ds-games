@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialverdant_lore_3"
+title = "The Trials"
+location = "The First Gate Remembered"
+floor_number = 91
+text = "Carved on the First Gate Remembered: NINE TRIALS. NINE FLOORS YOU THINK YOU KNOW.
+
+Under it, in Corin's hand: IT'S TESTING WHETHER YOU'LL TURN BACK. DON'T."

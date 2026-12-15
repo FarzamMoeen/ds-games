@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "echo_thornwall"
+display_name = "Echo Thornwall"
+description = "A shield carried on The Trial of Thorns."
+kind = 0
+slot = 2
+icon = "shield"
+icon_colour = Color(0.6, 0.55, 0.85, 1)
+weight = 6.5
+value = 4477
+required_level = 92
+max_stack = 1
+model_key = "badge"
+defense = 101.5
+vitality = 20

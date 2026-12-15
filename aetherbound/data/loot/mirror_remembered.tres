@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/loot_table.gd" id="1_loot"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="2_item"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="i0"]
+[ext_resource type="Resource" path="res://data/items/black_mirror.tres" id="i1"]
+[ext_resource type="Resource" path="res://data/items/stillwater_echo_blade.tres" id="i2"]
+[ext_resource type="Resource" path="res://data/items/tidebreaker_remade.tres" id="i3"]
+[ext_resource type="Resource" path="res://data/items/echo_mirror_ward.tres" id="i4"]
+[ext_resource type="Resource" path="res://data/items/trial_ferry_cloak.tres" id="i5"]
+
+[resource]
+script = ExtResource("1_loot")
+items = Array[ExtResource("2_item")]([ExtResource("i0"), ExtResource("i1"), ExtResource("i2"), ExtResource("i3"), ExtResource("i4"), ExtResource("i5")])
+weights = PackedFloat32Array(12.0, 20.0, 3.0, 3.0, 3.0, 3.0)
+stack_min = 1
+stack_max = 2
+rolls = 2
+drop_chance = 0.8
+gold_min = 264
+gold_max = 475
+minimum_rarity = 0

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialthorn_lore_2"
+title = "The Maze Again"
+location = "The Maze Remembered"
+floor_number = 93
+text = "The Bramble Maze, but every path ends in a mirror. In each one, you, turning back.
+
+You don't."

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialsand_lore_1"
+title = "The Well Again"
+location = "Kesh Remembered"
+floor_number = 95
+text = "The well of Kesh, dry to the bottom.
+
+At the bottom, very faintly, you can hear water from every floor below. It is still flowing, somewhere."

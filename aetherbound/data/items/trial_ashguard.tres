@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "trial_ashguard"
+display_name = "Trial Ashguard"
+description = "Worn by the people of Cinderwatch Remembered."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(1.0, 0.5, 0.7, 1)
+weight = 1.6
+value = 3880
+required_level = 97
+max_stack = 1
+defense = 69.9
+endurance = 18
+agility = 13

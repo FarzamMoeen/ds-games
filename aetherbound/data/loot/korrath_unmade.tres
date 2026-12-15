@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/loot_table.gd" id="1_loot"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="2_item"]
+[ext_resource type="Resource" path="res://data/items/korraths_unmade_blade.tres" id="i0"]
+[ext_resource type="Resource" path="res://data/items/echo_of_the_iron_aegis.tres" id="i1"]
+[ext_resource type="Resource" path="res://data/items/highland_greatsword.tres" id="i2"]
+[ext_resource type="Resource" path="res://data/items/echo_pavise.tres" id="i3"]
+[ext_resource type="Resource" path="res://data/items/trial_helm_of_iron.tres" id="i4"]
+[ext_resource type="Resource" path="res://data/items/ironvein_echo_sword.tres" id="i5"]
+
+[resource]
+script = ExtResource("1_loot")
+items = Array[ExtResource("2_item")]([ExtResource("i0"), ExtResource("i1"), ExtResource("i2"), ExtResource("i3"), ExtResource("i4"), ExtResource("i5")])
+weights = PackedFloat32Array(5.0, 5.0, 2.0, 2.0, 2.0, 2.0)
+stack_min = 1
+stack_max = 1
+rolls = 2
+drop_chance = 1.0
+gold_min = 4286
+gold_max = 5477
+minimum_rarity = 3

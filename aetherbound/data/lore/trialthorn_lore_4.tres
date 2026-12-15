@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialthorn_lore_4"
+title = "The Roots Again"
+location = "The Throne, Remembered"
+floor_number = 93
+text = "The Root Ledger, with every name grown over.
+
+Under the bark, faintly, the names are still there."

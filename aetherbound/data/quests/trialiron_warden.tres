@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/sigil_of_the_ninety_second_gate.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Forge, Remembered"
+count = 1
+text = "Pass through the gate"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "korrath_unmade"
+count = 1
+text = "Defeat Korrath Unmade, Warden of the Ninety-Second Gate"
+
+[resource]
+script = ExtResource("1_q")
+id = "trialiron_warden"
+title = "The Forge, Remembered"
+description = "The Ninety-Second Gate is open. Beyond it waits Korrath Unmade, Warden of the Ninety-Second Gate. Go through and end it."
+giver_npc = "hroth"
+giver_name = "Hroth Anvil"
+turn_in_npc = "hroth"
+turn_in_text = "Report to Hroth in camp"
+prerequisite = "trialiron_survey"
+min_level = 92
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 6346
+reward_gold = 6844
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 3

@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/stillwater_echo_blade.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 0
+target = "drowned_wraith"
+count = 6
+text = "Break Drowned Wraiths"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "mirror_remembered"
+count = 2
+text = "Bring down Mirror Remembereds"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 1
+target = "black_mirror"
+count = 4
+text = "Gather Black Mirrors"
+
+[resource]
+script = ExtResource("1_q")
+id = "trialwater_hunt"
+title = "Black Mirrors for Wren"
+description = "Drowned Wraiths haunt The Shallows Remembered, and Mirror Remembereds guard them. They carry Black Mirrors, and I need them."
+giver_npc = "isolde2"
+giver_name = "Wren Tallow"
+turn_in_npc = "isolde2"
+turn_in_text = "Return to Wren"
+prerequisite = "trialwater_welcome"
+min_level = 93
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 8195
+reward_gold = 3254
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 2

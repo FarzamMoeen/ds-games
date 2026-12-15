@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "flint"
+lines = "== start
+[quest_ready:trialfire_hunt] -> hunt_turn_in
+[quest_active:trialfire_hunt] -> hunt_waiting
+[quest_available:trialfire_hunt] -> hunt_offer
+[quest_active:trialfire_welcome, !flag:met_flint] -> first_meet
+Flint: Stores are open. Gold or Violet Ores, I take both.
+-> menu
+== first_meet
+{set_flag:met_flint}
+Flint: Brenna sent you. Flint Ashby, trial lampwright. Whatever you need on The Trial of Fire, I've got it or I can get it.
+-> menu
+== hunt_offer
+Flint: Cinder Wraiths haunt The Galleries Remembered, and Magma Remembereds guard them. They carry Violet Ores, and I need them.
+Flint: Break six Cinder Wraiths and two Magma Remembereds, and bring me four Violet Ores.
+* Consider it done. -> end {start_quest:trialfire_hunt}
+* Not today. -> end
+== hunt_waiting
+Flint: Six Cinder Wraiths, two Magma Remembereds, four Violet Ores. The Galleries Remembered is east.
+== hunt_turn_in
+Flint: Violet Ores, and good ones. Hand them over.
+{complete_quest:trialfire_hunt}
+Flint: That blade's the best I've made this season. Brenna was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialbastion_lore_1"
+title = "The Founders' Table Again"
+location = "The Tenth Hold Remembered"
+floor_number = 98
+text = "All ten chairs at the Tenth Hold are empty now. Even Aurek's.
+
+Someone has set an eleventh place at the table. It has your name on it."

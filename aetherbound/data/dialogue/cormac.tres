@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "cormac"
+lines = "== start
+[quest_ready:trialwater_warden] -> warden_turn_in
+[quest_active:trialwater_warden] -> warden_waiting
+[quest_available:trialwater_warden] -> warden_offer
+[quest_ready:trialwater_survey] -> survey_turn_in
+[quest_active:trialwater_survey] -> survey_waiting
+[quest_available:trialwater_survey] -> survey_offer
+[quest_ready:trialwater_welcome] -> welcome_turn_in
+[quest_active:trialwater_welcome] -> welcome_waiting
+[quest_available:trialwater_welcome] -> welcome_offer
+[quest_done:trialwater_warden] -> after_warden
+Cormac: The Waystone's lit and the walls are holding. That's a good day on The Trial of Still Water.
+-> menu
+== welcome_offer
+Cormac: Another climber, still standing. I'm Cormac Ferry, trial warden.
+Cormac: This is The Trial of Still Water, $name. The Trial of Mirrorfall: a floor below, as the Undercurrent remembers it.
+Cormac: Meet Wren, trial ferrywoman, in camp. Then go and look at The Shallows Remembered, east of here. Only look.
+* I'll do both. -> end {start_quest:trialwater_welcome}
+* Later. -> end
+== welcome_waiting
+Cormac: Wren is in camp, The Shallows Remembered is east. Come back when you've seen both.
+== welcome_turn_in
+Cormac: So you've seen The Shallows Remembered. Now you know what we're up against.
+{complete_quest:trialwater_welcome}
+Cormac: Take these. Wren will want your help, and pays fairly.
+== survey_offer
+Cormac: Now I want the whole floor mapped.
+Cormac: West lies The Mere Remembered. Find it. Then climb The North Road north to The Weeping Ridge Remembered and look at The Ninety-Fourth Gate's seal.
+* I'll go. -> end {start_quest:trialwater_survey}
+* Not yet. -> end
+== survey_waiting
+Cormac: The Mere Remembered to the west, then north to The Weeping Ridge Remembered. Look at the seal and come back.
+== survey_turn_in
+Cormac: The Fourth Gate, with water running down it now, the right way, and that's wrong too. I thought so.
+{complete_quest:trialwater_survey}
+{set_flag:ninety_fourth_gate_unsealed}
+Cormac: Black Mirrors held to the seal. It sees nothing, and opens. Stand back.
+-> warden_offer
+== warden_offer
+Cormac: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:trialwater_warden}
+* Give me a moment. -> end
+== warden_waiting
+Cormac: The Ninety-Fourth Gate is open. The Chapel, Remembered is beyond it. Come back.
+-> menu
+== warden_turn_in
+Cormac: You came back. The whole floor felt Ysolde Unmade fall.
+{complete_quest:trialwater_warden}
+Cormac: Take the sigil. Floor Ninety-Five is open above The Weeping Ridge Remembered.
+== after_warden
+Cormac: Floor Ninety-Five is open above The Weeping Ridge Remembered. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Cormac: The Spire's ninety-fourth floor. The Shallows Remembered east, The Mere Remembered west, The Weeping Ridge Remembered north.
+Cormac: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

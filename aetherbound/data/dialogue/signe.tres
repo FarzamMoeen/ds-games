@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "signe"
+lines = "== start
+[quest_ready:trialfrost_hunt] -> hunt_turn_in
+[quest_active:trialfrost_hunt] -> hunt_waiting
+[quest_available:trialfrost_hunt] -> hunt_offer
+[quest_active:trialfrost_welcome, !flag:met_signe] -> first_meet
+Signe: Stores are open. Gold or Last Embers, I take both.
+-> menu
+== first_meet
+{set_flag:met_signe}
+Signe: Kjeld sent you. Signe Thaw, trial furrier. Whatever you need on The Trial of Frost, I've got it or I can get it.
+-> menu
+== hunt_offer
+Signe: Frost Wraiths haunt The Bastion Remembered, and Glacier Remembereds guard them. They carry Last Embers, and I need them.
+Signe: Break six Frost Wraiths and two Glacier Remembereds, and bring me four Last Embers.
+* Consider it done. -> end {start_quest:trialfrost_hunt}
+* Not today. -> end
+== hunt_waiting
+Signe: Six Frost Wraiths, two Glacier Remembereds, four Last Embers. The Bastion Remembered is east.
+== hunt_turn_in
+Signe: Last Embers, and good ones. Hand them over.
+{complete_quest:trialfrost_hunt}
+Signe: That blade's the best I've made this season. Kjeld was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

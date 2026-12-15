@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialfire_lore_3"
+title = "The Slag Seal Again"
+location = "The Smoking Crown Remembered"
+floor_number = 97
+text = "The seal's words: THE WARDEN OF FIRE SLEEPS WHERE THE CLIMBERS STOP.
+
+The climbers have not stopped."

@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "hroth"
+lines = "== start
+[quest_ready:trialiron_warden] -> warden_turn_in
+[quest_active:trialiron_warden] -> warden_waiting
+[quest_available:trialiron_warden] -> warden_offer
+[quest_ready:trialiron_survey] -> survey_turn_in
+[quest_active:trialiron_survey] -> survey_waiting
+[quest_available:trialiron_survey] -> survey_offer
+[quest_ready:trialiron_welcome] -> welcome_turn_in
+[quest_active:trialiron_welcome] -> welcome_waiting
+[quest_available:trialiron_welcome] -> welcome_offer
+[quest_done:trialiron_warden] -> after_warden
+Hroth: The Waystone's lit and the walls are holding. That's a good day on The Trial of Iron.
+-> menu
+== welcome_offer
+Hroth: Another climber, still standing. I'm Hroth Anvil, trial warden.
+Hroth: This is The Trial of Iron, $name. The Trial of the Ironvein Highlands: a floor below, as the Undercurrent remembers it.
+Hroth: Meet Sable, trial smith, in camp. Then go and look at The Quarry Remembered, east of here. Only look.
+* I'll do both. -> end {start_quest:trialiron_welcome}
+* Later. -> end
+== welcome_waiting
+Hroth: Sable is in camp, The Quarry Remembered is east. Come back when you've seen both.
+== welcome_turn_in
+Hroth: So you've seen The Quarry Remembered. Now you know what we're up against.
+{complete_quest:trialiron_welcome}
+Hroth: Take these. Sable will want your help, and pays fairly.
+== survey_offer
+Hroth: Now I want the whole floor mapped.
+Hroth: West lies The Frozen Tarn. Find it. Then climb The North Road north to The Cinder Ridge Remembered and look at The Ninety-Second Gate's seal.
+* I'll go. -> end {start_quest:trialiron_survey}
+* Not yet. -> end
+== survey_waiting
+Hroth: The Frozen Tarn to the west, then north to The Cinder Ridge Remembered. Look at the seal and come back.
+== survey_turn_in
+Hroth: The Second Gate, cold as the first day you saw it. I thought so.
+{complete_quest:trialiron_survey}
+{set_flag:ninety_second_gate_unsealed}
+Hroth: Cold Cores rekindled and pressed to the seal. It warms, the way it did for Hadda. Stand back.
+-> warden_offer
+== warden_offer
+Hroth: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:trialiron_warden}
+* Give me a moment. -> end
+== warden_waiting
+Hroth: The Ninety-Second Gate is open. The Forge, Remembered is beyond it. Come back.
+-> menu
+== warden_turn_in
+Hroth: You came back. The whole floor felt Korrath Unmade fall.
+{complete_quest:trialiron_warden}
+Hroth: Take the sigil. Floor Ninety-Three is open above The Cinder Ridge Remembered.
+== after_warden
+Hroth: Floor Ninety-Three is open above The Cinder Ridge Remembered. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Hroth: The Spire's ninety-second floor. The Quarry Remembered east, The Frozen Tarn west, The Cinder Ridge Remembered north.
+Hroth: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

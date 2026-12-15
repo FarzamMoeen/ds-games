@@ -4,7 +4,8 @@ A 3D fantasy MMORPG-inspired survival adventure, built with **Godot 4.7** and GD
 players are trapped inside a virtual world of one hundred floating floors, and the only way out is up.
 
 **Status:** Milestones 1 (Foundation), 2 (Combat), 3 (RPG systems), 4 (World), 5 (Boss),
-6 (Story), 7 (Save + death), 8 (Polish, audio and expansion), 9 (Multiplayer), 10 (the Second Gate), 11 (Floors 3–5), 12 (Shared enemies), 13 (Polish), 14 (Floors 6–20), 15 (Floors 21–50) and 16 (Floors 51–90) are complete.
+6 (Story), 7 (Save + death), 8 (Polish, audio and expansion), 9 (Multiplayer), 10 (the Second Gate), 11 (Floors 3–5), 12 (Shared enemies), 13 (Polish), 14 (Floors 6–20), 15 (Floors 21–50), 16 (Floors 51–90) and 17 (Floors 91–100 and the Keystone) are complete: the
+whole climb, from Floor 1 to Floor 100.
 That covers the title screen, character creation, the Floor 1 world, third-person movement and
 camera, melee combat (combos, heavies, block/parry, dodge, stamina, lock-on), two skeleton enemy
 types with AI, XP and levels, attributes, a 40-slot pack with weight, equipment shown on the
@@ -31,7 +32,8 @@ climbers to the title screen. Milestone 14 took the climb to Floor 20, from Fros
 Echoes, with a landmark boss on Floor 10. Milestone 15 continued to Floor 50: thirty more floors, with
 the Vanguard's betrayal on Floor 25 and Mira's revelation on Floor 50. Milestone 16 climbed to Floor 90:
 the Undercurrent breach, the Lumen Forge office, Corin found on Floor 75, the Floor of the Fallen and
-the Last Town. Content currently ends when you clear Floor 90. There is also a character menu, HUD, pause menu, settings and automated tests.
+the Last Town. Milestone 17 finished the climb: nine trial floors where the Undercurrent replays
+earlier floors, Floor 100 and the Keystone ending, and a balance pass from level 1 to 100. There is also a character menu, HUD, pause menu, settings and automated tests.
 See [docs/MILESTONES.md](docs/MILESTONES.md).
 
 ## Run
@@ -89,11 +91,12 @@ godot --path . res://tests/story_test.tscn   # story events, cutscenes, conversa
 godot --path . res://tests/save_test.tscn    # save slots, autosave, loading, death screen, hardcore
 godot --path . res://tests/expansion_test.tscn  # audio, effects, day/night, weather, prompts, Floor 2, travel
 godot --path . res://tests/forge_test.tscn   # the Second Gate, the Cinder Forge, Korrath
-godot --path . res://tests/floors_test.tscn  # floors played in full (3–6, 10, 25, 50, 75, 90; -- --floors=all for every one)
+godot --path . res://tests/floors_test.tscn  # floors played in full (3–6, 10, 25, 50, 75, 90, 100; -- --floors=all for every one)
 godot --path . res://tests/net_test.tscn     # multiplayer: hosting, joining, remote climbers, chat, parties
 godot --path . res://tests/shared_test.tscn  # shared enemies (starts a second game process as the client)
 godot --path . res://tests/polish_test.tscn  # button icons, the hardcore Memorial
-godot --path . res://tests/ascent_test.tscn  # every floor, 1 to 90, checked quickly
+godot --path . res://tests/ascent_test.tscn  # every floor, 1 to 100, checked quickly
+godot --path . res://tests/balance_test.tscn # the balance of the climb, measured floor by floor
 # add --headless before --path to run without a window
 # tests save to user://test_saves/, never to your real saves
 ```
@@ -115,9 +118,9 @@ godot --path . res://tests/ascent_test.tscn  # every floor, 1 to 90, checked qui
 - **Everything else** is original and generated in code: terrain, grass, water, clouds, weather,
   particles, waystones, islands, gates, levers, stair arches, the button icons and the UI. All dialogue, quests and
   lore are original writing.
-- **Floors 2–90** are written by `tools/make_floor2.py` and `tools/make_floors.py` (Floors 3–5 are
-  described in `tools/make_floors_3_5.py`, Floors 6–20 as themes in `make_floors.py`, Floors 21–50
-  in `tools/themes_21_50.py` and Floors 51–90 in `tools/themes_51_90.py`, all built by the
+- **Floors 2–100** are written by `tools/make_floor2.py` and `tools/make_floors.py` (Floors 3–5 are
+  described in `tools/make_floors_3_5.py`, Floors 6–20 as themes in `make_floors.py`, Floors 21–50,
+  51–90 and 91–100 in `tools/themes_21_50.py`, `themes_51_90.py` and `themes_91_100.py`, all built by the
   shared generator `tools/floorgen.py`). Re-run them to regenerate the floors' data and scenes.
 
 Aetherbound is an original work. Its world, characters and story are not based on any existing franchise.

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "keystone_lore_3"
+title = "The Keystone"
+location = "The Keystone"
+floor_number = 100
+text = "Carved around the Keystone, in Corin's hand and in forty thousand others: WE CLIMBED SO THAT OTHERS COULD.
+
+The Keystone is warm. It has been waiting."

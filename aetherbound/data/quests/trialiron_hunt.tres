@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/ironvein_echo_sword.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 0
+target = "rust_wraith"
+count = 6
+text = "Break Rust Wraiths"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 0
+target = "iron_remembered"
+count = 2
+text = "Bring down Ironbound Remembereds"
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_o")
+kind = 1
+target = "cold_core"
+count = 4
+text = "Gather Cold Cores"
+
+[resource]
+script = ExtResource("1_q")
+id = "trialiron_hunt"
+title = "Cold Cores for Sable"
+description = "Rust Wraiths haunt The Quarry Remembered, and Ironbound Remembereds guard them. They carry Cold Cores, and I need them."
+giver_npc = "sable"
+giver_name = "Sable Quench"
+turn_in_npc = "sable"
+turn_in_text = "Return to Sable"
+prerequisite = "trialiron_welcome"
+min_level = 91
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1"), SubResource("o2")])
+reward_xp = 7932
+reward_gold = 3194
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(1)
+reward_rarity = 2

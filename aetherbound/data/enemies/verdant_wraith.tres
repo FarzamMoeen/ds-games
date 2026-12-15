@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2_attack"]
+[ext_resource type="PackedScene" path="res://scenes/characters/enemies/skeleton/verdant_wraith_model.tscn" id="3_model"]
+[ext_resource type="Resource" path="res://data/loot/verdant_wraith.tres" id="6_loot"]
+[ext_resource type="Resource" path="res://data/attacks/skeleton_blade_slash.tres" id="4_a1"]
+[ext_resource type="Resource" path="res://data/attacks/skeleton_blade_stab.tres" id="5_a2"]
+
+[resource]
+script = ExtResource("1_enemy")
+id = "verdant_wraith"
+model_scene = ExtResource("3_model")
+attacks = Array[ExtResource("2_attack")]([ExtResource("4_a1"), ExtResource("5_a2")])
+display_name = "Verdant Wraith"
+level = 91
+max_health = 10462.0
+base_damage = 573.9
+poise = 258.0
+stagger_time = 1.0
+block_chance = 0.0
+body_radius = 0.38
+body_height = 1.8
+walk_speed = 1.65
+run_speed = 5.06
+turn_speed = 6.5
+detection_radius = 15.0
+attack_range = 1.9
+attack_cooldown = 1.45
+xp_reward = 591
+loot_table = ExtResource("6_loot")

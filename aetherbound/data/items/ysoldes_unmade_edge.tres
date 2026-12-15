@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "ysoldes_unmade_edge"
+display_name = "Ysolde's Unmade Edge"
+description = "Ysolde Unmade's own weapon, taken in The Chapel, Remembered."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.6, 0.65, 1.0, 1)
+weight = 8.0
+value = 11823
+required_level = 95
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 292.4
+strength = 27
+agility = 17

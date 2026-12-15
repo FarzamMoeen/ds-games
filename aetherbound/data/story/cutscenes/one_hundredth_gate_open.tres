@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/cutscene.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+id = "one_hundredth_gate_open"
+lines = "shot @player+0,3,4 -> @player+0,24,26 7.0 look @player+0,1.5,0 -> 0,300,-420
+say The Keystone turns.
+say Light runs down the Spire from the top, floor by floor, all the way to the Verdant Reach.
+say In Dawnhollow, in Ironvein, in Briarhold, in every camp on every floor, climbers stop and look up.
+say The login lock breaks. One by one, forty thousand people open their eyes in rooms they had almost forgotten.
+say The echoes go too. Mira laughs, and fades, and somewhere far away, a tester called Solenne wakes up.
+waitshot
+title THE KEYSTONE TURNS | Everyone wakes up
+wait 2.5
+say Corin: It's done. Thank you, climber. Go home. And if you ever come back, the Spire will remember you.
+"

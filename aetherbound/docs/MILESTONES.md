@@ -1971,11 +1971,116 @@ python3 tools/make_floors.py                                           # regener
 
 ---
 
-## ⏭ Milestone 17 – Floors 91 to 100 and the Keystone (next)
-- Ten trial floors that remix earlier themes with the Undercurrent's corruption.
-- Floor 100, the Keystone, and the ending.
-- A balance pass from level 1 to 100.
+## ✅ Milestone 17 – Floors 91 to 100, the Keystone and the balance pass (complete)
+
+### Completed features
+- **The trials, Floors 91–99.** The Undercurrent replays earlier floors as it remembers them:
+  - the Verdant Reach, the Ironvein Highlands, Thornwild, Mirrorfall, the Sunken Dunes,
+    Frosthold, Emberdeep and the Bastion
+  - then a last trial of the Undercurrent itself
+
+  Each is darker and purpler, plays the original floor's music over the Undercurrent's ambience,
+  and is guarded by an **Unmade** echo of that floor's warden: Varkhal, Korrath, Vexis, Ysolde,
+  Ankharet, Isolde, Gorrak, Aurek, and on Floor 99 Varek Holt. All of it is hand-written: lore
+  that answers the floor you remember, and endings for Aurek and Varek.
+- **Floor 100, the Keystone.**
+  - Corin guides the last floor, and the Lanternbearers' last stores are there.
+  - The boss is the Undercurrent itself, "That Which Kept Them", with 2.2× health.
+  - **The ending:** "THE KEYSTONE TURNS · Everyone wakes up". Light runs down the Spire, the login
+    lock breaks, forty thousand people wake, and so do the echoes (Mira fades, and somewhere a
+    tester called Solenne wakes up).
+- **A measured balance pass, Floor 3 to Floor 100:**
+  - The generator models the climber who arrives on each floor using the game's own formulas,
+    and sets enemy health and damage to target fight lengths.
+  - Each floor's XP carries the climber to the next floor's level.
+  - Before the pass, the climber pulled ahead badly: a thrall died in 3 hits on Floor 6 and in
+    1.2 on Floor 96, bosses shrank from 39 hits to 13, and each floor gave about 5 levels (the
+    cap would have come around Floor 20).
+  - **After:**
+
+    | Measure | Range |
+    |---|---|
+    | Thrall: hits to kill | 4.0 – 5.5 |
+    | Thrall: hits to survive | 15 – 12 |
+    | Sentinel: hits to kill | 7 – 10 |
+    | Sentinel: hits to survive | 11 – 8 |
+    | Boss: hits to kill | 45 – 70 (154 for the Keystone) |
+    | Boss: hits to survive | 8 – 3.7 |
+    | Levels per floor | about 1 (3.7 on Floors 3–4, where the curve jumps) |
+
+  - A simulated climb on XP alone reaches level 22 by Floor 10, 58 by Floor 50 and 100 at
+    Floor 98. It is never behind the next floor's level, and at most 3 ahead.
+- **The game is complete from Floor 1 to Floor 100.**
+
+### Files
+- **New:**
+  - `tools/themes_91_100.py`
+  - `tests/balance_test.{gd,tscn}`
+  - Floors 91–100 (10 floor scenes, 10 arenas, their data)
+- **Changed:**
+  - `tools/make_floors.py` (`LAST = 100`, the Keystone ending, `rebalance()` and the climber
+    model, gate IDs without spaces)
+  - every generated floor's enemy, boss and quest XP numbers (Floors 3–100; Floors 1–2 are the
+    hand-tuned tutorial)
+  - `tests/floors_test.gd` (also plays Floor 100), `tests/ascent_test.gd` (the Keystone ending,
+    landmark comparison)
+  - the build label, README, ARCHITECTURE
+
+### How to run
+Climb on from Floor 90, or open the Waystone list once the floors are unlocked. Floor 100's
+ending plays when you return through the Keystone gate after the fight.
+
+### How to test
+```bash
+godot --headless --path . res://tests/balance_test.tscn                 # 13 checks, plus the table of all 100 floors
+godot --headless --path . res://tests/ascent_test.tscn                  # 304 checks: every floor, 1 to 100
+godot --headless --path . res://tests/floors_test.tscn                  # 821 checks: 3-6, 10, 25, 50, 75, 90, 100 in full
+godot --headless --path . res://tests/floors_test.tscn -- --floors=all  # every floor from 3 in full (about 45 minutes)
+python3 tools/make_floors.py                                            # regenerates Floors 3-100
+```
+
+### Test results (2026-12-15)
+- **Headless:** all 16 suites pass with no errors or leaks: **2,499 checks**.
+
+  | Suite | Checks |
+  |---|---|
+  | floors | 821 |
+  | world | 517 |
+  | ascent | 304 |
+  | rpg | 131 |
+  | net | 107 |
+  | expansion | 99 |
+  | save | 91 |
+  | boss | 73 |
+  | forge | 68 |
+  | combat | 65 |
+  | shared | 63 |
+  | story | 56 |
+  | polish | 54 |
+  | smoke | 28 |
+  | balance | 13 |
+  | flow | 9 |
+
+- **The full climb** (`--floors=all`, Floors 3–100) was not rerun after the balance pass. The
+  default sample (3–6, 10, 25, 50, 75, 90, 100) and Floors 99–100 were played in full on the final
+  build, and ascent_test loads and checks all 100 floors.
+
+### Known issues / limitations
+- **The same limits as the earlier floor milestones:**
+  - one overworld layout and one arena layout
+  - KayKit models only
+  - landmark and trial floors are hand-written, the rest built from each theme's lines
+- **The balance is a model,** not play-testing. It assumes a climber who spends points 40%
+  strength and 40% vitality and wears that floor's Common shop gear. Rarer drops, skills, blocking
+  and dodging all make fights easier than the table says, and different builds will feel
+  different.
+- **Floors 1 and 2 (the tutorial) are not rebalanced.** They level a new climber quickly by
+  design.
+- **The ending is a cutscene.** There are no credits or epilogue scene after it, and the game
+  carries on, so you can climb back down.
+
+---
 
 ## Later
-- Also possible: a dedicated server (enemies shared in every scene), unique boss attack sets, and
+- The planned milestones are complete. Also possible: a dedicated server (enemies shared in every scene), unique boss attack sets, and
   accounts, guilds and trading.

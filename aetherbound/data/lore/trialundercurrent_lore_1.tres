@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialundercurrent_lore_1"
+title = "The Last Camp"
+location = "The Last Camp"
+floor_number = 99
+text = "The Lanternbearers' last camp, below the Keystone. Every lantern from every floor is here, lit.
+
+Pell says they carried one up from each floor, the whole way."

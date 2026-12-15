@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialiron_lore_2"
+title = "The Deeper Quarry"
+location = "The Quarry Remembered"
+floor_number = 92
+text = "The quarry goes further down than it did. At the bottom, the stone is smooth and cold, like the floor of Lumen.
+
+The Undercurrent dug it."

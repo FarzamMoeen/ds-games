@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialsand_lore_3"
+title = "The Buried Seal Again"
+location = "The Sunspire Remembered"
+floor_number = 95
+text = "The seal's words now read: THE WARDEN OF SUN SLEEPS UNTIL THE CARAVAN NEVER COMES HOME.
+
+Marek's horn is hanging on the gate. Someone brought it up."

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialwater_lore_4"
+title = "The Hymnal Again"
+location = "The Chapel, Remembered"
+floor_number = 94
+text = "The hymnal in the chapel, one line changed: CLIMB, AND BE COUNTED. FALL, AND BE KEPT. REACH THE TOP, AND BE FREED.
+
+Someone is still writing hymns down here."

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "nessa"
+lines = "== start
+[quest_ready:keystone_hunt] -> hunt_turn_in
+[quest_active:keystone_hunt] -> hunt_waiting
+[quest_available:keystone_hunt] -> hunt_offer
+[quest_active:keystone_welcome, !flag:met_nessa] -> first_meet
+Nessa: Stores are open. Gold or Seal of Authoritys, I take both.
+-> menu
+== first_meet
+{set_flag:met_nessa}
+Nessa: Corin sent you. Nessa Lamplight, the lanternbearers' last stores. Whatever you need on The Keystone, I've got it or I can get it.
+-> menu
+== hunt_offer
+Nessa: The Keystone Wraiths and Guards carry the Seals of Authority, one from each floor. The Keystone needs four to know the climb was real. Bring them.
+Nessa: Break six Keystone Wraiths and two Keystone Guards, and bring me four Seal of Authoritys.
+* Consider it done. -> end {start_quest:keystone_hunt}
+* Not today. -> end
+== hunt_waiting
+Nessa: Six Keystone Wraiths, two Keystone Guards, four Seal of Authoritys. The Hundred Steps is east.
+== hunt_turn_in
+Nessa: Seal of Authoritys, and good ones. Hand them over.
+{complete_quest:keystone_hunt}
+Nessa: That blade's the best I've made this season. Corin was asking for you, too.
+== menu
+* Show me your wares. -> end {shop}
+* Farewell. -> end
+"

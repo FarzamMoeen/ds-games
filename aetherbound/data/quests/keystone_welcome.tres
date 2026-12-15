@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 3
+target = "nessa"
+count = 1
+text = "Meet Nessa Lamplight"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Hundred Steps"
+count = 1
+text = "Look over The Hundred Steps"
+
+[resource]
+script = ExtResource("1_q")
+id = "keystone_welcome"
+title = "Arrival: The Keystone"
+description = "Corin Ashvale met you at the Keystone Waystone. Meet Nessa Lamplight, then look at The Hundred Steps for yourself."
+giver_npc = "ashvale"
+giver_name = "Corin Ashvale"
+turn_in_npc = "ashvale"
+turn_in_text = "Return to Corin in camp"
+prerequisite = ""
+min_level = 98
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 4728
+reward_gold = 1595
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(3)
+reward_rarity = 0

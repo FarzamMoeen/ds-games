@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "sorrel"
+lines = "== start
+[quest_ready:trialthorn_warden] -> warden_turn_in
+[quest_active:trialthorn_warden] -> warden_waiting
+[quest_available:trialthorn_warden] -> warden_offer
+[quest_ready:trialthorn_survey] -> survey_turn_in
+[quest_active:trialthorn_survey] -> survey_waiting
+[quest_available:trialthorn_survey] -> survey_offer
+[quest_ready:trialthorn_welcome] -> welcome_turn_in
+[quest_active:trialthorn_welcome] -> welcome_waiting
+[quest_available:trialthorn_welcome] -> welcome_offer
+[quest_done:trialthorn_warden] -> after_warden
+Sorrel: The Waystone's lit and the walls are holding. That's a good day on The Trial of Thorns.
+-> menu
+== welcome_offer
+Sorrel: Another climber, still standing. I'm Sorrel Wick, trial warden.
+Sorrel: This is The Trial of Thorns, $name. The Trial of Thornwild: a floor below, as the Undercurrent remembers it.
+Sorrel: Meet Hazel, trial herbalist, in camp. Then go and look at The Maze Remembered, east of here. Only look.
+* I'll do both. -> end {start_quest:trialthorn_welcome}
+* Later. -> end
+== welcome_waiting
+Sorrel: Hazel is in camp, The Maze Remembered is east. Come back when you've seen both.
+== welcome_turn_in
+Sorrel: So you've seen The Maze Remembered. Now you know what we're up against.
+{complete_quest:trialthorn_welcome}
+Sorrel: Take these. Hazel will want your help, and pays fairly.
+== survey_offer
+Sorrel: Now I want the whole floor mapped.
+Sorrel: West lies The Hollow Root. Find it. Then climb The North Road north to The Thorn Crown Remembered and look at The Ninety-Third Gate's seal.
+* I'll go. -> end {start_quest:trialthorn_survey}
+* Not yet. -> end
+== survey_waiting
+Sorrel: The Hollow Root to the west, then north to The Thorn Crown Remembered. Look at the seal and come back.
+== survey_turn_in
+Sorrel: The Third Gate, choked with thorns that weren't there before. I thought so.
+{complete_quest:trialthorn_survey}
+{set_flag:ninety_third_gate_unsealed}
+Sorrel: Dark Briars set beating again. The forest feeds on them, and lets go of the gate. Stand back.
+-> warden_offer
+== warden_offer
+Sorrel: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:trialthorn_warden}
+* Give me a moment. -> end
+== warden_waiting
+Sorrel: The Ninety-Third Gate is open. The Throne, Remembered is beyond it. Come back.
+-> menu
+== warden_turn_in
+Sorrel: You came back. The whole floor felt Vexis Unmade fall.
+{complete_quest:trialthorn_warden}
+Sorrel: Take the sigil. Floor Ninety-Four is open above The Thorn Crown Remembered.
+== after_warden
+Sorrel: Floor Ninety-Four is open above The Thorn Crown Remembered. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Sorrel: The Spire's ninety-third floor. The Maze Remembered east, The Hollow Root west, The Thorn Crown Remembered north.
+Sorrel: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

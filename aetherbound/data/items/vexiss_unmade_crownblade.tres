@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "vexiss_unmade_crownblade"
+display_name = "Vexis's Unmade Crownblade"
+description = "Vexis Unmade's own weapon, taken in The Throne, Remembered."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.6, 0.5, 0.95, 1)
+weight = 8.0
+value = 11681
+required_level = 94
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 290.0
+strength = 27
+agility = 17

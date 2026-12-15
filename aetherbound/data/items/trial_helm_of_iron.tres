@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "trial_helm_of_iron"
+display_name = "Trial Helm of Iron"
+description = "Worn by the people of Ironvein Remembered."
+kind = 0
+slot = 3
+icon = "helmet"
+icon_colour = Color(0.75, 0.55, 0.85, 1)
+weight = 1.6
+value = 3653
+required_level = 92
+max_stack = 1
+defense = 67.1
+endurance = 17
+agility = 12

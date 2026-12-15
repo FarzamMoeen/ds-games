@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialiron_lore_3"
+title = "The Cold Seal Again"
+location = "The Cinder Ridge Remembered"
+floor_number = 92
+text = "The words on the seal have changed: THE WARDEN OF IRON SLEEPS UNTIL YOU GIVE UP.
+
+The Lanternbearers scratched it out."

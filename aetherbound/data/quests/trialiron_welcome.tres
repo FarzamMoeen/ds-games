@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_q"]
+[ext_resource type="Script" path="res://scripts/quest/quest_objective.gd" id="2_o"]
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/ascent_elixir.tres" id="r0"]
+
+[sub_resource type="Resource" id="o0"]
+script = ExtResource("2_o")
+kind = 3
+target = "sable"
+count = 1
+text = "Meet Sable Quench"
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_o")
+kind = 2
+target = "The Quarry Remembered"
+count = 1
+text = "Look over The Quarry Remembered"
+
+[resource]
+script = ExtResource("1_q")
+id = "trialiron_welcome"
+title = "Arrival: The Trial of Iron"
+description = "Hroth Anvil met you at the Ironvein Remembered Waystone. Meet Sable Quench, then look at The Quarry Remembered for yourself."
+giver_npc = "hroth"
+giver_name = "Hroth Anvil"
+turn_in_npc = "hroth"
+turn_in_text = "Return to Hroth in camp"
+prerequisite = ""
+min_level = 91
+objectives = Array[ExtResource("2_o")]([SubResource("o0"), SubResource("o1")])
+reward_xp = 4230
+reward_gold = 1483
+reward_items = Array[ExtResource("3_item")]([ExtResource("r0")])
+reward_counts = PackedInt32Array(3)
+reward_rarity = 0

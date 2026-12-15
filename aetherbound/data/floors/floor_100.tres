@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 100
+display_name = "The Keystone"
+subtitle = "The top of the Spire"
+scene_path = "res://scenes/world/floors/floor_100/floor_100.tscn"
+recommended_level = 98
+music_town = "title"
+music_wild = "title"
+ambience = "heaven"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"clear": 8, "cloudy": 2}
+loading_tips = PackedStringArray("Keystone Wraiths come in groups. Keep your back to something solid.", "Keystone Guards block often. Heavy blows and parries open them up.", "Nessa buys Seal of Authoritys. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The One Hundredth Gate waits on The Keystone, north of camp.")

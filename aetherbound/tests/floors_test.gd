@@ -1,5 +1,5 @@
 ## Milestones 11 and 14 test: the generated floors (Floor 3 up), each played the way a climber
-## would: by default Floors 3, 4 and 5, plus 6, and the landmarks 10, 25, 50, 75 and 90.
+## would: by default Floors 3, 4 and 5, plus 6, and the landmarks 10, 25, 50, 75, 90 and 100.
 ## ascent_test checks every floor more quickly. For each floor played:
 ##   - data: FloorData, enemies, boss, items, loot, quests, story events, lore
 ##   - the floor: camp, Waystone, zones, NPCs, merchant, lore stones, spawners all filled with
@@ -20,7 +20,7 @@ const START := {"helmet": true, "cape": true, "shield": "round", "weapon": "1h_s
 ## The ids of every generated floor (written by tools/make_floors.py).
 const MANIFEST := "res://tests/floor_manifest.json"
 ## Floors played in full by default (pass --floors=6,7,8 or --floors=all for others).
-const DEFAULT_FLOORS := [3, 4, 5, 6, 10, 25, 50, 75, 90]
+const DEFAULT_FLOORS := [3, 4, 5, 6, 10, 25, 50, 75, 90, 100]
 const SITES := {"site_a": Vector2(105, -30), "site_b": Vector2(-110, 45), "ridge": Vector2(0, -138)}
 
 var _failures := 0
@@ -434,7 +434,7 @@ func _arena_tests(f: Dictionary) -> void:
 		check(GameState.highest_floor_unlocked == f.unlocks and _notices.has("Floor %d unlocked." % f.unlocks), "Floor %d is unlocked" % f.unlocks)
 	else:
 		check(GameState.highest_floor_unlocked == before and not _notices.any(func(t: String) -> bool: return "unlocked" in t),
-				"no floor above the fifth (yet)")
+				"no floor above this one")
 	check(status(f.prefix + "_warden") == QuestLog.Status.READY, "the warden quest is ready")
 	var epic := 0
 	for d in get_tree().get_nodes_in_group("loot"):

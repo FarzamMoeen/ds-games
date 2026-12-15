@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialfrost_lore_4"
+title = "The Choir Again"
+location = "The Glacier, Remembered"
+floor_number = 96
+text = "The frozen climbers in the Glacier Hall are gone. The ice where they stood is warm.
+
+The Lanternbearers think they woke up."

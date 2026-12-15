@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "the_undercurrents_last_hold"
+display_name = "The Undercurrent's Last Hold"
+description = "The Undercurrent's own weapon, taken in The Keystone Chamber."
+kind = 0
+slot = 1
+icon = "greatsword"
+icon_colour = Color(0.55, 0.45, 1.0, 1)
+weight = 8.0
+value = 12688
+required_level = 100
+max_stack = 1
+weapon_kind = "2h_sword"
+damage = 399.2
+strength = 29
+agility = 18

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 98
+display_name = "The Trial of the Bastion"
+subtitle = "The Trial of the Bastion of the First Ten: a floor below, as the Undercurrent remembers it"
+scene_path = "res://scenes/world/floors/floor_098/floor_098.tscn"
+recommended_level = 96
+music_town = "bastion"
+music_wild = "bastion"
+ambience = "undercurrent"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"mist": 5, "cloudy": 3, "clear": 2}
+loading_tips = PackedStringArray("Oath Wraiths come in groups. Keep your back to something solid.", "Bastion Remembereds block often. Heavy blows and parries open them up.", "Osgar buys Kept Oaths. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Ninety-Eighth Gate waits on The Bastion Wall Remembered, north of camp.")

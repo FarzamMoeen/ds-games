@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 96
+display_name = "The Trial of Frost"
+subtitle = "The Trial of Frosthold: a floor below, as the Undercurrent remembers it"
+scene_path = "res://scenes/world/floors/floor_096/floor_096.tscn"
+recommended_level = 95
+music_town = "frost"
+music_wild = "frost"
+ambience = "undercurrent"
+footsteps = "stone"
+outdoors = true
+weather_weights = {"snow": 6, "mist": 3, "clear": 1}
+loading_tips = PackedStringArray("Frost Wraiths come in groups. Keep your back to something solid.", "Glacier Remembereds block often. Heavy blows and parries open them up.", "Signe buys Last Embers. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Ninety-Sixth Gate waits on The Frozen Crown Remembered, north of camp.")

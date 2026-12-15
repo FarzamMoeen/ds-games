@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "keystone_lore_1"
+title = "The Hundred Steps"
+location = "The Keystone Steps"
+floor_number = 100
+text = "One step for every floor, from the Verdant Reach to here. Each one is worn smooth by the climbers who reached it.
+
+The last step is barely worn at all. Only a few have ever stood on it."

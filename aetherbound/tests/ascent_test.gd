@@ -115,8 +115,12 @@ func _chain_tests() -> void:
 	check(chain, "every floor has its data and scene, and each boss opens the next floor%s" % (" (broken at%s)" % why if why != "" else ""))
 	check(GameState.floor_data(_last + 1) == null, "there is no Floor %d yet" % (_last + 1))
 	var ending := StoryDirector.get_event(_all[_last].gate + "_open")
-	check(ending != null and "FLOOR %d CLEARED" % _last in ending.cutscene.lines and "still being built" in ending.cutscene.lines,
-			"the last floor's ending says the Spire is still being built")
+	if _last == 100:
+		check(ending != null and "THE KEYSTONE TURNS" in ending.cutscene.lines and "wakes up" in ending.cutscene.lines,
+				"Floor 100's ending: the Keystone turns and everyone wakes up")
+	else:
+		check(ending != null and "FLOOR %d CLEARED" % _last in ending.cutscene.lines and "still being built" in ending.cutscene.lines,
+				"the last floor's ending says the Spire is still being built")
 	var rising := true
 	var lv := 0
 	for n in range(1, _last + 1):
@@ -144,7 +148,10 @@ func _data_tests(f: Dictionary) -> void:
 	var prev := boss_data(below)
 	if not (b.max_health > prev.max_health and b.base_damage >= prev.base_damage and b.level >= prev.level):
 		problems.append("boss not tougher than Floor %d" % below)
-	if _landmarks.has(n) and not b.max_health > boss_data(n + 1 if n < _last else n - 1).max_health:
+	var plain := n - 1
+	while _landmarks.has(plain):
+		plain -= 1
+	if _landmarks.has(n) and not b.max_health > boss_data(plain).max_health:
 		problems.append("landmark boss not stronger than its neighbour")
 	if b.phases.size() != 3 or b.phases[2].summon_data == null or (load("res://data/loot/%s.tres" % f.boss) as LootTable).minimum_rarity != Rarity.Tier.EPIC:
 		problems.append("boss phases or loot")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialwater_lore_2"
+title = "The Shallows Again"
+location = "The Shallows Remembered"
+floor_number = 94
+text = "Your reflection in the Glass Shallows keeps time with you now.
+
+That is somehow worse."

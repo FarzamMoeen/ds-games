@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "tova"
+lines = "== start
+[quest_ready:trialbastion_warden] -> warden_turn_in
+[quest_active:trialbastion_warden] -> warden_waiting
+[quest_available:trialbastion_warden] -> warden_offer
+[quest_ready:trialbastion_survey] -> survey_turn_in
+[quest_active:trialbastion_survey] -> survey_waiting
+[quest_available:trialbastion_survey] -> survey_offer
+[quest_ready:trialbastion_welcome] -> welcome_turn_in
+[quest_active:trialbastion_welcome] -> welcome_waiting
+[quest_available:trialbastion_welcome] -> welcome_offer
+[quest_done:trialbastion_warden] -> after_warden
+Tova: The Waystone's lit and the walls are holding. That's a good day on The Trial of the Bastion.
+-> menu
+== welcome_offer
+Tova: Another climber, still standing. I'm Tova Oath, trial warden.
+Tova: This is The Trial of the Bastion, $name. The Trial of the Bastion of the First Ten: a floor below, as the Undercurrent remembers it.
+Tova: Meet Osgar, trial quartermaster, in camp. Then go and look at The Ten Towers Remembered, east of here. Only look.
+* I'll do both. -> end {start_quest:trialbastion_welcome}
+* Later. -> end
+== welcome_waiting
+Tova: Osgar is in camp, The Ten Towers Remembered is east. Come back when you've seen both.
+== welcome_turn_in
+Tova: So you've seen The Ten Towers Remembered. Now you know what we're up against.
+{complete_quest:trialbastion_welcome}
+Tova: Take these. Osgar will want your help, and pays fairly.
+== survey_offer
+Tova: Now I want the whole floor mapped.
+Tova: West lies The Oathstone Remembered. Find it. Then climb The North Road north to The Bastion Wall Remembered and look at The Ninety-Eighth Gate's seal.
+* I'll go. -> end {start_quest:trialbastion_survey}
+* Not yet. -> end
+== survey_waiting
+Tova: The Oathstone Remembered to the west, then north to The Bastion Wall Remembered. Look at the seal and come back.
+== survey_turn_in
+Tova: The Tenth Gate, sealed with an oath nobody remembers making. I thought so.
+{complete_quest:trialbastion_survey}
+{set_flag:ninety_eighth_gate_unsealed}
+Tova: Kept Oaths laid on the Oathstone. The oath is remembered, and the gate keeps its word again. Stand back.
+-> warden_offer
+== warden_offer
+Tova: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:trialbastion_warden}
+* Give me a moment. -> end
+== warden_waiting
+Tova: The Ninety-Eighth Gate is open. The Hall of Ten, Remembered is beyond it. Come back.
+-> menu
+== warden_turn_in
+Tova: You came back. The whole floor felt Aurek Unmade fall.
+{complete_quest:trialbastion_warden}
+Tova: Take the sigil. Floor Ninety-Nine is open above The Bastion Wall Remembered.
+== after_warden
+Tova: Floor Ninety-Nine is open above The Bastion Wall Remembered. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Tova: The Spire's ninety-eighth floor. The Ten Towers Remembered east, The Oathstone Remembered west, The Bastion Wall Remembered north.
+Tova: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

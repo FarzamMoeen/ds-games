@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "blade_of_the_hundredth_floor"
+display_name = "Blade of the Hundredth Floor"
+description = "A sword from The Keystone Steps, made for The Keystone."
+kind = 0
+slot = 1
+icon = "sword"
+icon_colour = Color(0.85, 0.85, 1.0, 1)
+weight = 2.9
+value = 4441
+required_level = 98
+max_stack = 1
+weapon_kind = "1h_sword"
+damage = 255.9
+strength = 22
+agility = 17

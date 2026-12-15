@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialbastion_lore_3"
+title = "The Oath Again"
+location = "The Bastion Wall Remembered"
+floor_number = 98
+text = "WE CLIMB SO THAT OTHERS CAN, worn almost smooth.
+
+You trace the words with your finger until you can read them again."

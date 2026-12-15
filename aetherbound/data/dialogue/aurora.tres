@@ -53,9 +53,9 @@ Aurora: The Ninetieth Gate is open. The Threshold of the Keystone is beyond it. 
 == warden_turn_in
 Aurora: You came back. The whole floor felt The Gatekeeper of the Summit fall.
 {complete_quest:keystoneapproach_warden}
-Aurora: Take the sigil. Above us there's nothing yet but scaffolding and light.
+Aurora: Take the sigil. Floor Ninety-One is open above The Approach Gate.
 == after_warden
-Aurora: Nothing above us but scaffolding and light. Rest. Whatever comes next, you'll be the first to see it.
+Aurora: Floor Ninety-One is open above The Approach Gate. The Waystone will take you when you're ready.
 -> menu
 == menu
 * What is this place? -> place

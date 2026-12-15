@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/floor_data.gd" id="1_floor"]
+
+[resource]
+script = ExtResource("1_floor")
+floor_number = 94
+display_name = "The Trial of Still Water"
+subtitle = "The Trial of Mirrorfall: a floor below, as the Undercurrent remembers it"
+scene_path = "res://scenes/world/floors/floor_094/floor_094.tscn"
+recommended_level = 93
+music_town = "mirrorfall"
+music_wild = "mirrorfall"
+ambience = "undercurrent"
+footsteps = "grass"
+outdoors = true
+weather_weights = {"mist": 5, "cloudy": 3, "clear": 2}
+loading_tips = PackedStringArray("Drowned Wraiths come in groups. Keep your back to something solid.", "Mirror Remembereds block often. Heavy blows and parries open them up.", "Wren buys Black Mirrors. Bring plenty.", "Rest at a Waystone to travel between the floors you have opened.", "The Ninety-Fourth Gate waits on The Weeping Ridge Remembered, north of camp.")

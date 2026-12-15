@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rpg/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "trial_cloak_of_leaves"
+display_name = "Trial Cloak of Leaves"
+description = "Worn by the people of Dawnhollow Remembered."
+kind = 0
+slot = 4
+icon = "cape"
+icon_colour = Color(0.6, 0.85, 0.65, 1)
+weight = 1.6
+value = 3608
+required_level = 91
+max_stack = 1
+defense = 42.8
+endurance = 17
+agility = 12

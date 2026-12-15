@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "kjeld"
+lines = "== start
+[quest_ready:trialfrost_warden] -> warden_turn_in
+[quest_active:trialfrost_warden] -> warden_waiting
+[quest_available:trialfrost_warden] -> warden_offer
+[quest_ready:trialfrost_survey] -> survey_turn_in
+[quest_active:trialfrost_survey] -> survey_waiting
+[quest_available:trialfrost_survey] -> survey_offer
+[quest_ready:trialfrost_welcome] -> welcome_turn_in
+[quest_active:trialfrost_welcome] -> welcome_waiting
+[quest_available:trialfrost_welcome] -> welcome_offer
+[quest_done:trialfrost_warden] -> after_warden
+Kjeld: The Waystone's lit and the walls are holding. That's a good day on The Trial of Frost.
+-> menu
+== welcome_offer
+Kjeld: Another climber, still standing. I'm Kjeld Ember, trial warden.
+Kjeld: This is The Trial of Frost, $name. The Trial of Frosthold: a floor below, as the Undercurrent remembers it.
+Kjeld: Meet Signe, trial furrier, in camp. Then go and look at The Bastion Remembered, east of here. Only look.
+* I'll do both. -> end {start_quest:trialfrost_welcome}
+* Later. -> end
+== welcome_waiting
+Kjeld: Signe is in camp, The Bastion Remembered is east. Come back when you've seen both.
+== welcome_turn_in
+Kjeld: So you've seen The Bastion Remembered. Now you know what we're up against.
+{complete_quest:trialfrost_welcome}
+Kjeld: Take these. Signe will want your help, and pays fairly.
+== survey_offer
+Kjeld: Now I want the whole floor mapped.
+Kjeld: West lies Rimewater Remembered. Find it. Then climb The North Road north to The Frozen Crown Remembered and look at The Ninety-Sixth Gate's seal.
+* I'll go. -> end {start_quest:trialfrost_survey}
+* Not yet. -> end
+== survey_waiting
+Kjeld: Rimewater Remembered to the west, then north to The Frozen Crown Remembered. Look at the seal and come back.
+== survey_turn_in
+Kjeld: The Sixth Gate, under ice that grows back as you break it. I thought so.
+{complete_quest:trialfrost_survey}
+{set_flag:ninety_sixth_gate_unsealed}
+Kjeld: Last Embers in the great fire. The hold burns again, and the ridge thaws. Stand back.
+-> warden_offer
+== warden_offer
+Kjeld: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:trialfrost_warden}
+* Give me a moment. -> end
+== warden_waiting
+Kjeld: The Ninety-Sixth Gate is open. The Glacier, Remembered is beyond it. Come back.
+-> menu
+== warden_turn_in
+Kjeld: You came back. The whole floor felt Isolde Unmade fall.
+{complete_quest:trialfrost_warden}
+Kjeld: Take the sigil. Floor Ninety-Seven is open above The Frozen Crown Remembered.
+== after_warden
+Kjeld: Floor Ninety-Seven is open above The Frozen Crown Remembered. The Waystone will take you when you're ready.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Kjeld: The Spire's ninety-sixth floor. The Bastion Remembered east, Rimewater Remembered west, The Frozen Crown Remembered north.
+Kjeld: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"

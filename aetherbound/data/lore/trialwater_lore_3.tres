@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreEntry" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/lore_entry.gd" id="1_l"]
+
+[resource]
+script = ExtResource("1_l")
+id = "trialwater_lore_3"
+title = "The Wet Seal Again"
+location = "The Weeping Ridge Remembered"
+floor_number = 94
+text = "The seal's water runs down now, as water should, and the gate is still shut.
+
+The Undercurrent doesn't need tricks any more. It just remembers the lock."

@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+id = "ashvale"
+lines = "== start
+[quest_ready:keystone_warden] -> warden_turn_in
+[quest_active:keystone_warden] -> warden_waiting
+[quest_available:keystone_warden] -> warden_offer
+[quest_ready:keystone_survey] -> survey_turn_in
+[quest_active:keystone_survey] -> survey_waiting
+[quest_available:keystone_survey] -> survey_offer
+[quest_ready:keystone_welcome] -> welcome_turn_in
+[quest_active:keystone_welcome] -> welcome_waiting
+[quest_available:keystone_welcome] -> welcome_offer
+[quest_done:keystone_warden] -> after_warden
+Corin: The Waystone's lit and the walls are holding. That's a good day on The Keystone.
+-> menu
+== welcome_offer
+Corin: Another climber, still standing. I'm Corin Ashvale, the architect.
+Corin: You made it, $name. The hundredth floor. I designed every step of this climb hoping someone would get here, and I never quite believed anyone would.
+Corin: Meet Nessa, the lanternbearers' last stores, in camp. Then go and look at The Hundred Steps, east of here. Only look.
+* I'll do both. -> end {start_quest:keystone_welcome}
+* Later. -> end
+== welcome_waiting
+Corin: Nessa is in camp, The Hundred Steps is east. Come back when you've seen both.
+== welcome_turn_in
+Corin: So you've seen The Hundred Steps. Now you know what we're up against.
+{complete_quest:keystone_welcome}
+Corin: Take these. Nessa will want your help, and pays fairly.
+== survey_offer
+Corin: Now I want the whole floor mapped.
+Corin: West lies The Last Pool. Find it. Then climb The Final Stair north to The Keystone and look at The One Hundredth Gate's seal.
+* I'll go. -> end {start_quest:keystone_survey}
+* Not yet. -> end
+== survey_waiting
+Corin: The Last Pool to the west, then north to The Keystone. Look at the seal and come back.
+== survey_turn_in
+Corin: The Keystone's chamber is sealed by the Undercurrent itself, the last thing it can do. I thought so.
+{complete_quest:keystone_survey}
+{set_flag:one_hundredth_gate_unsealed}
+Corin: The Seals of Authority set in the door. The Keystone sees that every floor was climbed, and opens to us. Stand back.
+-> warden_offer
+== warden_offer
+Corin: Whatever waits past that gate has been waiting a long time. Go through and end it.
+* I'll go through. -> end {start_quest:keystone_warden}
+* Give me a moment. -> end
+== warden_waiting
+Corin: The One Hundredth Gate is open. The Keystone Chamber is beyond it. Come back.
+-> menu
+== warden_turn_in
+Corin: You came back. The whole floor felt The Undercurrent fall.
+{complete_quest:keystone_warden}
+Corin: Take the sigil. The Keystone has turned. It's over.
+== after_warden
+Corin: The Keystone has turned. Everyone's waking up, climber. You can rest now. Or climb back down and see them all off.
+-> menu
+== menu
+* What is this place? -> place
+* Farewell. -> end
+== place
+Corin: The top of the Spire. The Hundred Steps east, the Last Pool west, and the Keystone itself, north.
+Corin: Rest at the Waystone and it will carry you back down whenever you need.
+-> menu
+"
