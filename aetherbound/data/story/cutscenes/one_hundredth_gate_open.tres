@@ -15,4 +15,7 @@ waitshot
 title THE KEYSTONE TURNS | Everyone wakes up
 wait 2.5
 say Corin: It's done. Thank you, climber. Go home. And if you ever come back, the Spire will remember you.
+fade out 2.0
+credits
+fade in 1.5
 "

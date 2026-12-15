@@ -4,8 +4,8 @@ A 3D fantasy MMORPG-inspired survival adventure, built with **Godot 4.7** and GD
 players are trapped inside a virtual world of one hundred floating floors, and the only way out is up.
 
 **Status:** Milestones 1 (Foundation), 2 (Combat), 3 (RPG systems), 4 (World), 5 (Boss),
-6 (Story), 7 (Save + death), 8 (Polish, audio and expansion), 9 (Multiplayer), 10 (the Second Gate), 11 (Floors 3–5), 12 (Shared enemies), 13 (Polish), 14 (Floors 6–20), 15 (Floors 21–50), 16 (Floors 51–90) and 17 (Floors 91–100 and the Keystone) are complete: the
-whole climb, from Floor 1 to Floor 100.
+6 (Story), 7 (Save + death), 8 (Polish, audio and expansion), 9 (Multiplayer), 10 (the Second Gate), 11 (Floors 3–5), 12 (Shared enemies), 13 (Polish), 14 (Floors 6–20), 15 (Floors 21–50), 16 (Floors 51–90), 17 (Floors 91–100 and the Keystone) and 18 (Release: builds and credits) are
+complete: the whole climb, from Floor 1 to Floor 100, as version 1.0 for Linux and Windows.
 That covers the title screen, character creation, the Floor 1 world, third-person movement and
 camera, melee combat (combos, heavies, block/parry, dodge, stamina, lock-on), two skeleton enemy
 types with AI, XP and levels, attributes, a 40-slot pack with weight, equipment shown on the
@@ -42,6 +42,15 @@ godot --path . --import    # first run only
 godot --path .
 ```
 Needs Godot 4.4 or newer (developed and tested on 4.7.2 stable).
+
+## Build (Linux and Windows)
+```bash
+tools/export.sh            # build/linux/ and build/windows/, each zipped as build/Aetherbound-1.0-<os>-x86_64.zip
+tools/export.sh check      # builds a release-check copy and runs it: title, Floor 1, save, load, Floor 100, the ending
+```
+Needs Godot 4.7.2's official export templates (see the top of `tools/export.sh`). Each build has
+the game, its `.pck`, a `README.txt` and the third-party licences in `licenses/`. The tests,
+tools and docs are left out of the game data.
 
 ## Multiplayer
 Pause → Multiplayer → **Host a game**, and others **Join** your address (UDP port 24680; forward it
@@ -97,6 +106,7 @@ godot --path . res://tests/shared_test.tscn  # shared enemies (starts a second g
 godot --path . res://tests/polish_test.tscn  # button icons, the hardcore Memorial
 godot --path . res://tests/ascent_test.tscn  # every floor, 1 to 100, checked quickly
 godot --path . res://tests/balance_test.tscn # the balance of the climb, measured floor by floor
+godot --path . res://tests/release_test.tscn # credits, the end-credits roll, export presets
 # add --headless before --path to run without a window
 # tests save to user://test_saves/, never to your real saves
 ```
@@ -112,9 +122,12 @@ godot --path . res://tests/balance_test.tscn # the balance of the climb, measure
   Lousberg, CC0. They are downloaded from the KayKit GitHub repositories; each asset folder
   includes the licence.
 - **Title font:** Cinzel, SIL Open Font License 1.1.
-- **Audio:** all 54 sound effects, music and ambience loops are original. They are synthesised
+- **Audio:** all 90 sound effects, music and ambience loops are original. They are synthesised
   from code by `tools/make_audio.py` (numpy, SciPy, ffmpeg), and no samples or recordings are
   used. Re-run the script to regenerate them.
+- **Engine:** Godot Engine 4.7 (MIT licence). Its licence is copied into each build's `licenses/`.
+- The same credits are in the game: main menu → Credits, and the end-credits roll after the
+  Keystone ending. Both read `scripts/story/credits.gd`.
 - **Everything else** is original and generated in code: terrain, grass, water, clouds, weather,
   particles, waystones, islands, gates, levers, stair arches, the button icons and the UI. All dialogue, quests and
   lore are original writing.

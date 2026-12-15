@@ -61,6 +61,8 @@ func _ready() -> void:
 	_build_save_controls()
 	begin_button.pressed.connect(_open_create)
 	settings_button.pressed.connect(_open_settings)
+	# One source for the credits (the end-credits roll reads the same list).
+	(credits_panel.get_node("VBox/Text") as Label).text = Credits.as_text()
 	credits_button.pressed.connect(_show_panel.bind(credits_panel))
 	quit_button.pressed.connect(func() -> void: SaveManager.save_and_quit())
 	create_back.pressed.connect(_show_main)
@@ -89,6 +91,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _show_main() -> void:
 	main_buttons.visible = true
+	$UI/Root/Version.visible = true
 	create_panel.visible = false
 	credits_panel.visible = false
 	settings_panel.visible = false
@@ -104,6 +107,7 @@ func _show_main() -> void:
 
 func _show_panel(panel: Control) -> void:
 	main_buttons.visible = false
+	$UI/Root/Version.visible = false        # the taller panels reach down over it
 	panel.visible = true
 	if panel == load_panel:
 		_refresh_slot_rows()

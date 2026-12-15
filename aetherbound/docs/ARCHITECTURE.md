@@ -80,7 +80,7 @@ aetherbound/
 │   ├── event_bus.gd  settings.gd  item_database.gd  game_state.gd  scene_loader.gd  story_director.gd  save_manager.gd
 │   └── audio_manager.gd  effects.gd  input_hints.gd  net.gd
 ├── assets/                    imported third-party art (CC0 / OFL) and generated audio, never edited by hand
-│   ├── audio/{sfx,music,ambience}/  54 original .ogg files written by tools/make_audio.py
+│   ├── audio/{sfx,music,ambience}/  90 original .ogg files written by tools/make_audio.py
 │   ├── characters/kaykit/     Knight.glb (+ 70 animations), LICENSE.txt
 │   ├── characters/kaykit_skeletons/  Skeleton_Warrior/Minion.glb, axe, blade, shield (.gltf), LICENSE.txt
 │   ├── characters/kaykit_npcs/       Barbarian, Mage, Rogue, Rogue_Hooded (.glb), LICENSE.txt
@@ -107,7 +107,7 @@ aetherbound/
 ├── scripts/rpg/               Rarity, ItemData, ItemInstance, LootTable, SkillData, CharacterSheet, MerchantData
 ├── scripts/quest/             QuestObjective, QuestData, QuestLog
 ├── scripts/dialogue/          DialogueData, DialogueRunner, GameDialogueContext
-├── scripts/story/             Cutscene (script parser), StoryEvent, LoreEntry
+├── scripts/story/             Cutscene (script parser), StoryEvent, LoreEntry, Credits (the one credits list)
 ├── scripts/net/               NetSession (multiplayer transport, roster, host checks, chat, parties)
 ├── shaders/                   terrain_stylized, grass_blades, water_stylized, cloud_sea
 ├── scenes/
@@ -120,7 +120,7 @@ aetherbound/
 │   ├── menus/                 main_menu.tscn/.gd
 │   ├── ui/                    hud, compass, stat_bar, combat_overlay, action_bar, item_icon,
 │   │                          character_menu (+ journal), pause_menu, settings_panel, loading_screen,
-│   │                          dialogue_box, shop_menu, boss_bar, cutscene_player, death_screen, waystone_menu, social_hud (chat, party),
+│   │                          dialogue_box, shop_menu, boss_bar, cutscene_player, credits_roll, death_screen, waystone_menu, social_hud (chat, party),
 │   │                          multiplayer_panel, button_icon + prompt_row (button prompts drawn as
 │   │                          icons), aether_theme.tres
 │   └── world/
@@ -136,12 +136,15 @@ aetherbound/
 │       └── floors/            floor_001/floor_001.tscn, floor_002/floor_002.tscn (the Ironvein Highlands),
 │                              floor_003 … floor_100 (generated; see tools/make_floors.py)
 ├── tests/                     smoke_test (movement/world), flow_test (menu→floor→title), combat_test, rpg_test, world_test, boss_test, story_test, save_test, expansion_test, net_test, forge_test, floors_test,
-│                              shared_test (+ shared_client, run as a second process), polish_test, ascent_test;
+│                              shared_test (+ shared_client, run as a second process), polish_test, ascent_test, balance_test,
+│                              release_test; export_check (the main scene of the release-check build, run by tools/export.sh check);
 │                              floor_manifest.json (written by make_floors.py: the ids the floor tests need)
 ├── tools/                     make_audio.py (synthesises every sound), make_floor2.py (writes Floor 2's scene and data),
 │                              floorgen.py (writes a whole floor from one description), make_floors.py (every floor from 3:
 │                              Floors 3–5 from make_floors_3_5.py, Floors 6 up from themes),
-│                              themes_21_50.py, themes_51_90.py, themes_91_100.py (the themes for Floors 21–100)
+│                              themes_21_50.py, themes_51_90.py, themes_91_100.py (the themes for Floors 21–100),
+│                              export.sh (Linux and Windows builds into build/, and the release check)
+├── export_presets.cfg         Linux, Windows Desktop, and "Linux (release check)" (feature tag release_check)
 └── docs/                      this file, MILESTONES.md
 ```
 
@@ -709,6 +712,7 @@ The `SaveManager` autoload owns three slots: `user://saves/slot_1.json` … `slo
 | 15 | Floors 21–50 | ✅ Three more bands of themes, the Floor 25 betrayal (Varek Holt) and the Floor 50 revelation (Mira), six new music and ambience pairs |
 | 16 | Floors 51–90 | ✅ Four more bands; landmarks 60 (the breach), 66 (the Lumen Forge office), 75 (Corin found), 80 (the Floor of the Fallen), 88 (the Last Town); five new music and ambience pairs |
 | 17 | Floors 91–100 | ✅ Nine trial floors (the Undercurrent's echoes of earlier floors and wardens), Floor 100 and the Keystone ending, and a measured balance pass from level 1 to 100 |
+| 18 | Release | ✅ Linux and Windows builds (`export_presets.cfg`, `tools/export.sh`), a release check that runs inside an exported build, end credits after the Keystone ending, open sky above Floor 100 |
 
 ---
 

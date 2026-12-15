@@ -12,6 +12,7 @@
 ##   fade out 0.8 / fade in 0.8   fade to or from black (waits)
 ##   flag name                    set a world flag (also applied when the scene is skipped)
 ##   anim @Path clip              play a clip once on the CharacterModel under that node
+##   credits                      roll the end credits (CreditsRoll) and wait until they end
 ##
 ## Points: "x,y,z" (relative to the scene's FloorBase), "@Node/Path", "@Node/Path+x,y,z",
 ## "@player" or "@boss" (each with an optional "+x,y,z" offset).
@@ -57,6 +58,9 @@ func errors() -> PackedStringArray:
 				var parts := rest.split(" ", false)
 				if parts.size() != 2 or not parts[0] in ["in", "out"] or not parts[1].is_valid_float():
 					errs.append("fade needs in|out seconds: %s" % rest)
+			"credits":
+				if rest != "":
+					errs.append("credits takes nothing after it: %s" % rest)
 			"say", "title", "flag", "anim", "waitshot":
 				pass
 			_:

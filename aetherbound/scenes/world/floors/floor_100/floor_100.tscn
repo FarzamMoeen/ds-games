@@ -328,13 +328,6 @@ min_up = 0.4
 
 [node name="Sky" type="Node3D" parent="."]
 
-[node name="FloorAbove" type="MeshInstance3D" parent="Sky"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 390, -380)
-script = ExtResource("isle")
-radius = 330.0
-depth = 150.0
-island_seed = 203
-
 [node name="FloorBelow" type="MeshInstance3D" parent="Sky"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, -300, 380)
 script = ExtResource("isle")

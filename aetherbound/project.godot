@@ -8,6 +8,7 @@ config_version=5
 config/name="Aetherbound - The Last Ascent"
 config/description="A 3D fantasy MMORPG-inspired survival adventure."
 run/main_scene="res://scenes/menus/main_menu.tscn"
+run/main_scene.release_check="res://tests/export_check.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

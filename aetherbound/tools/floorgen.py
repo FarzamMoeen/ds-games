@@ -786,7 +786,8 @@ material = SubResource("grass_mat")''')
 
     # Sky
     node("Sky", "Node3D", ".")
-    node("FloorAbove", "MeshInstance3D", "Sky", f'''transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 390, -380)
+    if cfg.get("floor_above", True):      # the top of the Spire (Floor 100) has only sky above
+        node("FloorAbove", "MeshInstance3D", "Sky", f'''transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 390, -380)
 script = ExtResource("isle")
 radius = 330.0
 depth = 150.0

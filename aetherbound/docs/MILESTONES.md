@@ -2076,11 +2076,138 @@ python3 tools/make_floors.py                                            # regene
   different.
 - **Floors 1 and 2 (the tutorial) are not rebalanced.** They level a new climber quickly by
   design.
-- **The ending is a cutscene.** There are no credits or epilogue scene after it, and the game
-  carries on, so you can climb back down.
+- **The ending is a cutscene.** The game carries on after it, so you can climb back down.
+  (Milestone 18 added the end credits after it.)
+
+---
+
+## ✅ Milestone 18 – Release: builds, the release check and the end credits (complete)
+
+### Completed features
+- **Linux and Windows builds.** `export_presets.cfg` has a Linux and a Windows Desktop preset
+  (x86_64, release). Both leave the tests, tools and docs out of the game data.
+  `tools/export.sh` builds both into `build/` and adds a `README.txt` (how to run, where saves
+  live, the multiplayer port) and `licenses/` beside the game: the Godot Engine, Cinzel and
+  KayKit licences. It then zips each one as `build/Aetherbound-1.0-<os>-x86_64.zip`. `build/`
+  is git-ignored.
+- **Export templates.** The official Godot 4.7.2 templates, from the godotengine/godot GitHub
+  release. Only `linux_release.x86_64` and `windows_release_x86_64*.exe` are installed.
+- **The release check.** Release templates won't load a scene named on the command line. So a
+  third preset, "Linux (release check)", sets the feature tag `release_check`, and
+  `project.godot`'s `run/main_scene.release_check` makes `tests/export_check.tscn` the main
+  scene in that build only. `tools/export.sh check` builds it and runs it. Inside the exported
+  game it:
+  - checks all 100 floors are in the pack
+  - loads the title screen
+  - creates a character and loads Floor 1
+  - saves to a test folder, returns to the title, and loads the save again
+  - travels to Floor 100 and plays the Keystone ending through to the credits
+  - returns to the title
+  - deletes its test saves afterwards
+- **End credits.** The Keystone ending now fades to black after Corin's farewell and rolls the
+  credits (`CreditsRoll`, about 45 seconds), then fades back into the game.
+  - Hold interact to speed it up; pause ends it.
+  - It is a new cutscene command, `credits`. Skipping the whole ending skips the roll too.
+- **One credits list.** `scripts/story/credits.gd` holds the credits. The main menu's Credits
+  panel and the end roll both read it. It lists every KayKit pack the game ships (the old menu
+  text named two of the four), the font, the engine and the audio's source. The roll's farewell
+  is left off the menu.
+- **Open sky above Floor 100.** Every floor draws the next floor's island overhead, and the top
+  of the Spire did too, against its own arrival line ("nothing above you but sky"). The
+  generator now leaves it out on the last floor.
+- **Fixes:**
+  - The README said 54 sound files; there are 90.
+  - The main menu label now reads "Version 1.0".
+
+### Files
+- **New:**
+  - `export_presets.cfg`
+  - `tools/export.sh`
+  - `.gitignore` (`build/`)
+  - `scripts/story/credits.gd`
+  - `scenes/ui/credits_roll.gd`
+  - `tests/release_test.{gd,tscn}`
+  - `tests/export_check.{gd,tscn}`
+- **Changed:**
+  - `scenes/ui/cutscene_player.gd` and `scripts/story/cutscene.gd` (the `credits` command)
+  - `scenes/menus/main_menu.{gd,tscn}` (shared credits, a taller panel, the version label)
+  - `project.godot` (the release-check main scene)
+  - `tools/make_floors.py` (credits in the ending; no island above Floor 100)
+  - `tools/floorgen.py` (`floor_above`)
+  - Floor 100's scene and story data (regenerated)
+  - README, ARCHITECTURE
+
+### How to run
+```bash
+tools/export.sh                  # build/linux/Aetherbound.x86_64 and build/windows/Aetherbound.exe, plus zips
+build/linux/Aetherbound.x86_64   # play the Linux build
+```
+On Windows, unzip `Aetherbound-1.0-windows-x86_64.zip` and run `Aetherbound.exe`.
+
+### How to test
+```bash
+godot --headless --path . res://tests/release_test.tscn   # credits, the roll, the credits command, presets
+tools/export.sh check                                      # the exported game, end to end (add SHOTS=DIR for screenshots)
+godot --headless --path . res://tests/floors_test.tscn -- --floors=all   # every floor from 3 in full
+```
+
+### Test results (2026-12-15)
+- **Headless:** all 17 suites pass with no errors or leaks: **2,556 checks**.
+
+  | Suite | Checks |
+  |---|---|
+  | floors (default sample) | 821 |
+  | world | 517 |
+  | ascent | 304 |
+  | rpg | 131 |
+  | net | 107 |
+  | expansion | 99 |
+  | save | 91 |
+  | shared | 77 |
+  | boss | 73 |
+  | forge | 68 |
+  | combat | 65 |
+  | story | 56 |
+  | polish | 54 |
+  | release (new) | 43 |
+  | smoke | 28 |
+  | balance | 13 |
+  | flow | 9 |
+
+  Shared's 77 includes the 14 checks the host makes of what the client process reports (they were
+  left out of Milestone 17's count of 63). Nothing in it changed.
+- **The full climb, finally rerun on the balanced build:** `floors_test -- --floors=all` played
+  every floor from 3 to 100 in full with **7,949 checks, all passing**, no errors or leaks.
+- **The release check in the exported Linux build** (`tools/export.sh check`): **21 checks, all
+  passing**. Screenshots were taken of the title, Floor 1, Floor 100, THE KEYSTONE TURNS (now with
+  open sky) and the credits roll.
+- **Builds:** `build/Aetherbound-1.0-linux-x86_64.zip` (57 MB) and
+  `build/Aetherbound-1.0-windows-x86_64.zip` (66 MB). Neither export logged an error or warning.
+- **Windowed:** release_test also passes in a window. The first windowed run failed 2 roll checks
+  because the test assumed a frame rate; it now waits on time instead. The screenshot showed
+  the taller credits panel over the menu subtitle and version label, which is also fixed.
+
+### Known issues / limitations
+- **The Windows build was exported but not run.** This machine is Linux. It uses the same game
+  data as the Linux build, which the release check ran, but nobody has started it on Windows.
+- **No icon or version details in the Windows .exe.** Changing them needs `rcedit`, which isn't
+  installed, so `application/modify_resources` is off and the .exe has Godot's default icon.
+- **Unsigned builds.** Windows SmartScreen may warn on first launch.
+- **Linux and Windows x86_64 only.** No macOS (it needs signing and notarisation on a Mac) and no
+  ARM builds.
+- **Skipping the ending skips the credits.** They are still in the main menu.
+- **The rest is as in Milestone 17:**
+  - one overworld layout and one arena layout
+  - KayKit models only
+  - the balance is a model, not play-testing
 
 ---
 
 ## Later
-- The planned milestones are complete. Also possible: a dedicated server (enemies shared in every scene), unique boss attack sets, and
-  accounts, guilds and trading.
+- Version 1.0 is built. Also possible:
+  - a test of the Windows build on real hardware
+  - an .exe icon (needs rcedit)
+  - more overworld and arena layouts
+  - a dedicated server (enemies shared in every scene)
+  - unique boss attack sets
+  - accounts, guilds and trading

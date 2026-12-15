@@ -32,6 +32,8 @@ var _look_to := Vector3.ZERO
 var _look_k := 0.0
 var _skip_line := false
 var _title_tween: Tween
+## The end-credits roll while the `credits` command runs, else null.
+var credits_roll: CreditsRoll
 
 
 func _ready() -> void:
@@ -126,6 +128,8 @@ func _run(cmds: Array) -> void:
 				GameState.set_flag(rest)
 			"anim":
 				_anim(rest)
+			"credits":
+				await _roll_credits()
 	# Skipped: still set what the scene would have set.
 	while i < cmds.size():
 		if cmds[i][0] == "flag":
@@ -243,6 +247,22 @@ func _fade_to(alpha: float, seconds: float) -> void:
 	_fade.color.a = 0.0 if skipped else alpha
 
 
+## The end credits (after the Keystone): a CreditsRoll over everything until it ends or is skipped.
+## Skipping the roll ends only the roll; skipping the cutscene before it skips the roll too.
+func _roll_credits() -> void:
+	credits_roll = CreditsRoll.new()
+	credits_roll.name = "CreditsRoll"
+	_root.add_child(credits_roll)
+	_hint.visible = false
+	var done := [false]
+	credits_roll.finished.connect(func() -> void: done[0] = true)
+	while not skipped and not done[0]:
+		await get_tree().process_frame
+	credits_roll.queue_free()
+	credits_roll = null
+	_hint.visible = true
+
+
 func _anim(rest: String) -> void:
 	var parts := rest.split(" ", false)
 	if parts.size() < 2:
@@ -293,8 +313,8 @@ func _node(ref: String) -> Node3D:
 # --- Input ---------------------------------------------------------------------------------
 
 func _input(event: InputEvent) -> void:
-	if not _playing:
-		return
+	if not _playing or credits_roll:
+		return                          # the roll handles its own input
 	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		skip()

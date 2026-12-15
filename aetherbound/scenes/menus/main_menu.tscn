@@ -314,9 +314,9 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 0
 offset_left = 100.0
-offset_top = 330.0
+offset_top = 285.0
 offset_right = 760.0
-offset_bottom = 900.0
+offset_bottom = 1040.0
 
 [node name="VBox" type="VBoxContainer" parent="UI/Root/CreditsPanel"]
 layout_mode = 2
@@ -330,15 +330,8 @@ text = "Credits"
 [node name="Text" type="Label" parent="UI/Root/CreditsPanel/VBox"]
 custom_minimum_size = Vector2(580, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "Aetherbound - The Last Ascent
-An original game built with Godot Engine 4 (MIT licence).
-
-Character, buildings, trees and rocks: KayKit Adventurers and Medieval Hexagon packs by Kay Lousberg (kaylousberg.com), CC0.
-
-Title font: Cinzel by The Cinzel Project Authors, SIL Open Font License 1.1.
-
-Terrain, grass, clouds, water, waystones and floating islands are generated in code."
+theme_override_font_sizes/font_size = 15
+text = "(filled in from Credits.as_text())"
 autowrap_mode = 3
 
 [node name="CreditsBackButton" type="Button" parent="UI/Root/CreditsPanel/VBox"]
@@ -363,4 +356,4 @@ offset_bottom = -30.0
 grow_vertical = 0
 theme_override_colors/font_color = Color(0.7, 0.72, 0.8, 0.7)
 theme_override_font_sizes/font_size = 14
-text = "Milestone 17 build"
+text = "Version 1.0"

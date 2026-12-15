@@ -649,7 +649,7 @@ def themed(n, th):
                   "tips": [f"{boss_name} grows stronger as the fight goes on: three phases, faster each time.",
                            "Rings on the floor mean a ground attack. Roll out of the red.",
                            f"{boss_name} calls {th['thrall'][1]}s in every phase. Clear them or keep moving.", ARENA_TIPS]},
-        "props": props(th["props"]), "look": th["look"],
+        "props": props(th["props"]), "look": th["look"], "floor_above": not ending,
         "npcs": npcs({"id": gid, "name": gname, "title": gtitle, "model": gmodel},
                      {"id": mid, "name": mname, "title": mtitle, "model": mmodel, "shop_title": f"{M}'s Stores", "shop": stock}),
         "lore_stones": [(lore_ids[i], *LORE_SPOTS[i]) for i in range(3)],
@@ -664,7 +664,7 @@ def themed(n, th):
                                                if is_last else f"\nsay Overhead, the underside of Floor {n + 1} catches the light."),
             "open_title": th["ending_title"] if ending else f"FLOOR {n} CLEARED | The Spire is still being built" if is_last
             else f"FLOOR {n + 1} UNLOCKED | The climb goes on",
-            "open_guide": th["ending_guide"] if ending else f"say {G}: " + ("That's as high as anyone's been, climber. Rest." if is_last
+            "open_guide": th["ending_guide"] + "\nfade out 2.0\ncredits\nfade in 1.5" if ending else f"say {G}: " + ("That's as high as anyone's been, climber. Rest." if is_last
                                                                             else "Back to the Waystone, climber. The way up is open.")}),
         "quests": quests(p, gid, gname, mid, mname, th["thrall"][:2], th["sentinel"][:2], (mat_id, mat_name), th["site_a"][0], th["site_b"][0],
                          th["ridge"][0], gate_key, arena_name, boss_id, f"{boss_name}, {boss_title}", (L, L, L + 1, L + 1),
